@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Console de rastreamento de pedidos com linha do tempo, SLA, análise de etapas e casos de exceção logística.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Rastreamento Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#panel-consulta" data-goto="panel-consulta">Pular para a consulta</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Navegação do sistema">
+      <a class="app-brand" href="#" data-goto="panel-consulta" aria-label="LOGPLANEJADOS, consulta">
+        <span class="brand-emblem" aria-hidden="true">LP</span>
+        <span class="app-brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>RASTREAMENTO DIGITAL</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Seções">
+        <div class="app-nav-label">Console</div>
+        <ul class="app-tabs" role="tablist" data-sync-hash aria-orientation="vertical">
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-consulta" aria-controls="panel-consulta"><span class="app-tab-icon" data-icon="search"></span><span class="app-tab-label">Consulta</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-timeline" aria-controls="panel-timeline" data-title="Linha do tempo"><span class="app-tab-icon" data-icon="pin"></span><span class="app-tab-label">Linha do tempo</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-analise" aria-controls="panel-analise"><span class="app-tab-icon" data-icon="chart"></span><span class="app-tab-label">Análise</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-cenarios" aria-controls="panel-cenarios" data-title="Cenários"><span class="app-tab-icon" data-icon="flow"></span><span class="app-tab-label">Cenários</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-guia" aria-controls="panel-guia"><span class="app-tab-icon" data-icon="book"></span><span class="app-tab-label">Guia</span></button></li>
+        </ul>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-status"><i></i><span>Ambiente demonstrativo</span></div>
+        <button type="button" class="app-collapse" id="app-collapse" aria-expanded="true">‹ <span>Recolher menu</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar-title"><small>Rastreamento de pedido</small><h1 id="app-title">Consulta</h1></div>
+        <div class="app-topbar-actions">
+          <form id="tracking-form" class="topbar-search" role="search">
+            <label class="visually-hidden" for="tracking-code">Código de rastreio</label>
+            <input id="tracking-code" type="text" value="DEMO-001" placeholder="Código de rastreio" autocomplete="off" maxlength="20">
+            <span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>Código de rastreio</strong>Use o código recebido da transportadora ou um dos casos de teste. Aceita de 3 a 20 letras, números e hífen; qualquer código gera uma consulta.<span class="hint-example"><b>Exemplo:</b> DEMO-001, ATRASO-RODOVIA ou um código seu como PED-2026-118.</span></span></span>
+            <button type="submit" class="app-btn app-btn-primary">Consultar</button>
+          </form>
+          <div class="scenario-picker"><label for="scenario-quick">Caso</label><select id="scenario-quick" aria-label="Carregar caso de teste"></select></div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ============ CONSULTA ============ -->
+        <section id="panel-consulta" class="app-panel" role="tabpanel">
+          <div class="view-head">
+            <div><h2 id="result-heading">Pedido DEMO-001</h2><p id="result-sub">—</p></div>
+            <div class="head-chips"><div id="status-pill" class="tracking-status status-transit"><span></span><strong id="current-status">—</strong></div><span id="sla-chip" class="chip">—</span></div>
+          </div>
+
+          <div id="issue-banner" class="issue-banner" hidden role="alert"><span class="issue-icon">!</span><div><strong id="issue-title">Exceção</strong><p id="issue-detail">—</p></div></div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi-accent"><span>Etapa atual</span><strong id="kpi-stage" class="kpi-text">—</strong><small id="kpi-stage-sub">—</small></div>
+            <div class="kpi"><span>Previsão prometida</span><strong id="kpi-eta">—</strong><small id="kpi-eta-sub">—</small></div>
+            <div class="kpi" id="kpi-sla-card"><span>SLA · atraso</span><strong id="kpi-sla">—</strong><small id="kpi-sla-sub">—</small></div>
+            <div class="kpi"><span>Volumes</span><strong id="kpi-vol">—</strong><small id="kpi-vol-sub">—</small></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-xl-8">
+              <div class="app-card">
+                <div class="app-card-title"><h3>Último evento</h3><small id="current-event-date">—</small></div>
+                <h4 id="current-event-title" class="event-title">—</h4>
+                <p id="current-event-detail" class="event-detail">—</p>
+                <p class="event-place"><span>Local</span> <strong id="current-event-location">—</strong></p>
+                <div class="tracking-progress"><div class="progress-line"><span id="progress-bar"></span></div><div class="progress-caption" id="progress-caption">—</div></div>
+                <div class="route-summary"><div><span>Origem</span><strong id="origin">—</strong></div><div class="route-divider"><span></span><i>●</i><span></span></div><div class="text-lg-end"><span>Destino</span><strong id="destination">—</strong></div></div>
+                <div class="action-row">
+                  <button type="button" id="next-event" class="app-btn app-btn-primary">Simular próximo evento</button>
+                  <button type="button" id="reset-event" class="app-btn">Reiniciar cenário</button>
+                  <button type="button" id="copy-code" class="app-btn">Copiar código</button>
+                  <button type="button" id="export-history" class="app-btn">Exportar histórico</button>
+                </div>
+                <p id="tracking-feedback" class="tracking-feedback" role="status"></p>
+              </div>
+            </div>
+            <div class="col-xl-4">
+              <div class="app-card h-100">
+                <div class="app-card-title"><h3>Dados do envio</h3></div>
+                <div class="fact"><span>Pedido</span><strong id="order-number">—</strong></div>
+                <div class="fact"><span>Destinatário</span><strong id="recipient">—</strong></div>
+                <div class="fact"><span>Modal</span><strong id="shipment-modal">—</strong></div>
+                <div class="fact"><span>Última atualização</span><strong id="last-update">—</strong></div>
+                <div class="fact fact-note"><span>Leitura</span><p id="shipment-note">—</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ LINHA DO TEMPO ============ -->
+        <section id="panel-timeline" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Linha do tempo do pedido</h2><p>Eventos já ocorridos, o evento atual e as projeções. Exceções aparecem destacadas em vermelho.</p></div><span class="timeline-caption chip">status por evento · sem GPS real</span></div>
+          <div class="app-card"><div id="tracking-timeline" class="tracking-timeline"></div></div>
+        </section>
+
+        <!-- ============ ANÁLISE ============ -->
+        <section id="panel-analise" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Análise de etapas e SLA</h2><p>Quanto tempo cada etapa levou frente à referência e como a entrega se compara à promessa.</p></div></div>
+          <div class="kpi-grid">
+            <div class="kpi kpi-accent"><span>Tempo total do ciclo</span><strong id="an-lead">—</strong><small id="an-lead-sub">—</small></div>
+            <div class="kpi kpi-alert"><span>Tempo acima da referência</span><strong id="an-exc">—</strong><small>soma das etapas que excederam</small></div>
+            <div class="kpi"><span>Entrega × promessa</span><strong id="an-promise">—</strong><small id="an-promise-sub">—</small></div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-lg-8"><div class="app-card h-100"><div class="app-card-title"><h3>Tempo entre eventos</h3><small>vermelho = acima da referência ou exceção</small></div><div class="chart-wrap"><canvas id="duration-chart" role="img" aria-label="Gráfico de barras horizontais com a duração entre cada evento do pedido"></canvas></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Andamento do ciclo</h3></div><div class="chart-wrap chart-wrap-donut"><canvas id="cycle-chart" role="img" aria-label="Gráfico de rosca com o percentual de etapas concluídas do pedido"></canvas><div class="chart-donut-center"><strong id="cycle-percent">0%</strong><span>concluído</span></div></div></div></div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-title"><h3>Tabela de SLA por etapa</h3><small>referências didáticas de tempo por etapa</small></div>
+            <div class="table-responsive"><table class="data-table"><thead><tr><th>Etapa</th><th>Duração</th><th>Referência</th><th>Desvio</th><th>Situação</th></tr></thead><tbody id="sla-rows"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- ============ CENÁRIOS ============ -->
+        <section id="panel-cenarios" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Casos de exceção logística</h2><p>Escolha um caso para carregar o pedido completo na Consulta. O briefing abaixo acompanha o pedido ativo.</p></div></div>
+          <div id="scenario-strip" class="scenario-strip" aria-label="Casos curados"></div>
+          <div class="briefing">
+            <div class="app-card briefing-main" id="case-panel" aria-live="polite"></div>
+            <div class="briefing-side" id="decision-panel"></div>
+          </div>
+        </section>
+
+        <!-- ============ GUIA ============ -->
+        <section id="panel-guia" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Guia de uso</h2><p>Como operar o console e o que cada indicador significa.</p></div></div>
+          <div class="row g-3">
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Roteiro</h3><div class="steps-list">
+              <div class="step-row"><span>01</span><div><h3>Informe um código</h3><p>Digite na barra superior ou escolha um caso. Qualquer código com 3 a 20 caracteres gera uma consulta.</p></div></div>
+              <div class="step-row"><span>02</span><div><h3>Leia o status e o SLA</h3><p>Na Consulta veja etapa atual, previsão prometida e o atraso projetado.</p></div></div>
+              <div class="step-row"><span>03</span><div><h3>Investigue exceções</h3><p>A Linha do tempo destaca retenções, avarias e tentativas frustradas.</p></div></div>
+              <div class="step-row"><span>04</span><div><h3>Compare as etapas</h3><p>A Análise mostra qual etapa passou da referência.</p></div></div>
+              <div class="step-row"><span>05</span><div><h3>Decida e documente</h3><p>Use o briefing do caso e exporte o histórico em CSV.</p></div></div>
+            </div></div></div>
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Glossário</h3>
+              <p class="small text-secondary"><b>ETA</b>: previsão de chegada calculada pela rota e pelo histórico, não uma garantia. <b>SLA</b>: prazo acordado, usado para medir atraso (no prazo, em risco até 1h, atrasado acima de 1h). <b>POD</b>: prova de entrega (assinatura, foto ou código). <b>Exceção</b>: evento fora do fluxo, como retenção, avaria ou ausência. <b>Reentrega</b>: nova tentativa após uma entrega frustrada, com custo extra de rota. <b>Logística reversa</b>: retorno de volumes avariados ou devolvidos à origem.</p>
+              <p class="small text-secondary mb-0">Este console registra <b>eventos discretos</b> do processo, e não a posição contínua do veículo por GPS. Ambiente demonstrativo: não consulta transportadoras ou pedidos reais.</p>
+            </div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

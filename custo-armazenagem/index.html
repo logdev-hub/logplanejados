@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de simulação de custo de armazenagem com cenários logísticos, dashboard e diagnóstico por posição-dia e picking.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Custo de Armazenagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#panel-simulacao" data-goto="panel-simulacao">Pular para a simulação</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Navegação do sistema">
+      <a class="app-brand" href="#" data-goto="panel-cenario" aria-label="LOGPLANEJADOS, cenário">
+        <span class="brand-emblem" aria-hidden="true">LP</span>
+        <span class="app-brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>CUSTO DE ARMAZENAGEM</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Seções">
+        <div class="app-nav-label">Módulo</div>
+        <ul class="app-tabs" role="tablist" data-sync-hash aria-orientation="vertical">
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-cenario" aria-controls="panel-cenario"><span class="app-tab-icon" data-icon="target"></span><span class="app-tab-label">Cenário</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-simulacao" aria-controls="panel-simulacao"><span class="app-tab-icon" data-icon="sliders"></span><span class="app-tab-label">Simulação</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-dashboard" aria-controls="panel-dashboard"><span class="app-tab-icon" data-icon="chart"></span><span class="app-tab-label">Dashboard</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-resolucao" aria-controls="panel-resolucao"><span class="app-tab-icon" data-icon="list"></span><span class="app-tab-label">Resolução</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-guia" aria-controls="panel-guia"><span class="app-tab-icon" data-icon="book"></span><span class="app-tab-label">Guia</span></button></li>
+        </ul>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-status"><i></i><span>Simulação em tempo real</span></div>
+        <button type="button" class="app-collapse" id="app-collapse" aria-expanded="true">‹ <span>Recolher menu</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar-title"><small>Custo de armazenagem</small><h1 id="app-title">Cenário</h1></div>
+        <div class="app-topbar-actions">
+          <div class="scenario-picker"><label for="scenario-quick">Cenário</label><select id="scenario-quick" aria-label="Carregar cenário"></select></div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ============ CENÁRIO ============ -->
+        <section id="panel-cenario" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Escolha o problema e veja a simulação pronta</h2><p>Cada cenário carrega todos os dados do armazém, executa o rateio por posição-dia e picking e atualiza cartões, gráficos e dashboard.</p></div><span id="result-scenario" class="chip chip-gold">Cenário A</span></div>
+          <div class="scenario-strip" aria-label="Cenários de armazenagem">
+            <button type="button" class="scenario-card active" data-preset="mdf"><div class="sc-top"><span class="sc-num">A</span><span class="chip">120 dias</span></div><strong>Chapas encalhadas</strong><small>MDF de baixo giro ocupa 40 posições e prende capital no armazém.</small></button>
+            <button type="button" class="scenario-card" data-preset="hardware"><div class="sc-top"><span class="sc-num">B</span><span class="chip">1.450 picks</span></div><strong>Ferragens: picking e ruptura</strong><small>Pouco espaço, muita movimentação e faltas na linha de montagem.</small></button>
+            <button type="button" class="scenario-card" data-preset="finished"><div class="sc-top"><span class="sc-num">C</span><span class="chip">95% ocupado</span></div><strong>Pré-Black Friday</strong><small>Produto acabado sazonal pressiona o armazém e pede pulmão externo.</small></button>
+            <button type="button" class="scenario-card" data-preset="abc"><div class="sc-top"><span class="sc-num">D</span><span class="chip">curva ABC</span></div><strong>Endereçamento ABC</strong><small>Itens A longe da expedição elevam o custo de picking e manuseio.</small></button>
+            <button type="button" class="scenario-card" data-preset="limit"><div class="sc-top"><span class="sc-num">E</span><span class="chip">+60 pos. externas</span></div><strong>Armazém no limite</strong><small>Posições externas alugadas: o custo marginal da posição-dia dispara.</small></button>
+          </div>
+
+          <div class="briefing">
+            <div class="app-card briefing-main" id="case-panel" aria-live="polite"></div>
+            <div class="briefing-side" id="decision-panel"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi-accent"><span>Pool do período</span><strong id="ov-pool">—</strong><small id="ov-pool-sub">—</small></div>
+            <div class="kpi"><span>Custo do item</span><strong id="ov-item">—</strong><small id="ov-item-name">—</small></div>
+            <div class="kpi"><span>Custo por unidade</span><strong id="ov-unit">—</strong><small id="ov-qty">—</small></div>
+            <div class="kpi kpi-alert"><span>Taxa posição-dia</span><strong id="ov-rate">—</strong><small>pool sem picking ÷ posições-dia</small></div>
+            <div class="kpi kpi-good"><span>Equivalente anual</span><strong id="ov-annual">—</strong><small id="ov-space-share">—</small></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Espaço × picking do item</h3><small>de onde vem o custo</small></div><div class="chart-canvas-wrap"><canvas id="ovSplitChart" aria-label="Gráfico da divisão entre custo de espaço e de picking do item" role="img"></canvas></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Pool por período</h3><small>mesmos custos, outro recorte</small></div><div class="chart-canvas-wrap"><canvas id="periodChart" aria-label="Gráfico comparando o pool para ano, trimestre e mês" role="img"></canvas></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Cenários lado a lado</h3><small>custo do item</small></div><div class="chart-canvas-wrap"><canvas id="ovScenarioChart" aria-label="Gráfico comparando o custo do item entre os cenários" role="img"></canvas></div></div></div>
+          </div>
+        </section>
+
+        <!-- ============ SIMULAÇÃO ============ -->
+        <section id="panel-simulacao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Área de simulação</h2><p>Edite qualquer valor à esquerda; os resultados à direita recalculam na hora. Use os cenários para recarregar um caso completo.</p></div></div>
+          <div class="workspace">
+            <div><form id="storage-form" class="calculator-shell">
+                <div class="calculator-header"><div><span class="panel-kicker">Entradas da apuração</span><h3 id="active-scenario">Cenário A · MDF e chapas</h3></div><button type="button" id="reset-preset" class="btn btn-sm btn-outline-secondary">Reaplicar preset</button></div>
+                <div class="view-tabs mb-4" role="tablist" aria-label="Dimensão de apuração"><button type="button" class="view-tab active" data-view="product" role="tab">Por produto</button><button type="button" class="view-tab" data-view="period" role="tab">Por período</button><button type="button" class="view-tab" data-view="category" role="tab">Por categoria</button><button type="button" class="view-tab" data-view="raw" role="tab">Por matéria-prima</button></div>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6"><label class="form-label" for="period-select">Período do ano<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Define a fração do pool fixo anual considerada neste cálculo.<span class="hint-example"><b>Exemplo:</b> 1º trimestre = 25% dos custos fixos anuais.</span></span></span></label><select class="form-select form-select-lg" id="period-select"><option value="1">Ano completo</option><option value=".25">1º trimestre</option><option value=".25">2º trimestre</option><option value=".25">3º trimestre</option><option value=".25">4º trimestre</option><option value=".083333">Janeiro</option><option value=".083333">Fevereiro</option><option value=".083333">Março</option><option value=".083333">Abril</option><option value=".083333">Maio</option><option value=".083333">Junho</option><option value=".083333">Julho</option><option value=".083333">Agosto</option><option value=".083333">Setembro</option><option value=".083333">Outubro</option><option value=".083333">Novembro</option><option value=".083333">Dezembro</option></select><div class="form-text">Custos fixos anuais são proporcionalizados pelo período.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="warehouse-position-days">Posições-dia do armazém no período<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Soma de posições × dias de todo o armazém no período — driver total para ratear a ocupação.<span class="hint-example"><b>Exemplo:</b> 24.000 posições-dia no ano.</span></span></span></label><input class="form-control form-control-lg" id="warehouse-position-days" type="number" min="1" step="100" value="24000"><div class="form-text">Driver total para ratear ocupação.</div></div>
+                </div>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6"><label class="form-label" for="warehouse-total-picks">Movimentações / picks do armazém<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Total de movimentações do armazém no período, usado para ratear o custo de picking.<span class="hint-example"><b>Exemplo:</b> 4.200 picks no ano.</span></span></span></label><input class="form-control form-control-lg" id="warehouse-total-picks" type="number" min="1" step="10" value="4200"><div class="form-text">Driver para ratear o custo de picking.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="product-name">Item analisado<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>SKU, família ou descrição do item que você quer apurar.<span class="hint-example"><b>Exemplo:</b> Chapa MDF 18&nbsp;mm.</span></span></span></label><input class="form-control form-control-lg" id="product-name" type="text" value="Chapa MDF 18 mm"><div class="form-text">Use SKU, família ou descrição.</div></div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-lg-6"><div class="cost-group storage-fixed"><div class="cost-group-head"><span class="group-icon">01</span><div><h4>Pool fixo anual</h4><small>Estrutura do armazém</small></div><strong id="fixed-total">R$ 100.800</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Aluguel / ocupação<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo anual de aluguel ou ocupação do espaço do armazém.<span class="hint-example"><b>Exemplo:</b> R$ 48.000/ano.</span></span></span></span><input data-category="fixed" id="fixed-rent" type="number" value="48000" min="0" step="100"></label>
+                    <label><span class="field-label-text">Equipe e utilidades<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Salários da equipe de armazém e utilidades (água, luz, internet).<span class="hint-example"><b>Exemplo:</b> R$ 43.200/ano.</span></span></span></span><input data-category="fixed" id="fixed-people" type="number" value="43200" min="0" step="100"></label>
+                    <label><span class="field-label-text">Seguro / sistemas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Seguro do estoque e sistemas de gestão de armazém (WMS).<span class="hint-example"><b>Exemplo:</b> R$ 8.400/ano.</span></span></span></span><input data-category="fixed" id="fixed-insurance" type="number" value="8400" min="0" step="100"></label>
+                    <label><span class="field-label-text">Depreciação / estrutura<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Depreciação de estantes, empilhadeiras e estrutura fixa.<span class="hint-example"><b>Exemplo:</b> R$ 1.200/ano.</span></span></span></span><input data-category="fixed" id="fixed-depreciation" type="number" value="1200" min="0" step="100"></label>
+                    <label><span class="field-label-text">Outro custo fixo<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Qualquer custo fixo anual que não se encaixe nas categorias acima.<span class="hint-example"><b>Exemplo:</b> R$ 500/ano em manutenção predial.</span></span></span></span><input data-category="fixed" id="fixed-other" type="number" value="0" min="0" step="100"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group storage-variable"><div class="cost-group-head"><span class="group-icon">02</span><div><h4>Custos variáveis do período</h4><small>Operar e movimentar</small></div><strong id="variable-total">R$ 13.900</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Recebimento / conferência<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo de receber e conferir mercadoria no período.<span class="hint-example"><b>Exemplo:</b> R$ 3.500 no período.</span></span></span></span><input data-category="variable" id="variable-receiving" type="number" value="3500" min="0" step="50"></label>
+                    <label><span class="field-label-text">Picking / separação<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo de separar pedidos no período. É rateado pela participação de movimentações do item, não pelo posição-dia.<span class="hint-example"><b>Exemplo:</b> R$ 4.800 no período.</span></span></span></span><input data-category="variable" id="variable-picking" type="number" value="4800" min="0" step="50"></label>
+                    <label><span class="field-label-text">Manuseio / movimentação<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Movimentação interna de paletes e volumes dentro do armazém.<span class="hint-example"><b>Exemplo:</b> R$ 2.600 no período.</span></span></span></span><input data-category="variable" id="variable-handling" type="number" value="2600" min="0" step="50"></label>
+                    <label><span class="field-label-text">Embalagem / consumíveis<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Caixas, plástico-bolha e fita usados na expedição.<span class="hint-example"><b>Exemplo:</b> R$ 1.200 no período.</span></span></span></span><input data-category="variable" id="variable-packaging" type="number" value="1200" min="0" step="50"></label>
+                    <label><span class="field-label-text">Avaria / perdas / outro<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Perdas por avaria, vencimento ou outro custo variável do período.<span class="hint-example"><b>Exemplo:</b> R$ 1.800 no período.</span></span></span></span><input data-category="variable" id="variable-loss" type="number" value="1800" min="0" step="50"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group storage-driver"><div class="cost-group-head"><span class="group-icon">03</span><div><h4>Driver do item</h4><small>Ocupação e movimentação</small></div><strong id="item-driver-total">630</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Posições ocupadas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Quantidade de posições/endereços ocupados por este item.<span class="hint-example"><b>Exemplo:</b> 18 posições de palete.</span></span></span></span><input id="item-positions" type="number" value="18" min="0" step="1"></label>
+                    <label><span class="field-label-text">Dias médios armazenado<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Tempo médio que o item permanece armazenado antes de sair.<span class="hint-example"><b>Exemplo:</b> 35 dias em média.</span></span></span></span><input id="item-days" type="number" value="35" min="1" step="1"></label>
+                    <label><span class="field-label-text">Picks / movimentações do item<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Quantas vezes este item foi movimentado (separado) no período.<span class="hint-example"><b>Exemplo:</b> 12 picks no período.</span></span></span></span><input id="item-picks" type="number" value="12" min="0" step="1"></label>
+                    <label><span class="field-label-text">Quantidade de unidades<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Unidades deste item em estoque, usada para calcular o custo por unidade.<span class="hint-example"><b>Exemplo:</b> 120 unidades.</span></span></span></span><input id="item-qty" type="number" value="120" min="1" step="1"></label>
+                    <label><span class="field-label-text">Volume médio (m³) — referência<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Volume ocupado por unidade. É apenas referência: não entra no cálculo da taxa posição-dia.<span class="hint-example"><b>Exemplo:</b> 0,48 m³ por unidade.</span></span></span></span><input id="item-volume" type="number" value="0.48" min="0" step="0.01"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group storage-distribution"><div class="cost-group-head"><span class="group-icon">04</span><div><h4>Drivers de categoria</h4><small>Percentuais editáveis</small></div><strong id="share-total">100%</strong></div><div class="cost-fields share-fields">
+                    <label><span class="field-label-text">Cozinhas / módulos<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Percentual do pool atribuído à categoria cozinhas/módulos.<span class="hint-example"><b>Exemplo:</b> 40% do driver.</span></span></span></span><input id="share-kitchens" type="number" value="40" min="0" step="1"></label>
+                    <label><span class="field-label-text">Painéis / racks<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Percentual do pool atribuído à categoria painéis/racks.<span class="hint-example"><b>Exemplo:</b> 25% do driver.</span></span></span></span><input id="share-panels" type="number" value="25" min="0" step="1"></label>
+                    <label><span class="field-label-text">Ferragens / suprimentos<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Percentual do pool atribuído a ferragens e suprimentos.<span class="hint-example"><b>Exemplo:</b> 20% do driver.</span></span></span></span><input id="share-supplies" type="number" value="20" min="0" step="1"></label>
+                    <label><span class="field-label-text">Produto acabado<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Percentual do pool atribuído a produto acabado.<span class="hint-example"><b>Exemplo:</b> 15% do driver.</span></span></span></span><input id="share-finished" type="number" value="15" min="0" step="1"></label>
+                    <label><span class="field-label-text">Matéria-prima MDF / chapas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Percentual do pool atribuído à matéria-prima MDF/chapas.<span class="hint-example"><b>Exemplo:</b> 50% do driver.</span></span></span></span><input id="share-mdf" type="number" value="50" min="0" step="1"></label>
+                    <label><span class="field-label-text">Matéria-prima ferragens<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Percentual do pool atribuído à matéria-prima ferragens.<span class="hint-example"><b>Exemplo:</b> 25% do driver.</span></span></span></span><input id="share-hardware" type="number" value="25" min="0" step="1"></label>
+                  </div></div></div>
+                </div>
+                <div class="custom-note"><span>i</span><p><strong>Como configurar:</strong> use os custos do mesmo período e documente o driver. Posição-dia = posições ocupadas × dias armazenado. Picking é rateado pela participação das movimentações do item.</p></div>
+                <div class="d-flex flex-wrap gap-2 justify-content-end mt-4"><button type="button" id="export-csv" class="btn btn-outline-light">Exportar CSV</button><button type="button" id="print-report" class="btn btn-outline-light">Imprimir análise</button></div>
+              </form></div>
+            <aside class="workspace-results" aria-label="Resultados ao vivo">
+              <div class="kpi-grid">
+                <div class="kpi kpi-accent"><span>Pool do período</span><strong id="metric-pool">R$ 0</strong><small>fixos proporcionais + variáveis</small></div>
+                <div class="kpi"><span>Custo do item</span><strong id="metric-item">R$ 0</strong><small id="metric-item-unit">—</small></div>
+                <div class="kpi kpi-alert"><span>Taxa posição-dia</span><strong id="metric-rate">R$ 0</strong><small>pool sem picking ÷ driver</small></div>
+                <div class="kpi kpi-good"><span>Equivalente anual</span><strong id="metric-annual">R$ 0</strong><small>projeção do período</small></div>
+              </div>
+              <div class="app-card"><div class="app-card-title"><h3 id="breakdown-title">Custo por produto</h3><small>período: <span id="formula-period">ano completo</span></small></div><div class="chart-canvas-wrap chart-canvas-small"><canvas id="breakdownChart" role="img" aria-label="Gráfico de barras com o detalhamento do custo na dimensão selecionada"></canvas></div><div id="breakdown-list" class="mt-3"></div></div>
+              <div class="insight-card"><span class="panel-kicker">Leitura sugerida</span><h3 id="insight-title" style="font-size:1.35rem">—</h3><p id="insight-text">—</p><div class="insight-action"><span class="action-icon">↗</span><span id="insight-action">—</span></div></div>
+              <div class="formula-card"><strong>Fórmula aplicada</strong><p id="formula-text">—</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section id="panel-dashboard" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Dashboard comparativo</h2><p>Compare os cenários e o que você está editando agora. Filtre por cenário, indicador e dimensão de composição.</p></div></div>
+          <div class="dash-filters">
+            <label>Cenário<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Escolhe quais cenários aparecem no gráfico, nos indicadores e na tabela.<span class="hint-example"><b>Exemplo:</b> selecione só "Atual" para comparar o que você está editando agora.</span></span></span>
+              <select id="dash-scenario"><option value="all">Todos os cenários</option><option value="mdf">A · Chapas encalhadas</option><option value="hardware">B · Ferragens: picking</option><option value="finished">C · Pré-Black Friday</option><option value="abc">D · Endereçamento ABC</option><option value="limit">E · Armazém no limite</option><option value="current">Atual (simulador)</option></select>
+            </label>
+            <label>Indicador<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Define qual métrica é comparada no gráfico e nos indicadores.<span class="hint-example"><b>Exemplo:</b> "Taxa posição-dia" para comparar o custo do espaço entre cenários.</span></span></span>
+              <select id="dash-metric"><option value="itemCost">Custo do item</option><option value="unitCost">Custo por unidade</option><option value="positionDayRate">Taxa posição-dia</option><option value="annualized">Equivalente anual</option></select>
+            </label>
+            <label>Composição por<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Define como o gráfico de composição empilhada divide o custo de cada cenário.<span class="hint-example"><b>Exemplo:</b> "Por categoria" mostra cozinhas, painéis, ferragens e produto acabado.</span></span></span>
+              <select id="dash-dimension"><option value="product">Por produto (espaço × picking)</option><option value="category">Por categoria</option><option value="raw">Por matéria-prima</option></select>
+            </label>
+          </div>
+
+          <div class="dash-kpi-row">
+            <div class="metric-card"><span>Indicador médio (filtro atual)</span><strong id="dash-kpi-avg">—</strong><small id="dash-kpi-avg-sub">entre os cenários selecionados</small></div>
+            <div class="metric-card"><span>Maior valor</span><strong id="dash-kpi-max">—</strong><small id="dash-kpi-max-sub">—</small></div>
+            <div class="metric-card"><span>Menor valor</span><strong id="dash-kpi-min">—</strong><small id="dash-kpi-min-sub">—</small></div>
+            <div class="metric-card metric-total"><span>Variação entre cenários</span><strong id="dash-kpi-range">—</strong><small>(maior − menor) ÷ menor</small></div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="chart-card"><div class="chart-card-head"><span class="panel-kicker">Comparação filtrada</span><h3 id="dash-comparison-title">Custo do item</h3></div><div class="chart-canvas-wrap"><canvas id="dashComparisonChart" role="img" aria-label="Gráfico comparando o indicador selecionado entre os cenários filtrados"></canvas></div></div>
+            <div class="chart-card"><div class="chart-card-head"><span class="panel-kicker">Composição por cenário</span><h3 id="dash-composition-title">Espaço × picking</h3></div><div class="chart-canvas-wrap"><canvas id="dashCompositionChart" role="img" aria-label="Gráfico empilhado com a composição do custo por cenário"></canvas></div></div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Cenário</th><th>Item</th><th>Período</th><th>Custo do item</th><th>Custo por unidade</th><th>Taxa posição-dia</th><th>Equivalente anual</th></tr></thead>
+              <tbody id="dash-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ RESOLUÇÃO ============ -->
+        <section id="panel-resolucao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Resolução passo a passo</h2><p>Como o custo do item foi formado, com os números reais da simulação atual.</p></div></div>
+          <div class="app-card"><div class="app-card-title"><h3>Como este resultado foi formado</h3><span id="resolution-view" class="chip chip-green">por produto</span></div><div id="resolution-steps" class="resolution-steps"></div></div>
+        </section>
+
+        <!-- ============ GUIA ============ -->
+        <section id="panel-guia" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Guia de operação</h2><p>Fundamentos do rateio de armazenagem e roteiro para usar o sistema.</p></div></div>
+          <div class="row g-3">
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Roteiro de uso</h3><div class="steps-list">
+              <div class="step-row"><span>01</span><div><h3>Carregue um cenário</h3><p>Escolha um problema na aba Cenário ou no seletor superior. Todos os dados são preenchidos e simulados.</p></div></div>
+              <div class="step-row"><span>02</span><div><h3>Leia a situação</h3><p>Entenda sintomas e a pergunta de decisão antes de mexer nos números.</p></div></div>
+              <div class="step-row"><span>03</span><div><h3>Teste hipóteses na Simulação</h3><p>Altere dias de permanência, picks, posições ou custos fixos e veja o efeito ao vivo.</p></div></div>
+              <div class="step-row"><span>04</span><div><h3>Compare no Dashboard</h3><p>Filtre cenários, indicador e dimensão para ver onde o custo se concentra.</p></div></div>
+              <div class="step-row"><span>05</span><div><h3>Documente na Resolução</h3><p>Use o passo a passo e exporte o CSV como evidência da análise.</p></div></div>
+            </div></div></div>
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Fórmulas e glossário</h3>
+              <ul class="formula-list" style="list-style:none;padding:0;display:grid;gap:.4rem">
+                <li><code>Posição-dia = posições ocupadas × dias armazenados</code></li>
+                <li><code>Taxa posição-dia = pool sem picking ÷ posições-dia totais do armazém</code></li>
+                <li><code>Custo do item = (posição-dia do item × taxa) + (picks do item ÷ picks totais × custo de picking)</code></li>
+              </ul>
+              <p class="small text-secondary"><b>Driver</b>: métrica usada para ratear um custo (posição-dia, pick, m², unidade). <b>Pool</b>: conjunto de custos fixos e variáveis do período a distribuir. <b>Picking</b>: separação de itens para atender pedidos. <b>Curva ABC/XYZ</b>: classificação por giro/valor (A, B, C) e variabilidade da demanda (X, Y, Z), útil para decidir endereçamento e acurácia.</p>
+              <p class="small text-secondary mb-0">Ferramenta demonstrativa: substitua os valores pelos custos reais do seu armazém.</p>
+            </div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

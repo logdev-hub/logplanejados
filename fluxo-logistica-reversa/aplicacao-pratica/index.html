@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Logística reversa na prática: coleta pelo app Rota Reversa, transporte, recepção, laudo e destinação (troca, doação ou reciclagem), com hotspots no 3D.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Logística Reversa na Prática</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23c88b55%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23101513%27%3ELP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="app.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body data-bs-theme="dark">
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" data-act="home" aria-label="Voltar ao início">
+        <span class="emblem" aria-hidden="true">LP</span>
+        <span class="brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>LOGÍSTICA REVERSA · NA PRÁTICA</small></span>
+      </a>
+      <nav class="stepper" id="stepper" aria-label="Etapas da apresentação"></nav>
+      <div class="top-actions">
+        <button class="btn btn-sm btn-outline-gold" id="btn-case" type="button" title="Trocar de caso">⇄ <span>Caso</span></button> <button class="btn btn-sm btn-outline-gold" id="btn-help" type="button" title="Atalhos e dicas">?</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage" id="stage" aria-label="Maquete 3D interativa">
+        <canvas id="gl"></canvas>
+        <div class="pins" id="pins"></div>
+        <div class="loading" id="loading"><div class="spinner-border text-warning" role="status"></div><p>Carregando o escritório 3D…</p></div>
+        <div class="loading error d-none" id="load-error">
+          <p><strong>Não foi possível carregar a maquete 3D.</strong></p>
+          <p>Abra esta página por um servidor local (o navegador bloqueia o carregamento do arquivo .glb em <code>file://</code>):</p>
+          <pre>abrir.bat   (na pasta FINAL)</pre>
+          <p>e acesse <code>http://localhost:8000/fluxo-logistica-reversa/aplicacao-pratica/</code></p>
+        </div>
+
+        <div class="choose" id="choose"><div class="choose-in"><div class="kicker">Rota Reversa · Logística reversa na prática</div><h2 class="serif">Escolha o caso para acompanhar</h2><p>Os dois casos usam o mesmo app, mas terminam em destinos diferentes. Você pode trocar de caso a qualquer momento.</p>
+          <div class="choose-grid"><button type="button" data-case="mesa"><span class="ico">🪑</span><b>Substituir a mesa</b><em>Pós-consumo</em><small>Coletar a mesa antiga e destiná-la para doação, reciclagem ou descarte correto, com comprovação.</small></button>
+          <button type="button" data-case="prat"><span class="ico">📚</span><b>Devolver as prateleiras</b><em>Pós-venda / garantia</em><small>Recolher estantes com defeito, fazer o laudo e decidir por troca, reparo, crédito ou devolução.</small></button></div></div></div>
+        <div class="hud hud-tl" id="hud-stage"></div>
+        <div class="hud costhud" id="costhud" role="button" tabindex="0" title="Custos acumulados da operação (clique para detalhar)"></div>
+        <div class="hud hud-tr">
+          <button class="hud-btn" id="btn-reset" type="button" title="Recentralizar câmera (R)"><i class="bi">⌖</i></button>
+          <button class="hud-btn" id="btn-rotate" type="button" title="Girar automaticamente (G)" aria-pressed="false"><i class="bi">⟳</i></button>
+          <button class="hud-btn" id="btn-xray" type="button" title="Isolar peça em foco (X)" aria-pressed="true"><i class="bi">◐</i></button>
+          <button class="hud-btn" id="btn-full" type="button" title="Tela cheia (F)"><i class="bi">⛶</i></button>
+        </div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="Explicação passo a passo"></aside>
+    </main>
+
+    <footer class="dock">
+      <div class="dock-controls">
+        <button class="dock-btn" id="btn-prev" type="button" title="Anterior (←)">‹</button>
+        <button class="dock-btn dock-play" id="btn-play" type="button" title="Modo automático (Espaço)" aria-pressed="false"><span id="play-ico">▶</span><span id="play-txt">Automático</span></button>
+        <button class="dock-btn" id="btn-next" type="button" title="Próximo (→)">›</button>
+      </div>
+      <div class="dock-track">
+        <div class="dock-label"><span id="dock-title">—</span><span id="dock-count">0 / 0</span></div>
+        <div class="track"><i id="track-total"></i><i id="track-dwell"></i></div>
+      </div>
+      <div class="dock-opts">
+        <label class="dock-opt" title="Velocidade do modo automático">
+          <span>Ritmo</span>
+          <select id="speed" class="form-select form-select-sm">
+            <option value="1.6">Calmo</option>
+            <option value="1" selected>Normal</option>
+            <option value="0.6">Rápido</option>
+          </select>
+        </label>
+        <div class="form-check form-switch dock-opt">
+          <input class="form-check-input" type="checkbox" role="switch" id="narrate">
+          <label class="form-check-label" for="narrate">Narração</label>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title fs-5">Como usar esta apresentação</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+        <div class="modal-body">
+          <ul class="help-list">
+            <li><b>Dois casos</b>: <em>Substituir a mesa</em> (pós-consumo) e <em>Devolver as prateleiras com defeito</em> (pós-venda). Troque quando quiser pelo botão “Caso”.</li>
+            <li><b>Pontos numerados</b> no 3D são os <em>hotspots</em>: clique para ver recursos, documentos, prazos e controles de cada ponto.</li>
+            <li><b>Arraste</b> para girar, <b>role</b> para aproximar. A câmera voa do escritório do cliente, pela rua e rota, até o centro de logística reversa.</li>
+            <li><b>Modo automático</b> percorre as 12 etapas; ative a <b>narração</b> para ouvir cada explicação. Teclado: <kbd>←</kbd> <kbd>→</kbd>, <kbd>Espaço</kbd>, <kbd>R</kbd>, <kbd>X</kbd>, <kbd>G</kbd>, <kbd>F</kbd>.</li>
+            <li>Simuladores: <b>app Rota Reversa</b>, <b>RMA</b>, <b>planejamento de coleta</b>, <b>desmontagem na maquete</b>, <b>carga e viagem</b>, <b>recepção</b>, <b>laudo</b>, <b>destinação</b> e <b>custos</b>. Prazos, custos e regras são premissas didáticas; valide com contratos, legislação e parceiros homologados.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

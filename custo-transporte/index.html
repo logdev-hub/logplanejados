@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de simulação de custos de transporte por modal com cenários logísticos, dashboard e diagnóstico.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Custos de Transporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#panel-simulacao" data-goto="panel-simulacao">Pular para a simulação</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Navegação do sistema">
+      <a class="app-brand" href="#" data-goto="panel-cenario" aria-label="LOGPLANEJADOS, cenário">
+        <span class="brand-emblem" aria-hidden="true">LP</span>
+        <span class="app-brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>CUSTO DE TRANSPORTE</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Seções">
+        <div class="app-nav-label">Módulo</div>
+        <ul class="app-tabs" role="tablist" data-sync-hash aria-orientation="vertical">
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-cenario" aria-controls="panel-cenario"><span class="app-tab-icon" data-icon="truck"></span><span class="app-tab-label">Cenário</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-simulacao" aria-controls="panel-simulacao"><span class="app-tab-icon" data-icon="sliders"></span><span class="app-tab-label">Simulação</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-dashboard" aria-controls="panel-dashboard"><span class="app-tab-icon" data-icon="chart"></span><span class="app-tab-label">Dashboard</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-resolucao" aria-controls="panel-resolucao"><span class="app-tab-icon" data-icon="list"></span><span class="app-tab-label">Resolução</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-guia" aria-controls="panel-guia"><span class="app-tab-icon" data-icon="book"></span><span class="app-tab-label">Guia</span></button></li>
+        </ul>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-status"><i></i><span>Simulação em tempo real</span></div>
+        <button type="button" class="app-collapse" id="app-collapse" aria-expanded="true">‹ <span>Recolher menu</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar-title"><small>Custo de transporte</small><h1 id="app-title">Cenário</h1></div>
+        <div class="app-topbar-actions">
+          <div class="scenario-picker"><label for="scenario-quick">Cenário</label><select id="scenario-quick" aria-label="Carregar cenário"></select></div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ============ CENÁRIO ============ -->
+        <section id="panel-cenario" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Escolha o problema logístico e veja a simulação pronta</h2><p>Cada cenário carrega a rota, o modal e todos os custos, executa o cálculo e atualiza cartões, gráficos e dashboard.</p></div><span id="result-scenario" class="chip chip-gold">Cenário A</span></div>
+          <div class="scenario-strip" aria-label="Cenários de transporte">
+            <button type="button" class="scenario-card active" data-preset="urban"><div class="sc-top"><span class="sc-num">A</span><span class="chip">VUC · 14 paradas</span></div><strong>Janela urbana e baixa ocupação</strong><small>Muitas paradas curtas, restrição de circulação e veículo rodando com metade da carga.</small></button>
+            <button type="button" class="scenario-card" data-preset="regional"><div class="sc-top"><span class="sc-num">B</span><span class="chip">Van · 140 km</span></div><strong>Retorno vazio na rota regional</strong><small>A van entrega bem na ida, mas volta praticamente vazia e dobra a quilometragem.</small></button>
+            <button type="button" class="scenario-card" data-preset="consolid"><div class="sc-top"><span class="sc-num">C</span><span class="chip">Caminhão · 35 m³</span></div><strong>Consolidar ou usar frete fracionado</strong><small>Qual ocupação faz o caminhão próprio vencer o frete por m³ da transportadora?</small></button>
+            <button type="button" class="scenario-card" data-preset="peak"><div class="sc-top"><span class="sc-num">D</span><span class="chip">VUC · 40 viagens</span></div><strong>Pico sazonal no limite da frota</strong><small>Black Friday: hora extra, ajudantes por diária e viagens além da capacidade normal.</small></button>
+            <button type="button" class="scenario-card" data-preset="retry"><div class="sc-top"><span class="sc-num">E</span><span class="chip">VUC · 12% falhas</span></div><strong>Entrega frustrada e reentrega</strong><small>Cliente ausente força segunda tentativa: mais km, reagendamento e custo por entrega maior.</small></button>
+          </div>
+
+          <div class="briefing">
+            <div class="app-card briefing-main" id="case-panel" aria-live="polite"></div>
+            <div class="briefing-side" id="decision-panel"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi-accent"><span>Custo mensal da operação</span><strong id="ov-monthly">—</strong><small id="ov-monthly-sub">—</small></div>
+            <div class="kpi"><span>Custo por viagem</span><strong id="ov-trip">—</strong><small id="ov-trip-sub">—</small></div>
+            <div class="kpi kpi-alert"><span>Custo por entrega</span><strong id="ov-delivery">—</strong><small id="ov-delivery-sub">—</small></div>
+            <div class="kpi"><span>Custo por km</span><strong id="ov-km">—</strong><small id="ov-km-sub">—</small></div>
+            <div class="kpi kpi-good"><span>Custo por m³ útil</span><strong id="ov-m3">—</strong><small id="ov-m3-sub">—</small></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Composição mensal</h3><small>fixos × variáveis</small></div><div class="chart-canvas-wrap"><canvas id="monthlyDoughnutChart" role="img" aria-label="Gráfico de rosca com a composição do custo mensal"></canvas></div><div class="breakdown-legend" id="doughnut-legend"></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Diluição por entrega</h3><small id="dilution-live">—</small></div><div class="chart-canvas-wrap"><canvas id="dilutionChart" role="img" aria-label="Gráfico de linha do custo por entrega conforme as entregas por viagem"></canvas></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Cenários lado a lado</h3><small>custo por entrega</small></div><div class="chart-canvas-wrap"><canvas id="scenarioChart" role="img" aria-label="Gráfico comparando o custo por entrega entre os cenários"></canvas></div></div></div>
+          </div>
+        </section>
+
+        <!-- ============ SIMULAÇÃO ============ -->
+        <section id="panel-simulacao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Área de simulação</h2><p>Edite qualquer valor à esquerda; os resultados à direita recalculam na hora. Recarregue um cenário completo pelo seletor da barra superior.</p></div></div>
+          <div class="workspace">
+            <div><form id="transport-form" class="calculator-shell">
+                <div class="calculator-header"><div><span class="panel-kicker">Entradas da apuração</span><h3 id="active-scenario">Cenário A · VUC urbano</h3></div><button type="button" id="reset-preset" class="btn btn-sm btn-outline-secondary">Reaplicar preset</button></div>
+                <div class="view-tabs mb-4" role="tablist" aria-label="Dimensão de apuração"><button type="button" class="view-tab active" data-view="monthly" role="tab">Por mês</button><button type="button" class="view-tab" data-view="trip" role="tab">Por viagem</button><button type="button" class="view-tab" data-view="km" role="tab">Por km</button><button type="button" class="view-tab" data-view="delivery" role="tab">Por entrega</button></div>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-5"><label class="form-label" for="modal-select">Modal<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Tipo de veículo usado na rota. Cada modal tem capacidade e custo fixo diferentes.<span class="hint-example"><b>Exemplo:</b> VUC para entregas urbanas de módulos.</span></span></span></label><select class="form-select form-select-lg" id="modal-select"><option value="vuc">VUC</option><option value="van">Van</option><option value="truck">Caminhão de pequeno porte</option></select><div id="modal-fact" class="form-text">capacidade útil didática · 20 m³</div></div>
+                  <div class="col-md-3"><label class="form-label" for="trips-month">Viagens / mês<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Quantidade de viagens completas realizadas no mês para este modal.<span class="hint-example"><b>Exemplo:</b> 22 viagens/mês em uma rota urbana diária.</span></span></span></label><input class="form-control form-control-lg" id="trips-month" type="number" min="1" step="1" value="22"></div>
+                  <div class="col-md-4"><label class="form-label" for="deliveries-trip">Entregas / viagem<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Número médio de entregas feitas em uma única viagem.<span class="hint-example"><b>Exemplo:</b> 8 entregas por viagem em uma rota de cozinhas.</span></span></span></label><input class="form-control form-control-lg" id="deliveries-trip" type="number" min="1" step="1" value="8"><div class="form-text">Use a média real da rota.</div></div>
+                </div>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-4"><label class="form-label" for="distance-km">Distância / viagem (km)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Distância total percorrida na viagem, incluindo ida, volta e deslocamentos.<span class="hint-example"><b>Exemplo:</b> 38 km para uma rota urbana curta.</span></span></span></label><input class="form-control form-control-lg" id="distance-km" type="number" min="1" step="1" value="38"></div>
+                  <div class="col-md-4"><label class="form-label" for="load-capacity">Capacidade útil (m³)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Volume útil que o veículo consegue transportar.<span class="hint-example"><b>Exemplo:</b> 20 m³ de capacidade útil no VUC.</span></span></span></label><input class="form-control form-control-lg" id="load-capacity" type="number" min="0.1" step="0.5" value="20"></div>
+                  <div class="col-md-4"><label class="form-label" for="load-utilization">Ocupação média (%)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Percentual da capacidade útil realmente ocupado pela carga.<span class="hint-example"><b>Exemplo:</b> 72% de ocupação média.</span></span></span></label><div class="input-with-suffix"><input class="form-control form-control-lg" id="load-utilization" type="number" min="1" max="100" step="1" value="72"><span>%</span></div></div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-lg-6"><div class="cost-group transport-fixed-group"><div class="cost-group-head"><span class="group-icon">01</span><div><h4>Custos fixos mensais</h4><small>Existem mesmo sem rodar</small></div><strong id="fixed-total">R$ 11.000</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Depreciação / leasing<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Depreciação do veículo próprio ou parcela de leasing por mês.<span class="hint-example"><b>Exemplo:</b> R$ 5.200/mês de depreciação ou leasing.</span></span></span></span><input id="fixed-vehicle" type="number" value="5200" min="0" step="100"></label>
+                    <label><span class="field-label-text">Seguro do veículo<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Seguro mensal do veículo.<span class="hint-example"><b>Exemplo:</b> R$ 1.200/mês de seguro.</span></span></span></span><input id="fixed-insurance" type="number" value="1200" min="0" step="100"></label>
+                    <label><span class="field-label-text">IPVA / licenciamento<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>IPVA, licenciamento e taxas anuais rateadas por mês.<span class="hint-example"><b>Exemplo:</b> R$ 300/mês de IPVA rateado.</span></span></span></span><input id="fixed-license" type="number" value="300" min="0" step="50"></label>
+                    <label><span class="field-label-text">Base / administração<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custos de base e administração ligados à operação do veículo.<span class="hint-example"><b>Exemplo:</b> R$ 1.800/mês de base e administração.</span></span></span></span><input id="fixed-base" type="number" value="1800" min="0" step="100"></label>
+                    <label><span class="field-label-text">Motorista fixo / benefícios<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Salário fixo e benefícios do motorista, quando aplicável.<span class="hint-example"><b>Exemplo:</b> R$ 2.500/mês de motorista fixo.</span></span></span></span><input id="fixed-driver" type="number" value="2500" min="0" step="100"></label>
+                    <label><span class="field-label-text">Outro custo fixo<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Outro custo fixo mensal que não se encaixe nas categorias acima.<span class="hint-example"><b>Exemplo:</b> R$ 100/mês de rastreador veicular.</span></span></span></span><input id="fixed-other" type="number" value="0" min="0" step="100"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group transport-variable-group"><div class="cost-group-head"><span class="group-icon">02</span><div><h4>Custos variáveis / viagem</h4><small>Nascem a cada rota</small></div><strong id="variable-total">R$ 368</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Preço do combustível (R$/L)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Preço pago por litro de combustível no período.<span class="hint-example"><b>Exemplo:</b> R$ 6,10 por litro de diesel.</span></span></span></span><input id="variable-fuel-price" type="number" value="6.10" min="0" step="0.01"></label>
+                    <label><span class="field-label-text">Rendimento (km/L)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Quantos quilômetros o veículo roda por litro de combustível.<span class="hint-example"><b>Exemplo:</b> 8,5 km/L em rota urbana.</span></span></span></span><input id="variable-efficiency" type="number" value="8.5" min="0.1" step="0.1"></label>
+                    <label><span class="field-label-text">Manutenção (R$/km)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo médio de manutenção por quilômetro rodado.<span class="hint-example"><b>Exemplo:</b> R$ 0,42/km de manutenção.</span></span></span></span><input id="variable-maintenance" type="number" value="0.42" min="0" step="0.01"></label>
+                    <label><span class="field-label-text">Pedágio / viagem<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Valor de pedágio pago em uma viagem.<span class="hint-example"><b>Exemplo:</b> R$ 12 de pedágio na rota.</span></span></span></span><input id="variable-toll" type="number" value="0" min="0" step="1"></label>
+                    <label><span class="field-label-text">Carga e descarga / viagem<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo de carga e descarga por viagem (equipe, equipamento).<span class="hint-example"><b>Exemplo:</b> R$ 45 por viagem em carga/descarga.</span></span></span></span><input id="variable-loading" type="number" value="45" min="0" step="1"></label>
+                    <label><span class="field-label-text">Outro custo variável<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Outro custo que nasce a cada viagem.<span class="hint-example"><b>Exemplo:</b> R$ 10 em diária extra.</span></span></span></span><input id="variable-other" type="number" value="0" min="0" step="1"></label>
+                  </div></div></div>
+                </div>
+                <div class="custom-note"><span>i</span><p><strong>Como configurar:</strong> informe a distância total da rota — ida, retorno e deslocamentos — e mantenha o mesmo período para combustível, manutenção, viagens e custos fixos.</p></div>
+                <div class="d-flex flex-wrap gap-2 justify-content-end mt-4"><button type="button" id="export-csv" class="btn btn-outline-light">Exportar CSV</button><button type="button" id="print-report" class="btn btn-outline-light">Imprimir análise</button></div>
+              </form></div>
+            <aside class="workspace-results" aria-label="Resultados ao vivo">
+              <div class="kpi-grid">
+                <div class="kpi kpi-accent"><span>Custo mensal</span><strong id="metric-monthly">R$ 0</strong><small>fixos + variáveis × viagens <span id="formula-modal" class="chip">—</span></small></div>
+                <div class="kpi"><span>Por viagem</span><strong id="metric-trip">R$ 0</strong><small id="metric-trip-detail">—</small></div>
+                <div class="kpi kpi-alert"><span>Por entrega</span><strong id="metric-delivery">R$ 0</strong><small id="metric-delivery-detail">—</small></div>
+                <div class="kpi"><span>Por km</span><strong id="metric-km">R$ 0</strong><small id="metric-fixed-share">—</small></div>
+              </div>
+              <div class="app-card"><div class="app-card-title"><h3 id="breakdown-title">Composição mensal</h3></div><div id="breakdown-list"></div></div>
+              <div class="insight-card"><span class="panel-kicker">Leitura sugerida</span><h3 id="insight-title" style="font-size:1.35rem">—</h3><p id="insight-text">—</p><div class="insight-action"><span class="action-icon">↗</span><span id="insight-action">—</span></div></div>
+              <div class="formula-card"><strong>Fórmula aplicada</strong><p id="formula-text">—</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section id="panel-dashboard" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Dashboard comparativo</h2><p>Compare os cinco cenários e o que você está editando agora. Filtre por cenário e por indicador.</p></div></div>
+          <div class="dash-filters">
+            <label>Cenário<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Escolha quais cenários aparecem no gráfico, nos indicadores e na tabela.<span class="hint-example"><b>Exemplo:</b> selecione só "Atual" para comparar o que você está editando agora.</span></span></span>
+              <select id="dash-scenario"><option value="all">Todos os cenários</option><option value="urban">A · Janela urbana</option><option value="regional">B · Retorno vazio</option><option value="consolid">C · Consolidar ou fracionar</option><option value="peak">D · Pico sazonal</option><option value="retry">E · Reentrega</option><option value="current">Atual (simulador)</option></select>
+            </label>
+            <label>Indicador<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Define qual indicador é comparado no gráfico de barras e nos indicadores.<span class="hint-example"><b>Exemplo:</b> "Custo por entrega" para comparar o que chega ao cliente.</span></span></span>
+              <select id="dash-metric"><option value="monthly">Custo mensal</option><option value="trip">Custo por viagem</option><option value="km">Custo por km</option><option value="delivery">Custo por entrega</option></select>
+            </label>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span>Indicador médio (filtro atual)</span><strong id="dash-kpi-avg">—</strong><small id="dash-kpi-avg-sub">—</small></div>
+            <div class="kpi kpi-alert"><span>Maior valor</span><strong id="dash-kpi-max">—</strong><small id="dash-kpi-max-sub">—</small></div>
+            <div class="kpi kpi-good"><span>Menor valor</span><strong id="dash-kpi-min">—</strong><small id="dash-kpi-min-sub">—</small></div>
+            <div class="kpi kpi-accent"><span>Variação entre cenários</span><strong id="dash-kpi-range">—</strong><small>(maior − menor) ÷ menor</small></div>
+          </div>
+          <div class="dash-grid">
+            <div class="app-card"><div class="app-card-title"><h3 id="dash-comparison-title">Custo mensal</h3><small>comparação filtrada</small></div><div class="chart-canvas-wrap"><canvas id="modalComparisonChart" role="img" aria-label="Gráfico de barras comparando o indicador selecionado entre os cenários filtrados"></canvas></div></div>
+            <div class="app-card"><div class="app-card-title"><h3>Composição por cenário</h3><small>fixos, combustível, manutenção, outras</small></div><div class="chart-canvas-wrap"><canvas id="dashCompositionChart" role="img" aria-label="Gráfico empilhado com a composição do custo mensal por cenário"></canvas></div></div>
+          </div>
+          <div class="app-card table-responsive comparison-table-wrap">
+            <table class="table align-middle mb-0"><thead><tr><th>Cenário</th><th>Custo mensal</th><th>Por viagem</th><th>Por entrega</th><th>Por km</th><th>Leitura</th></tr></thead><tbody id="comparison-body"></tbody></table>
+          </div>
+        </section>
+
+        <!-- ============ RESOLUÇÃO ============ -->
+        <section id="panel-resolucao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Resolução passo a passo</h2><p>Como o custo da rota do cenário atual foi formado, com os números reais da simulação.</p></div></div>
+          <div id="resolution-section" class="resolution-section app-resolution"></div>
+        </section>
+
+        <!-- ============ GUIA ============ -->
+        <section id="panel-guia" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Guia de operação</h2><p>Fundamentos do cálculo e roteiro para usar o sistema.</p></div></div>
+          <div class="row g-3">
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Roteiro de uso</h3><div class="steps-list">
+              <div class="step-row"><span>01</span><div><h3>Carregue um cenário</h3><p>Escolha um cenário na aba Cenário ou no seletor da barra superior: rota, modal e custos são preenchidos e simulados.</p></div></div>
+              <div class="step-row"><span>02</span><div><h3>Leia o problema logístico</h3><p>Entenda a situação, os sintomas e a pergunta de decisão antes de mexer nos números.</p></div></div>
+              <div class="step-row"><span>03</span><div><h3>Teste hipóteses na Simulação</h3><p>Aumente a ocupação, reduza a distância ou ajuste entregas por viagem e observe o custo por entrega.</p></div></div>
+              <div class="step-row"><span>04</span><div><h3>Compare no Dashboard</h3><p>Filtre cenários e indicadores para ver onde o fixo, o combustível ou a reentrega pesam mais.</p></div></div>
+              <div class="step-row"><span>05</span><div><h3>Documente na Resolução</h3><p>Use o passo a passo e exporte o CSV como evidência da análise.</p></div></div>
+            </div></div></div>
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Fórmulas e glossário</h3>
+              <ul class="formula-list" style="list-style:none;padding:0;display:grid;gap:.4rem">
+                <li><code>Combustível = (distância ÷ rendimento) × preço do litro</code></li>
+                <li><code>Manutenção = distância × custo por km</code></li>
+                <li><code>Custo mensal = fixos + (variáveis por viagem × viagens)</code></li>
+                <li><code>Custo por entrega = custo mensal ÷ (viagens × entregas por viagem)</code></li>
+              </ul>
+              <p class="small text-secondary"><b>VUC</b>: veículo urbano de carga. <b>Ocupação</b>: parcela da capacidade realmente usada. <b>Retorno vazio</b>: trecho de volta sem carga. <b>Frete fracionado</b>: carga dividida com outros embarcadores e cobrada por m³ ou peso. <b>Reentrega</b>: segunda tentativa após falha na primeira.</p>
+              <p class="small text-secondary mb-0">Ferramenta demonstrativa: substitua os valores pelos custos reais da sua frota e rota.</p>
+            </div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

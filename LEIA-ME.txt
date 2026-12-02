@@ -1,0 +1,30 @@
+﻿LOGPLANEJADOS - PASTA FINAL
+
+COMO ABRIR
+1. Dê dois cliques em abrir.bat (precisa de Python instalado).
+2. O navegador abre a página inicial em http://localhost:8000/
+3. Mantenha a janela preta aberta enquanto usar.
+
+Alternativa: no terminal, dentro desta pasta:  python -m http.server 8000
+
+Os PDFs abrem direto, sem servidor. As apresentações 3D precisam do servidor
+e de internet na primeira carga (bibliotecas por CDN).
+
+O QUE HÁ AQUI
+index.html                      página inicial com todos os links
+briefing-solucoes.pdf           briefing curto de todas as ferramentas
+briefing-site-comercial.pdf     briefing do site comercial
+guia-apresentacao-solucoes.pdf  roteiro integrado das cinco apresentações 3D
+comercial/                      site comercial
+custo-producao/                 simulador, apresentação 3D e manual
+custo-qualidade/                simulador, apresentação 3D e manual
+custo-armazenagem/              simulador, apresentação 3D e manual
+custo-transporte/               simulador, apresentação 3D e manual
+fluxo-logistica-reversa/        simulador, apresentação 3D e manual
+rastreamento-pedido/            console de rastreamento
+manual-esg-ods/                 manual ESG/ODS e PDF
+orientacoes-equipes/            guia das equipes
+capas/                          imagens da página inicial
+documentos/                     tutoriais, impressos e enunciado do projeto
+
+Projeto acadêmico LOG N35. Empresa fictícia; valores e regras são didáticos.

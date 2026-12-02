@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de logística reversa: fluxo técnico, cenários de retorno, simulação de recuperação de valor e dashboard comparativo.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Fluxo Reverso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#panel-simulacao" data-goto="panel-simulacao">Pular para a simulação</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Navegação do sistema">
+      <a class="app-brand" href="#" data-goto="panel-cenario" aria-label="LOGPLANEJADOS, cenário">
+        <span class="brand-emblem" aria-hidden="true">LP</span>
+        <span class="app-brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>FLUXO REVERSO</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Seções">
+        <div class="app-nav-label">Módulo</div>
+        <ul class="app-tabs" role="tablist" data-sync-hash aria-orientation="vertical">
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-cenario" aria-controls="panel-cenario"><span class="app-tab-icon" data-icon="target"></span><span class="app-tab-label">Cenário</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-fluxo" aria-controls="panel-fluxo"><span class="app-tab-icon" data-icon="flow"></span><span class="app-tab-label">Fluxo</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-simulacao" aria-controls="panel-simulacao"><span class="app-tab-icon" data-icon="sliders"></span><span class="app-tab-label">Simulação</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-dashboard" aria-controls="panel-dashboard"><span class="app-tab-icon" data-icon="chart"></span><span class="app-tab-label">Dashboard</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-resolucao" aria-controls="panel-resolucao"><span class="app-tab-icon" data-icon="list"></span><span class="app-tab-label">Resolução</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-guia" aria-controls="panel-guia"><span class="app-tab-icon" data-icon="book"></span><span class="app-tab-label">Guia</span></button></li>
+        </ul>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-status"><i></i><span>Simulação em tempo real</span></div>
+        <button type="button" class="app-collapse" id="app-collapse" aria-expanded="true">‹ <span>Recolher menu</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar-title"><small>Logística reversa</small><h1 id="app-title">Cenário</h1></div>
+        <div class="app-topbar-actions">
+          <div class="scenario-picker"><label for="scenario-quick">Cenário</label><select id="scenario-quick" aria-label="Carregar cenário"></select></div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ============ CENÁRIO ============ -->
+        <section id="panel-cenario" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Escolha o retorno e veja o resultado pronto</h2><p>Cada cenário carrega os dados do lote, executa a simulação, destaca a etapa crítica do fluxo e atualiza cartões, gráficos e dashboard.</p></div><span id="result-scenario" class="chip chip-gold">Cenário A</span></div>
+          <div class="scenario-strip" aria-label="Cenários de logística reversa">
+            <button type="button" class="scenario-card active" data-preset="damage"><div class="sc-top"><span class="sc-num">A</span><span class="chip">85 painéis</span></div><strong>Avaria no transporte</strong><small>Painéis laminados chegam lascados: frete reverso e reembalagem pesam.</small></button>
+            <button type="button" class="scenario-card" data-preset="warranty"><div class="sc-top"><span class="sc-num">B</span><span class="chip">400 kits</span></div><strong>Garantia de corrediças</strong><small>Reparar ou descartar? Alto volume e baixo valor unitário.</small></button>
+            <button type="button" class="scenario-card" data-preset="regret"><div class="sc-top"><span class="sc-num">C</span><span class="chip">18 móveis</span></div><strong>Arrependimento sob medida</strong><small>Direito de 7 dias em produto que só serve ao cliente original.</small></button>
+            <button type="button" class="scenario-card" data-preset="recall"><div class="sc-top"><span class="sc-num">D</span><span class="chip">1.500 peças</span></div><strong>Recall de fornecedor</strong><small>Lote de dobradiças com defeito, inspeção 100% e crédito parcial.</small></button>
+            <button type="button" class="scenario-card" data-preset="recycle"><div class="sc-top"><span class="sc-num">E</span><span class="chip">2.200 volumes</span></div><strong>Sobras e embalagens</strong><small>Pós-consumo: coleta consolidada e venda de sucata.</small></button>
+          </div>
+
+          <div class="briefing">
+            <div class="app-card briefing-main" id="case-panel" aria-live="polite"></div>
+            <div class="briefing-side" id="decision-panel"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi"><span>Valor bruto do lote</span><strong id="ov-gross">—</strong><small id="ov-units">—</small></div>
+            <div class="kpi kpi-alert"><span>Custo reverso total</span><strong id="ov-cost">—</strong><small id="ov-cost-unit">—</small></div>
+            <div class="kpi kpi-good"><span>Valor recuperado</span><strong id="ov-recovered">—</strong><small id="ov-recovered-note">—</small></div>
+            <div class="kpi kpi-accent"><span>Saldo econômico</span><strong id="ov-net">—</strong><small id="ov-net-note">—</small></div>
+            <div class="kpi"><span>Retorno sobre o custo</span><strong id="ov-roi">—</strong><small>valor recuperado ÷ custo reverso</small></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-7"><div class="app-card h-100"><div class="app-card-title"><h3>Do valor bruto ao saldo econômico</h3><small>cascata do lote</small></div><div class="chart-canvas-wrap"><canvas id="waterfall-chart" role="img" aria-label="Gráfico em cascata mostrando como o valor bruto do lote se transforma em saldo econômico após perdas, desconto de revenda e custo reverso"></canvas></div></div></div>
+            <div class="col-lg-5"><div class="app-card h-100"><div class="app-card-title"><h3>Unidades no lote</h3><small>do retorno à revenda</small></div><div class="chart-canvas-wrap"><canvas id="funnel-chart" role="img" aria-label="Gráfico de funil das unidades retornadas, recuperáveis e efetivamente revendidas"></canvas></div></div></div>
+          </div>
+        </section>
+
+        <!-- ============ FLUXO ============ -->
+        <section id="panel-fluxo" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Fluxo técnico do retorno</h2><p>A etapa crítica do cenário atual vem destacada. Clique em qualquer nó para ver entradas, controles, saída e indicador.</p></div><span id="flow-critical" class="chip chip-red">Etapa crítica: —</span></div>
+          <div class="flow-board"><div class="flow-nav" role="tablist" aria-label="Etapas do fluxo reverso"><button class="flow-node active" data-step="trigger" role="tab"><span>01</span><strong>Gatilho</strong><small>por que voltou?</small></button><button class="flow-node" data-step="authorization" role="tab"><span>02</span><strong>Autorização</strong><small>RMA / regra</small></button><button class="flow-node" data-step="collection" role="tab"><span>03</span><strong>Coleta</strong><small>origem / rota</small></button><button class="flow-node" data-step="triage" role="tab"><span>04</span><strong>Triagem</strong><small>laudo / condição</small></button><button class="flow-node" data-step="destination" role="tab"><span>05</span><strong>Destino</strong><small>valor / risco</small></button><button class="flow-node" data-step="closure" role="tab"><span>06</span><strong>Fechamento</strong><small>prova / KPI</small></button></div><div class="flow-connector" aria-hidden="true"><span></span></div><article class="flow-detail" aria-live="polite"><div class="flow-detail-index" id="flow-index">01</div><div class="flow-detail-main"><span class="panel-kicker" id="flow-kicker">Entrada do processo</span><h3 id="flow-title">Gatilho do retorno</h3><p id="flow-description"></p><div class="row g-3 mt-2"><div class="col-md-4"><div class="detail-block"><span>Entradas</span><ul id="flow-inputs"></ul></div></div><div class="col-md-4"><div class="detail-block"><span>Controles</span><ul id="flow-controls"></ul></div></div><div class="col-md-4"><div class="detail-block"><span>Saída</span><ul id="flow-outputs"></ul></div></div></div></div><div class="flow-detail-aside"><span class="aside-label">Indicador-chave</span><strong id="flow-kpi">taxa de retorno por motivo</strong><div class="kpi-rule"></div><span class="aside-label">Responsável</span><strong id="flow-owner">atendimento + qualidade</strong></div></article></div>
+
+          <div class="row g-3 mt-1">
+            <div class="col-lg-6"><div class="ops-card"><div class="ops-card-head"><span class="ops-number">A</span><div><span class="panel-kicker">Controle de entrada</span><h3>Recebimento e quarentena</h3></div></div><div class="ops-list"><div><span>01</span><p><strong>Conferir volume e lacre</strong> registre quantidade, embalagem, avaria aparente, etiqueta e transportador.</p></div><div><span>02</span><p><strong>Identificar unidade</strong> relacione pedido, NF, série, lote, SKU, RMA e fotos da condição.</p></div><div><span>03</span><p><strong>Segregar fisicamente</strong> mantenha o item em quarentena até laudo e decisão de destino.</p></div></div><div class="control-footer"><span>Rastreabilidade mínima</span><strong>pedido · lote · série · RMA · evidência</strong></div></div></div>
+            <div class="col-lg-6"><div class="ops-card"><div class="ops-card-head"><span class="ops-number ops-blue">B</span><div><span class="panel-kicker">Diagnóstico</span><h3>Triagem e classificação</h3></div></div><div class="condition-grid"><button class="condition-card active" data-condition="A"><b>A</b><strong>Revenda</strong><small>sem uso / embalagem íntegra</small></button><button class="condition-card" data-condition="B"><b>B</b><strong>Recondicionar</strong><small>reparo simples / estética</small></button><button class="condition-card" data-condition="C"><b>C</b><strong>Peças</strong><small>aproveitamento controlado</small></button><button class="condition-card" data-condition="D"><b>D</b><strong>Reciclar</strong><small>sem recuperação econômica</small></button></div><div id="condition-note" class="condition-note">Condição A: priorize retorno ao estoque disponível após inspeção e liberação de qualidade.</div></div></div>
+            <div class="col-lg-6"><div class="ops-card"><div class="ops-card-head"><span class="ops-number ops-gold">C</span><div><span class="panel-kicker">Transporte</span><h3>Coleta, consolidação e rota</h3></div></div><div class="route-timeline"><div><span>1</span><p><strong>Origem dispersa</strong> cliente, assistência, loja, ponto de coleta ou operador parceiro.</p></div><div><span>2</span><p><strong>Consolidação</strong> agrupar por região, família, risco, temperatura e destino.</p></div><div><span>3</span><p><strong>Hub reverso</strong> reduzir viagens vazias e liberar frequência por SLA.</p></div></div><div class="control-footer"><span>Decisão de transporte</span><strong>custo por retorno · ocupação · lead time</strong></div></div></div>
+            <div class="col-lg-6"><div class="ops-card"><div class="ops-card-head"><span class="ops-number ops-red">D</span><div><span class="panel-kicker">Conformidade</span><h3>Destino e evidência</h3></div></div><div class="destination-list"><div><span class="dest-dot dest-green"></span><p><strong>Reuso / revenda</strong> laudo aprovado, atualização de estoque e novo ciclo comercial.</p></div><div><span class="dest-dot dest-gold"></span><p><strong>Reparo / remanufatura</strong> ordem de serviço, peças consumidas e teste final.</p></div><div><span class="dest-dot dest-blue"></span><p><strong>Reciclagem / descarte</strong> certificado, manifesto, parceiro homologado e prova de destinação.</p></div></div><div class="control-footer"><span>Fechamento</span><strong>destino comprovado · custo conhecido</strong></div></div></div>
+          </div>
+        </section>
+
+        <!-- ============ SIMULAÇÃO ============ -->
+        <section id="panel-simulacao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Área de simulação</h2><p>Edite o lote à esquerda; saldo, gráficos e recomendação à direita recalculam na hora.</p></div></div>
+          <div class="workspace">
+            <form id="reverse-form" class="app-card" onsubmit="return false">
+              <div class="app-card-title"><div><span class="panel-kicker" style="margin:0">Entradas do lote</span><h3 id="active-scenario" style="font-size:1.25rem;margin-top:.2rem">Cenário A</h3></div><div class="d-flex gap-2"><button type="button" class="app-btn" id="reset-preset">Reaplicar cenário</button><button type="button" class="app-btn" id="export-reverse">Exportar CSV</button></div></div>
+              <div class="row g-3">
+                <div class="col-sm-6"><label class="form-label" for="units">Unidades retornadas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Quantidade total de unidades que voltaram neste lote reverso.<span class="hint-example"><b>Exemplo:</b> 120 unidades de um lote de garantia.</span></span></span></label><input class="form-control form-control-lg" id="units" type="number" min="1" value="120"></div>
+                <div class="col-sm-6"><label class="form-label" for="unit-value">Valor unitário<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Valor de referência de uma unidade nova, usado para calcular o valor bruto do lote.<span class="hint-example"><b>Exemplo:</b> R$ 780 por unidade.</span></span></span></label><input class="form-control form-control-lg" id="unit-value" type="number" min="0" step="10" value="780"></div>
+                <div class="col-sm-6"><label class="form-label" for="freight">Frete reverso / unidade<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Custo de transporte para trazer uma unidade de volta ao hub reverso.<span class="hint-example"><b>Exemplo:</b> R$ 42 por unidade coletada.</span></span></span></label><input class="form-control form-control-lg" id="freight" type="number" min="0" step="0.1" value="42"></div>
+                <div class="col-sm-6"><label class="form-label" for="inspection">Triagem / unidade<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Custo de conferir, testar e classificar a condição de uma unidade.<span class="hint-example"><b>Exemplo:</b> R$ 18 por unidade triada.</span></span></span></label><input class="form-control form-control-lg" id="inspection" type="number" min="0" step="0.1" value="18"></div>
+                <div class="col-sm-6"><label class="form-label" for="rework">Reparo / unidade<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Custo médio de reparo ou recondicionamento de uma unidade recuperável.<span class="hint-example"><b>Exemplo:</b> R$ 65 por unidade reparada.</span></span></span></label><input class="form-control form-control-lg" id="rework" type="number" min="0" step="0.1" value="65"></div>
+                <div class="col-sm-6"><label class="form-label" for="packaging">Embalagem / unidade<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Custo de reembalar a unidade para devolução ao estoque ou revenda.<span class="hint-example"><b>Exemplo:</b> R$ 12 por unidade.</span></span></span></label><input class="form-control form-control-lg" id="packaging" type="number" min="0" step="0.1" value="12"></div>
+                <div class="col-sm-6"><label class="form-label" for="recovery-rate">Taxa recuperável (%)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Percentual das unidades retornadas que passam a triagem e podem ser recuperadas (revenda, reparo ou peças).<span class="hint-example"><b>Exemplo:</b> 72% do lote é recuperável.</span></span></span></label><input class="form-control form-control-lg" id="recovery-rate" type="number" min="0" max="100" step="1" value="72"></div>
+                <div class="col-sm-6"><label class="form-label" for="sale-rate">Valor de revenda (%)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Percentual do valor unitário original que a unidade recuperada realiza no canal de revenda (ou crédito obtido).<span class="hint-example"><b>Exemplo:</b> 84% do valor unitário em um outlet.</span></span></span></label><input class="form-control form-control-lg" id="sale-rate" type="number" min="0" max="100" step="1" value="84"></div>
+              </div>
+              <div class="form-note"><span>i</span><p>O custo de retorno combina transporte, triagem, reparo e embalagem. A recuperação considera unidades aprovadas × valor unitário × percentual de revenda.</p></div>
+            </form>
+
+            <aside class="workspace-results" aria-label="Resultados ao vivo">
+              <div class="kpi-grid">
+                <div class="kpi"><span>Valor bruto</span><strong id="gross-value">R$ 0</strong><small>unidades × valor unitário</small></div>
+                <div class="kpi kpi-alert"><span>Custo reverso</span><strong id="reverse-cost">R$ 0</strong><small>transporte + operação</small></div>
+                <div class="kpi kpi-good"><span>Recuperado</span><strong id="recovered-value">R$ 0</strong><small>após taxa de recuperação</small></div>
+                <div class="kpi kpi-accent"><span>Saldo econômico</span><strong id="net-value">R$ 0</strong><small id="net-caption">recuperado − custo reverso</small></div>
+              </div>
+              <div class="app-card"><div class="app-card-title"><h3 id="result-title">—</h3><span id="result-badge" class="result-badge">positivo</span></div><div class="recovery-bar" style="margin:0"><div class="recovery-label"><span>Composição do lote</span><strong id="recovery-percent">0% recuperável</strong></div><div class="recovery-track"><span id="recovery-fill" style="width:0%"></span></div><div class="recovery-legend"><span><i class="dot-green"></i>recuperado</span><span><i class="dot-red"></i>sem recuperação</span></div></div></div>
+              <div class="app-card"><div class="app-card-title"><h3>Custo reverso por componente</h3><small>por unidade</small></div><div class="chart-canvas-wrap" style="height:200px"><canvas id="cost-mix-chart" role="img" aria-label="Gráfico de rosca com a composição do custo reverso por unidade"></canvas></div></div>
+              <div class="insight-card"><span class="panel-kicker">Recomendação calculada</span><h3 id="decision-title" style="font-size:1.3rem">—</h3><p id="decision-text">—</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section id="panel-dashboard" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Dashboard comparativo</h2><p>Compare os cinco cenários e o lote que você está editando. Filtre por cenário, indicador e componente de custo.</p></div></div>
+          <div class="dash-filters">
+            <label>Cenário<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Escolha quais cenários aparecem nos indicadores, gráficos e na tabela.<span class="hint-example"><b>Exemplo:</b> selecione "Atual" para analisar só o lote que está editando.</span></span></span>
+              <select id="dash-scenario"><option value="all">Todos os cenários</option><option value="damage">A · Avaria no transporte</option><option value="warranty">B · Garantia de corrediças</option><option value="regret">C · Arrependimento sob medida</option><option value="recall">D · Recall de fornecedor</option><option value="recycle">E · Sobras e embalagens</option><option value="current">Atual (simulação)</option></select>
+            </label>
+            <label>Indicador<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Define qual métrica é comparada no gráfico e nos cartões.<span class="hint-example"><b>Exemplo:</b> "Saldo econômico" mostra qual retorno gera ou consome caixa.</span></span></span>
+              <select id="dash-metric"><option value="net">Saldo econômico</option><option value="reverseCost">Custo reverso total</option><option value="recovered">Valor recuperado</option><option value="costPerUnit">Custo reverso por unidade</option><option value="roi">Retorno sobre o custo</option></select>
+            </label>
+            <div class="dash-category-filters"><span>Componentes de custo no gráfico<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Oculta ou mostra componentes do custo reverso no gráfico empilhado.<span class="hint-example"><b>Exemplo:</b> desmarque "Frete" para ver só o custo operacional.</span></span></span></span>
+              <label><input type="checkbox" data-cat="freight" checked> Frete</label>
+              <label><input type="checkbox" data-cat="inspection" checked> Triagem</label>
+              <label><input type="checkbox" data-cat="rework" checked> Reparo</label>
+              <label><input type="checkbox" data-cat="packaging" checked> Embalagem</label>
+            </div>
+          </div>
+          <div class="dash-kpi-row">
+            <div class="metric-card"><span>Média (filtro atual)</span><strong id="dash-kpi-avg">—</strong><small id="dash-kpi-avg-sub">—</small></div>
+            <div class="metric-card"><span>Maior valor</span><strong id="dash-kpi-max">—</strong><small id="dash-kpi-max-sub">—</small></div>
+            <div class="metric-card"><span>Menor valor</span><strong id="dash-kpi-min">—</strong><small id="dash-kpi-min-sub">—</small></div>
+            <div class="metric-card metric-total"><span>Amplitude entre cenários</span><strong id="dash-kpi-range">—</strong><small>maior − menor</small></div>
+          </div>
+          <div class="dash-grid">
+            <div class="chart-card"><div class="chart-card-head"><span class="panel-kicker">Comparação filtrada</span><h3 id="dash-comparison-title">Saldo econômico</h3></div><div class="chart-canvas-wrap"><canvas id="dashComparisonChart" role="img" aria-label="Gráfico comparando o indicador selecionado entre os cenários"></canvas></div></div>
+            <div class="chart-card"><div class="chart-card-head"><span class="panel-kicker">Composição do custo reverso</span><h3>Frete, triagem, reparo e embalagem</h3></div><div class="chart-canvas-wrap"><canvas id="dashCompositionChart" role="img" aria-label="Gráfico empilhado com o custo reverso por componente em cada cenário"></canvas></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Cenário</th><th>Unidades</th><th>Valor bruto</th><th>Custo reverso</th><th>Recuperado</th><th>Saldo</th><th>Retorno</th></tr></thead>
+              <tbody id="dash-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ RESOLUÇÃO ============ -->
+        <section id="panel-resolucao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Resolução passo a passo</h2><p>Da ocorrência registrada à decisão de destino, com os números do cenário atual.</p></div></div>
+          <div class="app-card"><div id="resolution-steps" class="resolution-list"></div></div>
+        </section>
+
+        <!-- ============ GUIA ============ -->
+        <section id="panel-guia" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Guia de operação</h2><p>Conceitos, fórmulas e tipos de retorno que sustentam os cenários.</p></div></div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6 col-xl-3"><article class="definition-card h-100"><span class="definition-index">01</span><div class="definition-icon icon-sale">↺</div><h3>Pós-venda</h3><p>Retorno de produto por garantia, avaria, erro de pedido, assistência técnica ou arrependimento.</p><span class="definition-tag tag-gold">RMA · SLA · garantia</span></article></div>
+            <div class="col-md-6 col-xl-3"><article class="definition-card h-100"><span class="definition-index">02</span><div class="definition-icon icon-use">◌</div><h3>Pós-consumo</h3><p>Produto ou embalagem chega ao fim da vida útil e precisa de coleta, reuso, reciclagem ou destinação.</p><span class="definition-tag tag-sage">retorno · ciclo · uso</span></article></div>
+            <div class="col-md-6 col-xl-3"><article class="definition-card h-100"><span class="definition-index">03</span><div class="definition-icon icon-sort">▦</div><h3>Triagem</h3><p>Conferência física, evidência, diagnóstico, classificação de condição e decisão de destino.</p><span class="definition-tag tag-blue">quarentena · laudo</span></article></div>
+            <div class="col-md-6 col-xl-3"><article class="definition-card h-100"><span class="definition-index">04</span><div class="definition-icon icon-value">↗</div><h3>Recuperação</h3><p>Reparo, recondicionamento, revenda, aproveitamento de peças, reciclagem ou descarte controlado.</p><span class="definition-tag tag-red">valor · risco · compliance</span></article></div>
+          </div>
+          <div class="reverse-glossary mb-3"><div class="glossary-head"><span class="panel-kicker">Glossário e fórmulas do fluxo reverso</span><h3>Da causa do retorno ao saldo econômico</h3></div><div class="glossary-grid"><div class="glossary-item"><strong>Pós-venda × pós-consumo</strong><p>Pós-venda retorna por garantia, avaria, erro de pedido ou arrependimento, ainda dentro do ciclo comercial. Pós-consumo retorna ao fim da vida útil do produto ou da embalagem.</p></div><div class="glossary-item"><strong>Custo reverso por unidade</strong><p>Frete reverso + triagem + reparo + embalagem. É o custo que a operação paga só para trazer e tratar o item de volta.</p></div><div class="glossary-item"><strong>Valor recuperado</strong><p>Unidades recuperáveis × valor unitário × taxa de revenda. Mostra quanto do valor original volta a virar caixa.</p></div><div class="glossary-item"><strong>Saldo econômico</strong><p>Valor recuperado − custo reverso total. Só é positivo quando o que foi recuperado paga a operação de trazer, triar e recondicionar o lote.</p></div></div></div>
+          <div class="row g-3 mb-3">
+            <div class="col-lg-4"><article class="case-card h-100"><div class="case-top"><span class="case-code">PÓS-VENDA</span><span>01</span></div><h3>Garantia de móvel</h3><p>Cliente reporta defeito. Atendimento gera RMA, transportador coleta o item, hub registra evidências e qualidade decide reparo, troca ou sucata.</p><div class="case-tags"><span>RMA</span><span>laudo</span><span>OS</span></div></article></div>
+            <div class="col-lg-4"><article class="case-card h-100"><div class="case-top"><span class="case-code">PÓS-CONSUMO</span><span>02</span></div><h3>Embalagem e material</h3><p>Após o uso, embalagem e componentes retornam por ponto de coleta. A consolidação reduz quilômetros e encaminha cada material a parceiro homologado.</p><div class="case-tags"><span>coleta</span><span>triagem</span><span>reciclagem</span></div></article></div>
+            <div class="col-lg-4"><article class="case-card h-100"><div class="case-top"><span class="case-code">E-COMMERCE</span><span>03</span></div><h3>Arrependimento</h3><p>Pedido retorna dentro da política. Conferência comercial, integridade, embalagem e prazo determinam se volta ao estoque disponível ou ao outlet.</p><div class="case-tags"><span>prazo</span><span>estoque</span><span>revenda</span></div></article></div>
+          </div>
+          <div class="governance-card"><div><div class="eyebrow">Governança recomendada</div><h2 style="font-size:1.7rem">Se não há evidência, o retorno não está encerrado.</h2><p>Feche o ciclo com status, responsável, documento, custo, destino e prova. O indicador só é confiável quando a cadeia física e a cadeia de informação terminam juntas.</p></div><button type="button" class="btn btn-gold" data-goto="panel-simulacao">Testar um lote</button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

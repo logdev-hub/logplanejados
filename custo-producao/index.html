@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de simulação de custo de produção de móveis planejados com cenários, dashboard e diagnóstico.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Custo de Produção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#panel-simulacao" data-goto="panel-simulacao">Pular para a simulação</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Navegação do sistema">
+      <a class="app-brand" href="#" data-goto="panel-cenario" aria-label="LOGPLANEJADOS, cenário">
+        <span class="brand-emblem" aria-hidden="true">LP</span>
+        <span class="app-brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>CUSTO DE PRODUÇÃO</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Seções">
+        <div class="app-nav-label">Módulo</div>
+        <ul class="app-tabs" role="tablist" data-sync-hash aria-orientation="vertical">
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-cenario" aria-controls="panel-cenario"><span class="app-tab-icon" data-icon="target"></span><span class="app-tab-label">Cenário</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-simulacao" aria-controls="panel-simulacao"><span class="app-tab-icon" data-icon="sliders"></span><span class="app-tab-label">Simulação</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-dashboard" aria-controls="panel-dashboard"><span class="app-tab-icon" data-icon="chart"></span><span class="app-tab-label">Dashboard</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-resolucao" aria-controls="panel-resolucao"><span class="app-tab-icon" data-icon="list"></span><span class="app-tab-label">Resolução</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-guia" aria-controls="panel-guia"><span class="app-tab-icon" data-icon="book"></span><span class="app-tab-label">Guia</span></button></li>
+        </ul>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-status"><i></i><span>Simulação em tempo real</span></div>
+        <button type="button" class="app-collapse" id="app-collapse" aria-expanded="true">‹ <span>Recolher menu</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar-title"><small>Custo de produção</small><h1 id="app-title">Cenário</h1></div>
+        <div class="app-topbar-actions">
+          <div class="scenario-picker"><label for="scenario-quick">Cenário</label><select id="scenario-quick" aria-label="Carregar cenário"></select></div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ============ CENÁRIO ============ -->
+        <section id="panel-cenario" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Escolha o problema e veja a simulação pronta</h2><p>Cada cenário carrega todos os dados, executa o cálculo e atualiza cartões, gráficos e dashboard.</p></div><span id="result-scenario" class="chip chip-gold">Cenário A</span></div>
+          <div class="scenario-strip" aria-label="Cenários de produção">
+            <button type="button" class="scenario-card active" data-preset="panel"><div class="sc-top"><span class="sc-num">A</span><span class="chip">1 unidade</span></div><strong>Orçamento que não fecha</strong><small>Painel ripado sob medida com margem real menor que a prometida.</small></button>
+            <button type="button" class="scenario-card" data-preset="cabinet"><div class="sc-top"><span class="sc-num">B</span><span class="chip">lote de 3</span></div><strong>Setup que pesa no lote</strong><small>Armários aéreos: o tempo de preparação da CNC domina o custo unitário.</small></button>
+            <button type="button" class="scenario-card" data-preset="kitchen"><div class="sc-top"><span class="sc-num">C</span><span class="chip">8 módulos</span></div><strong>Cozinha com perda e retrabalho</strong><small>Plano de corte ruim, fita descolando e prazo apertado.</small></button>
+            <button type="button" class="scenario-card" data-preset="series"><div class="sc-top"><span class="sc-num">D</span><span class="chip">24 portas</span></div><strong>Série com gargalo na CNC</strong><small>Escala sobre papel, mas rendimento de 87% e hora extra de máquina.</small></button>
+          </div>
+
+          <div class="briefing">
+            <div class="app-card briefing-main" id="case-panel" aria-live="polite"></div>
+            <div class="briefing-side" id="decision-panel"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi-accent"><span>Custo total do lote</span><strong id="ov-total">—</strong><small>diretos + indiretos + perdas</small></div>
+            <div class="kpi"><span>Custo por unidade boa</span><strong id="ov-unit">—</strong><small id="ov-yield">—</small></div>
+            <div class="kpi"><span>Preço sugerido</span><strong id="ov-price">—</strong><small id="ov-margin">—</small></div>
+            <div class="kpi kpi-alert"><span>Perdas no lote</span><strong id="ov-loss">—</strong><small id="ov-loss-share">—</small></div>
+            <div class="kpi kpi-good"><span>Maior direcionador</span><strong id="ov-driver">—</strong><small id="ov-driver-share">—</small></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Composição do custo</h3><small>por categoria</small></div><div class="chart-canvas-wrap"><canvas id="composition-chart" aria-label="Gráfico de composição do custo do lote" role="img"></canvas></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Sensibilidade à perda</h3><small>custo/unidade boa × % de perda</small></div><div class="chart-canvas-wrap"><canvas id="sensitivity-chart" aria-label="Gráfico de sensibilidade da perda de material" role="img"></canvas></div></div></div>
+            <div class="col-lg-4"><div class="app-card h-100"><div class="app-card-title"><h3>Cenários lado a lado</h3><small>custo por unidade boa</small></div><div class="chart-canvas-wrap"><canvas id="scenario-chart" aria-label="Gráfico comparando o custo por unidade entre os cenários" role="img"></canvas></div></div></div>
+          </div>
+        </section>
+
+        <!-- ============ SIMULAÇÃO ============ -->
+        <section id="panel-simulacao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Área de simulação</h2><p>Edite qualquer valor à esquerda; os resultados à direita recalculam na hora. Use os cenários para recarregar um caso completo.</p></div></div>
+          <div class="workspace">
+            <div><form id="production-form" class="calculator-shell">
+                <div class="calculator-header"><div><span class="panel-kicker">Entradas da apuração</span><h3 id="active-scenario">Cenário A · Painel ripado</h3></div><button type="button" id="reset-preset" class="btn btn-sm btn-outline-secondary">Reaplicar preset</button></div>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-5"><label class="form-label" for="product-name">Produto / lote<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Identifique o móvel ou lote para localizar esta apuração depois.<span class="hint-example"><b>Exemplo:</b> Painel ripado demonstrativo.</span></span></span></label><input class="form-control form-control-lg" id="product-name" type="text" value="Painel ripado demonstrativo"></div>
+                  <div class="col-md-3"><label class="form-label" for="batch-qty">Unidades no lote<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Quantidade total de peças produzidas nesta ordem, incluindo as que podem ter perda.<span class="hint-example"><b>Exemplo:</b> 8 módulos em um conjunto de cozinha.</span></span></span></label><input class="form-control form-control-lg" id="batch-qty" type="number" min="1" step="1" value="1"></div>
+                  <div class="col-md-4"><label class="form-label" for="good-qty">Unidades boas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Quantidade de peças aprovadas, sem defeito, ao final do lote.<span class="hint-example"><b>Exemplo:</b> 118 de 120 produzidas (2 tiveram retrabalho).</span></span></span></label><input class="form-control form-control-lg" id="good-qty" type="number" min="1" step="1" value="1"><div id="yield-warning" class="form-text text-warning"></div></div>
+                </div>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6"><label class="form-label" for="loss-rate">Perda de material (%)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Percentual aplicado sobre MDF/chapas e fita de borda, representando sobras e recortes.<span class="hint-example"><b>Exemplo:</b> 4% é uma perda típica de corte em chapas.</span></span></span></label><div class="input-with-suffix"><input class="form-control form-control-lg" id="loss-rate" type="number" min="0" max="100" step="0.1" value="4"><span>%</span></div><div class="form-text">Aplicada sobre MDF/chapas e fita de borda.</div></div>
+                  <div class="col-md-6"><label class="form-label" for="margin-rate">Margem sobre venda (%)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Percentual de margem desejado sobre o preço final de venda (não sobre o custo).<span class="hint-example"><b>Exemplo:</b> 25% de margem sobre o preço de venda.</span></span></span></label><div class="input-with-suffix"><input class="form-control form-control-lg" id="margin-rate" type="number" min="0" max="90" step="0.5" value="25"><span>%</span></div><div class="form-text">Preço sugerido = custo unitário ÷ (1 − margem).</div></div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-lg-6"><div class="cost-group production-materials"><div class="cost-group-head"><span class="group-icon">01</span><div><h4>Materiais / BOM</h4><small>Insumos que entram no móvel</small></div><strong id="materials-total">R$ 523</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">MDF / chapas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo das chapas e painéis usados no lote.<span class="hint-example"><b>Exemplo:</b> R$ 420 em chapas MDF 18&nbsp;mm.</span></span></span></span><input data-category="materials" id="material-mdf" type="number" value="420" min="0" step="10"></label>
+                    <label><span class="field-label-text">Ferragens<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Dobradiças, corrediças, puxadores e parafusos.<span class="hint-example"><b>Exemplo:</b> R$ 40 em ferragens do painel.</span></span></span></span><input data-category="materials" id="material-hardware" type="number" value="40" min="0" step="10"></label>
+                    <label><span class="field-label-text">Fita de borda<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Fita usada no acabamento das bordas das chapas.<span class="hint-example"><b>Exemplo:</b> R$ 38 em fita de borda.</span></span></span></span><input data-category="materials" id="material-edge" type="number" value="38" min="0" step="5"></label>
+                    <label><span class="field-label-text">Embalagem<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Papelão, plástico-bolha e proteção para o transporte.<span class="hint-example"><b>Exemplo:</b> R$ 28 em embalagem do lote.</span></span></span></span><input data-category="materials" id="material-packaging" type="number" value="28" min="0" step="5"></label>
+                    <label><span class="field-label-text">Outro material<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Qualquer insumo que não se encaixe nas categorias acima.<span class="hint-example"><b>Exemplo:</b> R$ 15 em cola ou verniz extra.</span></span></span></span><input data-category="materials" id="material-other" type="number" value="0" min="0" step="5"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group production-labor"><div class="cost-group-head"><span class="group-icon">02</span><div><h4>Mão de obra direta</h4><small>Horas ligadas ao produto</small></div><strong id="labor-total">R$ 215</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Projeto / preparação<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Horas de desenho técnico e preparação do lote antes de cortar.<span class="hint-example"><b>Exemplo:</b> R$ 40 em 1h de preparação.</span></span></span></span><input data-category="labor" id="labor-design" type="number" value="40" min="0" step="10"></label>
+                    <label><span class="field-label-text">Corte e acabamento<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Horas de corte, furação e acabamento das peças.<span class="hint-example"><b>Exemplo:</b> R$ 55 em corte e lixamento.</span></span></span></span><input data-category="labor" id="labor-cut" type="number" value="55" min="0" step="10"></label>
+                    <label><span class="field-label-text">Montagem / finalização<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Horas de montagem final e conferência da peça.<span class="hint-example"><b>Exemplo:</b> R$ 120 em montagem.</span></span></span></span><input data-category="labor" id="labor-assembly" type="number" value="120" min="0" step="10"></label>
+                    <label><span class="field-label-text">Outro custo de mão de obra<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Outras horas diretamente ligadas ao móvel.<span class="hint-example"><b>Exemplo:</b> R$ 20 em retrabalho pontual.</span></span></span></span><input data-category="labor" id="labor-other" type="number" value="0" min="0" step="10"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group production-machine"><div class="cost-group-head"><span class="group-icon">03</span><div><h4>Máquinas e processo</h4><small>Tempo e recursos de fabricação</small></div><strong id="machine-total">R$ 65</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">CNC / seccionadora<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo de uso da máquina de corte, rateado pelo tempo do lote.<span class="hint-example"><b>Exemplo:</b> R$ 40 de CNC para este lote.</span></span></span></span><input data-category="machine" id="machine-cutting" type="number" value="40" min="0" step="10"></label>
+                    <label><span class="field-label-text">Energia / consumo<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Energia elétrica consumida pelas máquinas no processo.<span class="hint-example"><b>Exemplo:</b> R$ 25 de energia no turno.</span></span></span></span><input data-category="machine" id="machine-energy" type="number" value="25" min="0" step="5"></label>
+                    <label><span class="field-label-text">Manutenção / setup<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Ajuste de máquina e manutenção preventiva rateada ao lote.<span class="hint-example"><b>Exemplo:</b> R$ 15 de setup da seccionadora.</span></span></span></span><input data-category="machine" id="machine-maintenance" type="number" value="0" min="0" step="5"></label>
+                    <label><span class="field-label-text">Outro custo de máquina<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Outros recursos de fabricação do lote.<span class="hint-example"><b>Exemplo:</b> R$ 10 em afiação de ferramentas.</span></span></span></span><input data-category="machine" id="machine-other" type="number" value="0" min="0" step="5"></label>
+                  </div></div></div>
+                  <div class="col-lg-6"><div class="cost-group production-indirect"><div class="cost-group-head"><span class="group-icon">04</span><div><h4>Custos indiretos</h4><small>Rateios necessários à operação</small></div><strong id="indirect-total">R$ 115</strong></div><div class="cost-fields">
+                    <label><span class="field-label-text">Fábrica / estrutura rateada<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Aluguel, supervisão e estrutura da fábrica rateados por lote.<span class="hint-example"><b>Exemplo:</b> R$ 80 de estrutura rateada.</span></span></span></span><input data-category="indirect" id="indirect-factory" type="number" value="80" min="0" step="10"></label>
+                    <label><span class="field-label-text">Qualidade / inspeção<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Custo de inspeção e controle de qualidade do lote.<span class="hint-example"><b>Exemplo:</b> R$ 20 em inspeção final.</span></span></span></span><input data-category="indirect" id="indirect-quality" type="number" value="20" min="0" step="5"></label>
+                    <label><span class="field-label-text">Movimentação interna<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Transporte interno de materiais e peças entre setores.<span class="hint-example"><b>Exemplo:</b> R$ 15 em movimentação interna.</span></span></span></span><input data-category="indirect" id="indirect-handling" type="number" value="15" min="0" step="5"></label>
+                    <label><span class="field-label-text">Outro custo indireto<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que entra aqui</strong>Outros rateios necessários à operação.<span class="hint-example"><b>Exemplo:</b> R$ 10 em apoio administrativo.</span></span></span></span><input data-category="indirect" id="indirect-other" type="number" value="0" min="0" step="5"></label>
+                  </div></div></div>
+                </div>
+                <div class="custom-note"><span>i</span><p><strong>Como configurar:</strong> use valores do mesmo lote e período. Se um custo for mensal, rateie por um driver documentado — horas de máquina, unidades, m² ou ordens produzidas.</p></div>
+                <div class="d-flex flex-wrap gap-2 justify-content-end mt-4"><button type="button" id="export-csv" class="btn btn-outline-light">Exportar CSV</button><button type="button" id="print-report" class="btn btn-outline-light">Imprimir análise</button></div>
+              </form></div>
+            <aside class="workspace-results" aria-label="Resultados ao vivo">
+              <div class="kpi-grid">
+                <div class="kpi kpi-accent"><span>Custo do lote</span><strong id="metric-total">R$ 0</strong><small>diretos + indiretos + perdas</small></div>
+                <div class="kpi"><span>Custo unitário</span><strong id="metric-unit">R$ 0</strong><small id="metric-yield">—</small></div>
+                <div class="kpi"><span>Preço sugerido</span><strong id="metric-price">R$ 0</strong><small>com a margem informada</small></div>
+                <div class="kpi kpi-alert"><span>Perdas</span><strong id="metric-loss">R$ 0</strong><small id="metric-loss-share">—</small></div>
+              </div>
+              <div class="app-card"><div class="app-card-title"><h3>Composição do custo</h3><small>lote: <span id="formula-total">R$ 0</span></small></div><div id="breakdown-list"></div></div>
+              <div class="insight-card"><span class="panel-kicker">Leitura sugerida</span><h3 id="insight-title" style="font-size:1.35rem">—</h3><p id="insight-text">—</p><div class="insight-action"><span class="action-icon">↗</span><span id="insight-action">—</span></div></div>
+              <div class="formula-card"><strong>Fórmula aplicada</strong><p id="formula-text">—</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section id="panel-dashboard" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Dashboard comparativo</h2><p>Compare os cenários e o que você está editando agora. Filtre por cenário, indicador e categoria de custo.</p></div></div>
+          <div class="dash-filters">
+            <label>Cenário<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Escolha quais cenários aparecem no gráfico, nos indicadores e na tabela.<span class="hint-example"><b>Exemplo:</b> selecione só "Atual" para comparar o que você está editando agora.</span></span></span>
+              <select id="dash-scenario"><option value="all">Todos os cenários</option><option value="panel">A · Orçamento que não fecha</option><option value="cabinet">B · Setup no lote</option><option value="kitchen">C · Cozinha com perda</option><option value="series">D · Série com gargalo</option><option value="current">Atual (simulador)</option></select>
+            </label>
+            <label>Indicador<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Define qual métrica é comparada no gráfico e nos indicadores.<span class="hint-example"><b>Exemplo:</b> "Preço sugerido" para comparar quanto cada cenário venderia.</span></span></span>
+              <select id="dash-metric"><option value="unitCost">Custo por unidade boa</option><option value="total">Custo total do lote</option><option value="price">Preço sugerido</option><option value="costPerProduced">Custo por unidade produzida</option></select>
+            </label>
+            <div class="dash-category-filters"><span>Categorias no gráfico de composição<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que filtra</strong>Oculta ou mostra categorias de custo no gráfico de composição por cenário.<span class="hint-example"><b>Exemplo:</b> desmarque "Perdas" para comparar só o custo direto.</span></span></span></span>
+              <label><input type="checkbox" data-cat="materials" checked> Materiais</label>
+              <label><input type="checkbox" data-cat="labor" checked> Mão de obra</label>
+              <label><input type="checkbox" data-cat="machine" checked> Máquinas</label>
+              <label><input type="checkbox" data-cat="indirect" checked> Indiretos</label>
+              <label><input type="checkbox" data-cat="loss" checked> Perdas</label>
+            </div>
+          </div>
+
+          <div class="dash-kpi-row">
+            <div class="metric-card"><span>Indicador médio (filtro atual)</span><strong id="dash-kpi-avg">—</strong><small id="dash-kpi-avg-sub">entre os cenários selecionados</small></div>
+            <div class="metric-card production-highlight"><span>Maior valor</span><strong id="dash-kpi-max">—</strong><small id="dash-kpi-max-sub">—</small></div>
+            <div class="metric-card"><span>Menor valor</span><strong id="dash-kpi-min">—</strong><small id="dash-kpi-min-sub">—</small></div>
+            <div class="metric-card metric-total"><span>Variação entre cenários</span><strong id="dash-kpi-range">—</strong><small>(maior − menor) ÷ menor</small></div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="chart-card"><div class="chart-card-head"><span class="panel-kicker">Comparação filtrada</span><h3 id="dash-comparison-title">Custo por unidade boa</h3></div><div class="chart-canvas-wrap"><canvas id="dashComparisonChart" role="img" aria-label="Gráfico comparando o indicador selecionado entre os cenários filtrados"></canvas></div></div>
+            <div class="chart-card"><div class="chart-card-head"><span class="panel-kicker">Composição por cenário</span><h3>Materiais, mão de obra, máquinas, indiretos e perdas</h3></div><div class="chart-canvas-wrap"><canvas id="dashCompositionChart" role="img" aria-label="Gráfico empilhado com a composição do custo por cenário"></canvas></div></div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Cenário</th><th>Produto</th><th>Lote</th><th>Boas</th><th>Custo total</th><th>Custo unitário</th><th>Preço sugerido</th><th>Rendimento</th></tr></thead>
+              <tbody id="dash-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ RESOLUÇÃO ============ -->
+        <section id="panel-resolucao" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Resolução passo a passo</h2><p>Como o custo do cenário atual foi formado, com os números reais da simulação.</p></div></div>
+          <div id="resolution-section" class="resolution-section app-resolution"></div>
+        </section>
+
+        <!-- ============ GUIA ============ -->
+        <section id="panel-guia" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Guia de operação</h2><p>Fundamentos do cálculo e roteiro para usar o sistema.</p></div></div>
+          <div class="row g-3">
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Roteiro de uso</h3><div class="steps-list">
+              <div class="step-row"><span>01</span><div><h3>Carregue um cenário</h3><p>Escolha um dos cenários na aba Cenário ou no seletor da barra superior. Tudo é preenchido e simulado.</p></div></div>
+              <div class="step-row"><span>02</span><div><h3>Leia o problema</h3><p>Entenda a situação, os sintomas e a pergunta de decisão antes de mexer nos números.</p></div></div>
+              <div class="step-row"><span>03</span><div><h3>Teste hipóteses na Simulação</h3><p>Altere perda, lote, rendimento ou margem e observe o efeito ao vivo.</p></div></div>
+              <div class="step-row"><span>04</span><div><h3>Compare no Dashboard</h3><p>Filtre cenários e indicadores para ver qual decisão pesa mais.</p></div></div>
+              <div class="step-row"><span>05</span><div><h3>Documente na Resolução</h3><p>Use o passo a passo e exporte o CSV como evidência da análise.</p></div></div>
+            </div></div></div>
+            <div class="col-lg-6"><div class="app-card h-100"><h3>Fórmulas e glossário</h3>
+              <ul class="formula-list" style="list-style:none;padding:0;display:grid;gap:.4rem">
+                <li><code>Custo do lote = materiais + mão de obra + máquinas + indiretos + perdas</code></li>
+                <li><code>Perda = (MDF + fita de borda) × taxa de perda</code></li>
+                <li><code>Custo unitário = custo do lote ÷ unidades boas</code></li>
+                <li><code>Preço sugerido = custo unitário ÷ (1 − margem)</code></li>
+              </ul>
+              <p class="small text-secondary"><b>BOM</b>: lista de materiais do produto. <b>Setup</b>: tempo de preparar a máquina antes de produzir. <b>Rendimento</b>: unidades boas ÷ unidades produzidas. <b>Driver</b>: critério usado para ratear custos (horas, m², unidades).</p>
+              <p class="small text-secondary mb-0">Ferramenta demonstrativa: substitua os valores pelos custos reais do seu lote.</p>
+            </div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

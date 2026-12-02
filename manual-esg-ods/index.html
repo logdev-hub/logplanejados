@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de gestão ESG e ODS da LOGPLANEJADOS: perfis de empresa, indicadores, materialidade, políticas e plano de 90 dias.">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS · Manual ESG / ODS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#panel-indicadores" data-goto="panel-indicadores">Pular para os indicadores</a>
+  <div class="app-layout">
+    <aside class="app-sidebar" aria-label="Navegação do sistema">
+      <a class="app-brand" href="#" data-goto="panel-perfil" aria-label="LOGPLANEJADOS, perfil">
+        <span class="brand-emblem" aria-hidden="true">LP</span>
+        <span class="app-brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>MANUAL ESG / ODS</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Seções">
+        <div class="app-nav-label">Módulo</div>
+        <ul class="app-tabs" role="tablist" data-sync-hash aria-orientation="vertical">
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-perfil" aria-controls="panel-perfil"><span class="app-tab-icon" data-icon="leaf"></span><span class="app-tab-label">Perfil</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-indicadores" aria-controls="panel-indicadores"><span class="app-tab-icon" data-icon="sliders"></span><span class="app-tab-label">Indicadores</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-ods" aria-controls="panel-ods" data-title="ODS e materialidade"><span class="app-tab-icon" data-icon="target"></span><span class="app-tab-label">ODS e materialidade</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-politicas" aria-controls="panel-politicas" data-title="Políticas e plano"><span class="app-tab-icon" data-icon="list"></span><span class="app-tab-label">Políticas e plano</span></button></li>
+          <li class="nav-item"><button type="button" class="app-tab" role="tab" data-tab-target="panel-guia" aria-controls="panel-guia"><span class="app-tab-icon" data-icon="book"></span><span class="app-tab-label">Guia</span></button></li>
+        </ul>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-status"><i></i><span>Painel editável</span></div>
+        <button type="button" class="app-collapse" id="app-collapse" aria-expanded="true">‹ <span>Recolher menu</span></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar-title"><small>Manual ESG / ODS</small><h1 id="app-title">Perfil</h1></div>
+        <div class="app-topbar-actions">
+          <div class="scenario-picker"><label for="scenario-quick">Perfil</label><select id="scenario-quick" aria-label="Carregar perfil de empresa"></select></div>
+          <a class="app-btn app-btn-primary" href="manual-esg-ods-logplanejados.pdf" target="_blank" rel="noopener">Baixar manual (PDF) ↓</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ============ PERFIL ============ -->
+        <section id="panel-perfil" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Escolha o perfil da empresa e veja o diagnóstico ESG</h2><p>Cada perfil carrega os indicadores, calcula o índice, destaca o ODS, o tema material e a política mais relevantes.</p></div><span id="result-scenario" class="chip chip-gold">Perfil A</span></div>
+          <div class="scenario-strip" aria-label="Perfis de empresa">
+            <button type="button" class="scenario-card active" data-preset="resid"><div class="sc-top"><span class="sc-num">A</span><span class="chip">140 un/mês</span></div><strong>Marcenaria sem controle de resíduos</strong><small>Alto descarte de MDF e quase nenhuma segregação.</small></button>
+            <button type="button" class="scenario-card" data-preset="energia"><div class="sc-top"><span class="sc-num">B</span><span class="chip">900 un/mês</span></div><strong>Fábrica com energia elevada</strong><small>Turno extra e compressores ociosos puxam o kWh por unidade.</small></button>
+            <button type="button" class="scenario-card" data-preset="cadeia"><div class="sc-top"><span class="sc-num">C</span><span class="chip">480 un/mês</span></div><strong>Recicla, mas a cadeia é cega</strong><small>Bom desvio de resíduos, fornecedores sem critério ESG.</small></button>
+            <button type="button" class="scenario-card" data-preset="bench"><div class="sc-top"><span class="sc-num">D</span><span class="chip">600 un/mês</span></div><strong>Benchmark com logística reversa</strong><small>Retornos com destino comprovado e treinamento forte.</small></button>
+            <button type="button" class="scenario-card" data-preset="custodia"><div class="sc-top"><span class="sc-num">E</span><span class="chip">60 projetos</span></div><strong>Sob medida com cadeia de custódia</strong><small>Madeira certificada, rastreabilidade e baixo volume.</small></button>
+          </div>
+
+          <div class="briefing">
+            <div class="app-card briefing-main" id="case-panel" aria-live="polite"></div>
+            <div class="briefing-side" id="decision-panel"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi-accent"><span>Índice ESG ilustrativo</span><strong id="ov-score">—</strong><small id="ov-score-sub">média dos 6 indicadores</small></div>
+            <div class="kpi"><span>Energia por unidade</span><strong id="ov-energy">—</strong><small>kWh por unidade</small></div>
+            <div class="kpi kpi-good"><span>Desvio de resíduos</span><strong id="ov-waste">—</strong><small id="ov-waste-sub">—</small></div>
+            <div class="kpi kpi-alert"><span>Cobertura da cadeia</span><strong id="ov-chain">—</strong><small id="ov-chain-sub">—</small></div>
+            <div class="kpi"><span>Ponto mais fraco</span><strong id="ov-weak">—</strong><small id="ov-weak-sub">menor indicador normalizado</small></div>
+          </div>
+
+          <div class="focus-row" id="focus-row"></div>
+
+          <div class="row g-3">
+            <div class="col-lg-5"><div class="app-card h-100"><div class="app-card-title"><h3>Radar de indicadores</h3><small>normalizado 0–100</small></div><div class="chart-canvas-wrap tall"><canvas id="esg-radar-chart" role="img" aria-label="Radar com os seis indicadores normalizados de 0 a 100, comparados a uma referência ilustrativa de 70 pontos"></canvas></div></div></div>
+            <div class="col-lg-7"><div class="app-card h-100"><div class="app-card-title"><h3>Indicador vs. referência</h3><small>linha em 70 (ilustrativa)</small></div><div class="chart-canvas-wrap tall"><canvas id="esg-bar-chart" role="img" aria-label="Barras comparando cada indicador normalizado com uma linha de referência ilustrativa de 70 pontos"></canvas></div></div></div>
+            <div class="col-12"><div class="app-card h-100"><div class="app-card-title"><h3>Perfis lado a lado</h3><small>índice ESG ilustrativo</small></div><div class="chart-canvas-wrap"><canvas id="profile-chart" role="img" aria-label="Barras com o índice ESG ilustrativo de cada perfil de empresa"></canvas></div></div></div>
+          </div>
+          <p class="small text-secondary mt-3 mb-0">A referência de 70 pontos é ilustrativa, para discussão — não é meta oficial, setorial ou regulatória. Um indicador ESG real precisa de linha de base, escopo e método de verificação próprios da organização.</p>
+        </section>
+
+        <!-- ============ INDICADORES ============ -->
+        <section id="panel-indicadores" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Meça o que a operação consegue mudar</h2><p>Edite a fotografia mensal à esquerda; as intensidades e a cobertura recalculam ao lado. Carregue um perfil para recomeçar de um caso completo.</p></div></div>
+          <div class="workspace">
+            <div class="metrics-form" id="metrics-form">
+              <div class="form-head"><span class="panel-kicker">Base mensal</span><h3 id="active-scenario">Perfil A</h3></div>
+              <div class="row g-3">
+                <div class="col-6"><label class="form-label" for="production">unidades produzidas<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Quantidade total de unidades produzidas no mês, usada como base para calcular as intensidades por unidade.<span class="hint-example"><b>Exemplo:</b> 320 unidades no mês.</span></span></span></label><input class="form-control" id="production" type="number" min="1" value="320"></div>
+                <div class="col-6"><label class="form-label" for="energy">energia (kWh)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Consumo total de energia elétrica da operação no mesmo período da produção.<span class="hint-example"><b>Exemplo:</b> 18.400 kWh no mês, incluindo máquinas e armazém.</span></span></span></label><input class="form-control" id="energy" type="number" min="0" value="18400"></div>
+                <div class="col-6"><label class="form-label" for="water">água (m³)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Volume de água utilizado pela operação no mesmo período.<span class="hint-example"><b>Exemplo:</b> 128 m³ no mês.</span></span></span></label><input class="form-control" id="water" type="number" min="0" value="128"></div>
+                <div class="col-6"><label class="form-label" for="waste">resíduos (kg)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Massa total de resíduos gerados pela operação no período, antes da segregação.<span class="hint-example"><b>Exemplo:</b> 1.640 kg de resíduos no mês.</span></span></span></label><input class="form-control" id="waste" type="number" min="0" value="1640"></div>
+                <div class="col-6"><label class="form-label" for="recycled">resíduos reciclados (kg)<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Parte dos resíduos do campo anterior com destino comprovado de reciclagem ou reaproveitamento.<span class="hint-example"><b>Exemplo:</b> 1.040 kg com destino comprovado, dos 1.640 kg gerados.</span></span></span></label><input class="form-control" id="recycled" type="number" min="0" value="1040"></div>
+                <div class="col-6"><label class="form-label" for="training">horas de treinamento<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Total de horas de capacitação realizadas pela equipe no período.<span class="hint-example"><b>Exemplo:</b> 86 horas no mês.</span></span></span></label><input class="form-control" id="training" type="number" min="0" value="86"></div>
+                <div class="col-6"><label class="form-label" for="suppliers">fornecedores avaliados<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Número de fornecedores que passaram por avaliação de critérios ESG no período.<span class="hint-example"><b>Exemplo:</b> 24 fornecedores avaliados no mês.</span></span></span></label><input class="form-control" id="suppliers" type="number" min="0" value="24"></div>
+                <div class="col-6"><label class="form-label" for="suppliers-total">fornecedores ativos<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Total de fornecedores com compras ativas; a cobertura da cadeia é avaliados ÷ ativos.<span class="hint-example"><b>Exemplo:</b> 24 avaliados de 30 ativos = 80% de cobertura.</span></span></span></label><input class="form-control" id="suppliers-total" type="number" min="1" value="24"></div>
+                <div class="col-6"><label class="form-label" for="reverse">retornos fechados<span class="hint"><button type="button" class="hint-icon">i</button><span class="hint-tip"><strong>O que informar</strong>Quantidade de casos de logística reversa encerrados com evidência de destino final no período.<span class="hint-example"><b>Exemplo:</b> 38 casos fechados com evidência no mês.</span></span></span></label><input class="form-control" id="reverse" type="number" min="0" value="38"></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-4"><button class="btn btn-gold" type="button" id="reset-metrics">Reaplicar perfil</button><button class="btn btn-outline-dark" type="button" id="export-metrics">Exportar indicadores</button></div>
+            </div>
+            <aside class="workspace-results" aria-label="Resultados ao vivo">
+              <div class="metric-dashboard"><div class="dashboard-top"><div><span class="panel-kicker">Leitura calculada</span><h3>Intensidades e cobertura</h3></div><span class="dashboard-live"><i></i> ao vivo</span></div><div class="metric-grid">
+                <div class="metric-tile"><span>energia / unidade</span><strong id="metric-energy">—</strong><small>kWh por unidade</small><div class="metric-bar"><i id="bar-energy" style="width:0"></i></div></div>
+                <div class="metric-tile"><span>água / unidade</span><strong id="metric-water">—</strong><small>m³ por unidade</small><div class="metric-bar bar-blue"><i id="bar-water" style="width:0"></i></div></div>
+                <div class="metric-tile"><span>desvio de resíduos</span><strong id="metric-waste">—</strong><small>fração reciclada</small><div class="metric-bar bar-gold"><i id="bar-waste" style="width:0"></i></div></div>
+                <div class="metric-tile"><span>cobertura de cadeia</span><strong id="metric-suppliers">—</strong><small>avaliados ÷ ativos</small><div class="metric-bar bar-red"><i id="bar-suppliers" style="width:0"></i></div></div>
+                <div class="metric-tile"><span>treinamento / unidade</span><strong id="metric-training">—</strong><small>hora por unidade</small><div class="metric-bar"><i id="bar-training" style="width:0"></i></div></div>
+                <div class="metric-tile"><span>fechamento reverso</span><strong id="metric-reverse">—</strong><small>casos com evidência</small><div class="metric-bar bar-blue"><i id="bar-reverse" style="width:0"></i></div></div>
+              </div><div class="dashboard-note"><span>i</span><p><strong>Leitura:</strong> intensidade é mais útil do que volume isolado. Compare o indicador com produção, família de produto, turno e período para evitar conclusões enganosas.</p></div></div>
+              <div class="insight-card"><span class="panel-kicker">Leitura sugerida</span><h3 id="insight-title" style="font-size:1.35rem">—</h3><p id="insight-text">—</p><div class="insight-action"><span class="action-icon">↗</span><span id="insight-action">—</span></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ ODS E MATERIALIDADE ============ -->
+        <section id="panel-ods" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>ODS prioritários e matriz de materialidade</h2><p>Escolha um ODS para ver a aplicação na empresa e clique nos temas da matriz. O perfil carregado destaca o ODS e o tema mais relevantes.</p></div></div>
+          <div class="ods-layout"><div class="ods-menu" role="group" aria-label="Objetivos de Desenvolvimento Sustentável"><button class="ods-tab active" data-ods="8"><b>08</b><span>Trabalho decente</span><small>pessoas e operações</small></button><button class="ods-tab" data-ods="9"><b>09</b><span>Indústria e inovação</span><small>processo e infraestrutura</small></button><button class="ods-tab" data-ods="12"><b>12</b><span>Consumo responsável</span><small>materiais e resíduos</small></button><button class="ods-tab" data-ods="13"><b>13</b><span>Ação climática</span><small>energia e emissões</small></button><button class="ods-tab" data-ods="16"><b>16</b><span>Instituições eficazes</span><small>ética e controles</small></button><button class="ods-tab" data-ods="17"><b>17</b><span>Parcerias</span><small>cadeia e impacto</small></button></div><article class="ods-detail" aria-live="polite"><div class="ods-number" id="ods-number">08</div><div class="ods-detail-main"><span class="panel-kicker" id="ods-kicker">Pessoas e operações</span><h3 id="ods-title">Trabalho decente e crescimento econômico</h3><p id="ods-description">—</p><div class="row g-3"><div class="col-md-4"><div class="ods-block"><span>Compromisso</span><p id="ods-commitment">—</p></div></div><div class="col-md-4"><div class="ods-block"><span>Exemplo</span><p id="ods-example">—</p></div></div><div class="col-md-4"><div class="ods-block"><span>Indicador</span><p id="ods-indicator">—</p></div></div></div></div><div class="ods-detail-aside"><span class="aside-label">Prioridade</span><strong id="ods-priority">alta</strong><div class="priority-bar"></div><span class="aside-label">Dono do tema</span><strong id="ods-owner">—</strong></div></article></div>
+
+          <div class="view-head mt-4"><div><h2 style="font-size:1.3rem">Matriz de materialidade prática</h2><p>Clique nos temas para ver impacto, resposta recomendada e primeiro indicador. É uma base de trabalho, não substitui consulta às partes interessadas.</p></div></div>
+          <div class="materiality-board"><div class="matrix-axis axis-y">impacto para pessoas e ambiente</div><div class="matrix-axis axis-x">relevância para a operação e estratégia</div><div class="matrix-grid"><div class="matrix-zone zone-watch">monitorar</div><div class="matrix-zone zone-focus">priorizar</div><div class="matrix-zone zone-base">manter base</div><div class="matrix-zone zone-core">núcleo de gestão</div><button class="matrix-point point-energy" data-topic="energy">energia</button><button class="matrix-point point-materials" data-topic="materials">materiais</button><button class="matrix-point point-safety" data-topic="safety">segurança</button><button class="matrix-point point-ethics" data-topic="ethics">ética</button><button class="matrix-point point-waste" data-topic="waste">resíduos</button><button class="matrix-point point-suppliers" data-topic="suppliers">fornecedores</button><button class="matrix-point point-customer" data-topic="customer">cliente</button></div><div class="matrix-readout"><span class="panel-kicker">Tema selecionado</span><h3 id="topic-title">Energia e emissões</h3><p id="topic-text">—</p><div class="topic-meta"><span id="topic-priority">—</span><strong id="topic-metric">—</strong></div></div></div>
+        </section>
+
+        <!-- ============ POLÍTICAS E PLANO ============ -->
+        <section id="panel-politicas" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Políticas e plano de 90 dias</h2><p>Abra cada módulo para consultar política base, procedimento mínimo e evidência. A política do perfil carregado já vem aberta.</p></div></div>
+          <div class="app-card mb-3"><div class="accordion manual-accordion" id="policyAccordion"><div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#policyOne" aria-expanded="true">01 · Materiais, compras e fornecedores</button></h3><div id="policyOne" class="accordion-collapse collapse show" data-bs-parent="#policyAccordion"><div class="accordion-body"><div class="policy-columns"><div><strong>Política</strong><p>Priorizar materiais duráveis, rastreáveis e compatíveis com o projeto, avaliando origem, desperdício, embalagem e risco socioambiental do fornecedor.</p></div><div><strong>Procedimento mínimo</strong><p>Critério ESG no cadastro, avaliação periódica, evidência documental e plano para fornecedor abaixo do padrão.</p></div><div><strong>Prova</strong><p>cadastro, avaliação, nota fiscal, declaração, certificado aplicável, plano de ação e reavaliação.</p></div></div></div></div></div><div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#policyTwo" aria-expanded="false">02 · Energia, água, resíduos e emissões</button></h3><div id="policyTwo" class="accordion-collapse collapse" data-bs-parent="#policyAccordion"><div class="accordion-body"><div class="policy-columns"><div><strong>Política</strong><p>Reduzir consumo, perdas e emissões por unidade entregue, respeitando segurança, qualidade e viabilidade econômica.</p></div><div><strong>Procedimento mínimo</strong><p>Medir base mensal, identificar fonte, separar resíduos, acompanhar intensidade e abrir ação quando houver desvio.</p></div><div><strong>Prova</strong><p>faturas, leituras, inventário, manifestos, certificados, registros de manutenção e indicadores.</p></div></div></div></div></div><div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#policyThree" aria-expanded="false">03 · Pessoas, saúde e respeito</button></h3><div id="policyThree" class="accordion-collapse collapse" data-bs-parent="#policyAccordion"><div class="accordion-body"><div class="policy-columns"><div><strong>Política</strong><p>Garantir ambiente seguro, respeitoso e inclusivo, com treinamento compatível com cada função e direito de falar sem retaliação.</p></div><div><strong>Procedimento mínimo</strong><p>Integração, capacitação, análise de risco, investigação de incidentes e acompanhamento de ações preventivas.</p></div><div><strong>Prova</strong><p>listas de presença, avaliações, inspeções, incidentes, planos de ação e registros de canal.</p></div></div></div></div></div><div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#policyFour" aria-expanded="false">04 · Ética, dados e prestação de contas</button></h3><div id="policyFour" class="accordion-collapse collapse" data-bs-parent="#policyAccordion"><div class="accordion-body"><div class="policy-columns"><div><strong>Política</strong><p>Decisões relevantes devem ter responsável, critério, registro e evidência; conflitos e desvios devem ser tratados por canal apropriado.</p></div><div><strong>Procedimento mínimo</strong><p>manter matriz de riscos, segregação de funções, aprovação, canal de relato e revisão periódica do manual.</p></div><div><strong>Prova</strong><p>atas, aprovações, controles, relatos tratados, auditorias, indicadores e versão publicada.</p></div></div></div></div></div></div></div>
+
+          <div class="view-head"><div><h2 style="font-size:1.3rem">Plano de implantação · 90 dias</h2><p>Comece pequeno, prove, escale. Cada fase termina com uma entrega verificável.</p></div></div>
+          <div class="roadmap"><button class="road-step active" data-phase="1"><span>01</span><strong>0–30 dias</strong><small>entender e medir</small></button><button class="road-step" data-phase="2"><span>02</span><strong>31–60 dias</strong><small>agir e controlar</small></button><button class="road-step" data-phase="3"><span>03</span><strong>61–90 dias</strong><small>provar e melhorar</small></button></div>
+          <article class="road-detail" aria-live="polite"><div class="road-number" id="road-number">01</div><div><span class="panel-kicker" id="road-kicker">Fundação</span><h3 id="road-title">Entender e medir</h3><p id="road-description">—</p><div class="road-deliverables"><span id="deliverable-one">—</span><span id="deliverable-two">—</span><span id="deliverable-three">—</span></div></div><div class="road-owner"><span>Responsável</span><strong id="road-owner">—</strong><div class="road-progress"><i id="road-progress" style="width:33%"></i></div></div></article>
+        </section>
+
+        <!-- ============ GUIA ============ -->
+        <section id="panel-guia" class="app-panel" role="tabpanel">
+          <div class="view-head"><div><h2>Guia: como tirar o manual do papel</h2><p>Fundamentos, pilares e roteiro de reunião ou auditoria interna.</p></div></div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6 col-xl-3"><article class="definition-card"><span class="definition-index">01</span><div class="definition-icon icon-purpose">◎</div><h3>Direção</h3><p>Defina princípios, riscos materiais, responsabilidades e a ambição de sustentabilidade da empresa.</p><span class="definition-tag tag-gold">governança</span></article></div>
+            <div class="col-md-6 col-xl-3"><article class="definition-card"><span class="definition-index">02</span><div class="definition-icon icon-data">▦</div><h3>Diagnóstico</h3><p>Levante dados de energia, água, resíduos, fornecedores, pessoas, transporte e retornos.</p><span class="definition-tag tag-sage">evidência</span></article></div>
+            <div class="col-md-6 col-xl-3"><article class="definition-card"><span class="definition-index">03</span><div class="definition-icon icon-action">↗</div><h3>Ação</h3><p>Transforme cada risco relevante em meta, responsável, prazo, orçamento e critério de aceite.</p><span class="definition-tag tag-blue">execução</span></article></div>
+            <div class="col-md-6 col-xl-3"><article class="definition-card"><span class="definition-index">04</span><div class="definition-icon icon-proof">✓</div><h3>Prestação de contas</h3><p>Registre fonte, método, periodicidade, evidência e resultado. Sem prova, não há indicador confiável.</p><span class="definition-tag tag-red">transparência</span></article></div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-lg-4"><article class="pillar-card pillar-e h-100"><div class="pillar-head"><span class="pillar-letter">E</span><div><span class="pillar-kicker">Environmental</span><h3>Ambiental</h3></div></div><p>Reduza consumo e perdas ao longo da cadeia: madeira e chapas, energia, água, embalagens, transporte, resíduos e pós-consumo.</p><div class="pillar-list"><span>energia e emissões</span><span>resíduos e circularidade</span><span>materiais responsáveis</span><span>logística reversa</span></div></article></div>
+            <div class="col-lg-4"><article class="pillar-card pillar-s h-100"><div class="pillar-head"><span class="pillar-letter">S</span><div><span class="pillar-kicker">Social</span><h3>Social</h3></div></div><p>Proteja a saúde, desenvolva pessoas e amplie a qualidade das relações com clientes, comunidades, fornecedores e trabalhadores.</p><div class="pillar-list"><span>segurança e saúde</span><span>diversidade e respeito</span><span>desenvolvimento</span><span>cliente e comunidade</span></div></article></div>
+            <div class="col-lg-4"><article class="pillar-card pillar-g h-100"><div class="pillar-head"><span class="pillar-letter">G</span><div><span class="pillar-kicker">Governance</span><h3>Governança</h3></div></div><p>Faça a decisão ser rastreável: ética, controles, dados, fornecedores, riscos, conformidade e responsabilidade clara.</p><div class="pillar-list"><span>ética e canal</span><span>riscos e controles</span><span>dados e auditoria</span><span>compras responsáveis</span></div></article></div>
+          </div>
+          <div class="app-card mb-3"><h3>Resolução passo a passo</h3><div class="resolution-list"><div class="resolution-row"><span>01</span><div><h3>Defina o escopo</h3><p>Inclua produção, armazém, transporte, fornecedores, pessoas, clientes e logística reversa. Registre o que ficou fora e por quê.</p></div></div><div class="resolution-row"><span>02</span><div><h3>Ouça as partes interessadas</h3><p>Converse com operadores, liderança, clientes, fornecedores, transportadores, comunidade e quem recebe os impactos.</p></div></div><div class="resolution-row"><span>03</span><div><h3>Priorize temas materiais</h3><p>Classifique relevância, impacto, risco, urgência e capacidade de ação. Evite uma lista de metas sem foco.</p></div></div><div class="resolution-row"><span>04</span><div><h3>Escolha ODS e indicadores</h3><p>Conecte cada tema a um ODS prioritário, uma meta, uma fórmula, uma fonte, uma periodicidade e um responsável.</p></div></div><div class="resolution-row"><span>05</span><div><h3>Execute controles</h3><p>Transforme a meta em procedimento: compras, manutenção, treinamento, coleta, segregação, aprovação e resposta a desvios.</p></div></div><div class="resolution-row"><span>06</span><div><h3>Verifique e comunique</h3><p>Guarde evidências, revise resultados, corrija a rota e comunique com precisão o que foi feito, medido e ainda não resolvido.</p></div></div></div></div>
+          <div class="references-card"><div><div class="eyebrow">Referências e limites</div><h2>Use o manual como base de gestão.</h2><p>Este material é um guia operacional demonstrativo. Ele não substitui aconselhamento jurídico, requisitos ambientais aplicáveis, normas técnicas, licenças, contratos ou validação contábil. Antes de divulgar indicadores, defina escopo, método, fonte e evidência.</p></div><div class="reference-links"><a href="manual-esg-ods-logplanejados.pdf" target="_blank" rel="noopener">Manual completo (PDF) ↓</a><a href="https://sdgs.un.org/goals" target="_blank" rel="noreferrer">ONU · 17 ODS</a><a href="https://www.globalreporting.org/standards" target="_blank" rel="noreferrer">GRI · Standards</a><a href="https://www.ifrs.org/sustainability/knowledge-hub/introduction-to-issb-and-ifrs-sustainability-disclosure-standards/" target="_blank" rel="noreferrer">IFRS Foundation · ISSB</a></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
