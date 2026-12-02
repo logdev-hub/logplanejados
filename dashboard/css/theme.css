@@ -1,0 +1,296 @@
+/* ===========================================================================
+   theme.css — Identidade visual oficial LogPlanejados
+   Fonte única de verdade para cores. Nenhum outro arquivo deve ter hex solto:
+   style.css e app.js só consomem as variáveis --lp-* definidas aqui.
+   Carregar DEPOIS do Bootstrap e DEPOIS do Google Fonts, e ANTES de style.css.
+   Não edita nenhum arquivo do Bootstrap: tudo aqui é sobrescrita via
+   custom properties (--bs-*) ou regras próprias quando o Bootstrap
+   compilado não expõe uma variável utilizável em tempo de execução.
+   =========================================================================== */
+
+:root{
+  /* ---- Paleta oficial (extraída do logo) ---- */
+  --lp-gold-light:  #EAD384;
+  --lp-gold:        #CE9649;
+  --lp-bronze:      #90623B;
+  --lp-black:       #0F0F0E;
+  --lp-black-2:     #161513; /* preto levemente mais claro, para o degradê sutil da sidebar */
+  --lp-graphite:    #393938;
+  --lp-gray:        #7A7A7A;
+  --lp-gray-light:  #C7C7C2;
+  --lp-ice:         #F0EFEC;
+  --lp-white:       #FFFFFF; /* superfície elevada do modo claro; não é cor de marca, só neutro de apoio */
+
+  /* ---- Feedback (uso moderado) ---- */
+  --lp-danger:      #B04946; /* chips/bordas/preenchimento de erro */
+  --lp-danger-text: #D97875; /* variante clara: texto legível sobre fundo escuro (AA) */
+  --lp-success:     #7D8A5B; /* verde-oliva dessaturado, harmonizado com o dourado */
+  --lp-warning:     var(--lp-gold); /* aviso = o próprio dourado da marca, por decisão de tema */
+
+  /* ---- Trincas RGB (para usar com rgba(var(--lp-x-rgb), alpha)) ---- */
+  --lp-gold-light-rgb: 234,211,132;
+  --lp-gold-rgb:        206,150,73;
+  --lp-bronze-rgb:      144,98,59;
+  --lp-black-rgb:       15,15,14;
+  --lp-graphite-rgb:    57,57,56;
+  --lp-gray-rgb:        122,122,122;
+  --lp-gray-light-rgb:  199,199,194;
+  --lp-ice-rgb:         240,239,236;
+  --lp-danger-rgb:      176,73,70;
+  --lp-success-rgb:     125,138,91;
+
+  /* ---- Semânticas de superfície/texto (o que o resto do CSS deve usar) ---- */
+  --lp-bg:            var(--lp-black);
+  --lp-surface:       var(--lp-graphite);
+  --lp-surface-2:     var(--lp-black);     /* cabeçalhos de painel, chips internos */
+  --lp-border:        rgba(var(--lp-gray-rgb), .28);
+  --lp-divider:       rgba(var(--lp-ice-rgb), .08);
+  --lp-text:          var(--lp-ice);
+  --lp-text-secondary:var(--lp-gray-light);
+  --lp-text-faint:    var(--lp-gray);
+  --lp-accent-text:   var(--lp-gold-light); /* texto/ícone de destaque sobre --lp-surface; troca de tom conforme o tema p/ manter AA */
+  --lp-shadow:        rgba(0,0,0,.45);
+  --lp-focus-ring:     0 0 0 .2rem rgba(var(--lp-gold-rgb), .35);
+
+  /* =========================================================================
+     Overrides globais do Bootstrap 5.3 (variáveis realmente consumidas em
+     tempo de execução pelos componentes nativos: body, links, bordas,
+     tabelas, formulários, badges/alerts via --bs-<cor>-rgb).
+     ========================================================================= */
+  --bs-body-bg:            var(--lp-black);
+  --bs-body-color:         var(--lp-ice);
+  --bs-border-color:       var(--lp-border);
+  --bs-border-color-translucent: var(--lp-border);
+  --bs-emphasis-color:     var(--lp-ice);
+  --bs-secondary-color:    var(--lp-gray-light);
+  --bs-tertiary-color:     var(--lp-gray);
+  --bs-tertiary-bg:        var(--lp-graphite);
+  --bs-secondary-bg:       var(--lp-graphite);
+
+  --bs-link-color:            var(--lp-gold-light);
+  --bs-link-color-rgb:        var(--lp-gold-light-rgb);
+  --bs-link-hover-color:      var(--lp-gold);
+  --bs-link-hover-color-rgb:  var(--lp-gold-rgb);
+
+  --bs-primary:        var(--lp-gold);
+  --bs-primary-rgb:    var(--lp-gold-rgb);
+  --bs-secondary:      var(--lp-bronze);
+  --bs-secondary-rgb:  var(--lp-bronze-rgb);
+  --bs-success:        var(--lp-success);
+  --bs-success-rgb:    var(--lp-success-rgb);
+  --bs-warning:        var(--lp-gold);
+  --bs-warning-rgb:    var(--lp-gold-rgb);
+  --bs-danger:         var(--lp-danger);
+  --bs-danger-rgb:     var(--lp-danger-rgb);
+  --bs-light:          var(--lp-graphite);
+  --bs-light-rgb:      var(--lp-graphite-rgb);
+  --bs-dark:           var(--lp-black);
+  --bs-dark-rgb:       var(--lp-black-rgb);
+
+  /* Tabelas (consumidas de verdade pelo .table do BS 5.3) */
+  --bs-table-color:         var(--lp-ice);
+  --bs-table-bg:            transparent;
+  --bs-table-border-color:  var(--lp-border);
+  --bs-table-striped-color: var(--lp-ice);
+  --bs-table-striped-bg:    rgba(var(--lp-ice-rgb), .035);
+  --bs-table-hover-color:   var(--lp-ice);
+  --bs-table-hover-bg:      rgba(var(--lp-gold-rgb), .12);
+}
+
+/* =============================================================================
+   Modo claro (opcional; escuro é o padrão da marca)
+   Escopo deliberado em "#main": a sidebar continua sempre preta com detalhe
+   dourado nos dois temas (ela já usa os tokens de marca puros, não estes
+   semânticos) — só a área de conteúdo principal clareia. Isso também cobre
+   automaticamente qualquer regra do resto do CSS que use --lp-text,
+   --lp-surface etc., porque variável CSS resolve pela posição do elemento
+   na árvore, não pelo local onde a regra foi escrita.
+   ============================================================================= */
+:root[data-theme="light"] #main{
+  --lp-bg:             var(--lp-ice);
+  --lp-surface:        var(--lp-white);
+  --lp-surface-2:      var(--lp-black); /* cabeçalhos de painel/tabela continuam escuros nos dois temas, de propósito */
+  --lp-border:         rgba(var(--lp-black-rgb), .14);
+  --lp-divider:        rgba(var(--lp-black-rgb), .08);
+  --lp-text:           var(--lp-black);
+  --lp-text-secondary: var(--lp-graphite);
+  --lp-text-faint:     var(--lp-gray);
+  --lp-accent-text:    var(--lp-bronze); /* dourado puro falha contraste sobre claro; bronze passa AA (4.57:1+) */
+  --lp-shadow:         rgba(15,15,14,.12);
+
+  --bs-border-color:             var(--lp-border);
+  --bs-border-color-translucent: var(--lp-border);
+  --bs-table-color:         var(--lp-text);
+  --bs-table-border-color:  var(--lp-border);
+  --bs-table-striped-color: var(--lp-text);
+  --bs-table-striped-bg:    rgba(var(--lp-black-rgb), .04);
+  --bs-table-hover-color:   var(--lp-text);
+  --bs-table-hover-bg:      rgba(var(--lp-bronze-rgb), .14);
+}
+
+/* =============================================================================
+   Corpo e seleção de texto
+   ============================================================================= */
+body{ background-color: var(--lp-bg); }
+::selection{ background: var(--lp-gold); color: var(--lp-black); }
+:focus-visible{ outline: 2px solid var(--lp-gold); outline-offset: 2px; }
+
+/* =============================================================================
+   Botões (Bootstrap 5.3 compila cada variante com valores fixos em
+   --bs-btn-*, então a sobrescrita precisa ser feita por classe)
+   ============================================================================= */
+.btn{ --bs-btn-focus-box-shadow: var(--lp-focus-ring); }
+
+.btn-light{
+  --bs-btn-color:            var(--lp-ice);
+  --bs-btn-bg:               var(--lp-graphite);
+  --bs-btn-border-color:     var(--lp-border);
+  --bs-btn-hover-color:      var(--lp-black);
+  --bs-btn-hover-bg:         var(--lp-gray-light);
+  --bs-btn-hover-border-color: var(--lp-gray-light);
+  --bs-btn-active-color:     var(--lp-black);
+  --bs-btn-active-bg:        var(--lp-gold-light);
+  --bs-btn-active-border-color: var(--lp-gold-light);
+  --bs-btn-disabled-color:   var(--lp-gray);
+  --bs-btn-disabled-bg:      var(--lp-graphite);
+  --bs-btn-disabled-border-color: var(--lp-border);
+}
+
+.btn-outline-light{
+  --bs-btn-color:            var(--lp-ice);
+  --bs-btn-border-color:     var(--lp-gray-light);
+  --bs-btn-hover-color:      var(--lp-black);
+  --bs-btn-hover-bg:         var(--lp-gray-light);
+  --bs-btn-hover-border-color: var(--lp-gray-light);
+  --bs-btn-active-color:     var(--lp-black);
+  --bs-btn-active-bg:        var(--lp-gold);
+  --bs-btn-active-border-color: var(--lp-gold);
+  --bs-btn-disabled-color:   var(--lp-gray);
+  --bs-btn-disabled-border-color: var(--lp-gray);
+}
+
+.btn-outline-secondary{
+  --bs-btn-color:            var(--lp-gray-light);
+  --bs-btn-border-color:     var(--lp-gray);
+  --bs-btn-hover-color:      var(--lp-black);
+  --bs-btn-hover-bg:         var(--lp-gray-light);
+  --bs-btn-hover-border-color: var(--lp-gray-light);
+  --bs-btn-active-color:     var(--lp-ice);
+  --bs-btn-active-bg:        var(--lp-bronze);
+  --bs-btn-active-border-color: var(--lp-bronze);
+  --bs-btn-disabled-color:   var(--lp-gray);
+  --bs-btn-disabled-border-color: var(--lp-border);
+}
+
+/* =============================================================================
+   Formulários (inputs, selects, checkboxes)
+   ============================================================================= */
+.form-control,
+.form-select{
+  background-color: var(--lp-graphite);
+  color: var(--lp-ice);
+  border-color: var(--lp-border);
+}
+.form-control::placeholder{ color: var(--lp-gray); opacity: 1; }
+.form-control:focus,
+.form-select:focus{
+  background-color: var(--lp-graphite);
+  color: var(--lp-ice);
+  border-color: var(--lp-gold);
+  box-shadow: var(--lp-focus-ring);
+}
+.form-select option{ background: var(--lp-graphite); color: var(--lp-ice); }
+.form-control:disabled,
+.form-select:disabled{ background-color: var(--lp-black); color: var(--lp-gray); }
+
+.form-check-input{
+  background-color: var(--lp-graphite);
+  border-color: var(--lp-gray);
+}
+.form-check-input:checked{
+  background-color: var(--lp-gold);
+  border-color: var(--lp-gold);
+}
+.form-check-input:focus{
+  border-color: var(--lp-gold);
+  box-shadow: var(--lp-focus-ring);
+}
+.form-check-label{ color: var(--lp-text-secondary); }
+
+/* =============================================================================
+   Alertas e badges (custom props de --bs-alert-*/--bs-badge-* também vêm
+   "congeladas" no CSS compilado do BS 5.3, por isso a sobrescrita é por classe)
+   ============================================================================= */
+/* Texto sempre em --lp-text (garantidamente legível sobre --lp-surface em
+   qualquer tema); o fundo usa color-mix para ganhar um matiz da cor
+   semântica sem nunca comprometer esse contraste, em modo claro ou escuro. */
+.alert-warning{
+  --bs-alert-color:        var(--lp-text);
+  --bs-alert-bg:           color-mix(in srgb, var(--lp-surface) 82%, var(--lp-gold) 18%);
+  --bs-alert-border-color: color-mix(in srgb, var(--lp-surface) 55%, var(--lp-gold) 45%);
+}
+.alert-danger{
+  --bs-alert-color:        var(--lp-text);
+  --bs-alert-bg:           color-mix(in srgb, var(--lp-surface) 82%, var(--lp-danger) 18%);
+  --bs-alert-border-color: color-mix(in srgb, var(--lp-surface) 55%, var(--lp-danger) 45%);
+}
+.alert-success{
+  --bs-alert-color:        var(--lp-text);
+  --bs-alert-bg:           color-mix(in srgb, var(--lp-surface) 82%, var(--lp-success) 18%);
+  --bs-alert-border-color: color-mix(in srgb, var(--lp-surface) 55%, var(--lp-success) 45%);
+}
+
+.badge{ --bs-badge-color: var(--lp-black); }
+.bg-primary{ background-color: var(--lp-gold) !important; color: var(--lp-black) !important; }
+.bg-success{ background-color: var(--lp-success) !important; color: var(--lp-black) !important; }
+.bg-danger{ background-color: var(--lp-danger) !important; color: var(--lp-ice) !important; }
+.bg-warning{ background-color: var(--lp-gold) !important; color: var(--lp-black) !important; }
+.text-muted{ color: var(--lp-text-secondary) !important; }
+
+/* =============================================================================
+   Dropdown, modal, tooltip e paginação (não usados hoje na tela, mas
+   deixados prontos: o BS 5.3 consome estas variáveis em tempo real)
+   ============================================================================= */
+.dropdown-menu{
+  --bs-dropdown-bg: var(--lp-graphite);
+  --bs-dropdown-color: var(--lp-ice);
+  --bs-dropdown-border-color: var(--lp-border);
+  --bs-dropdown-link-color: var(--lp-ice);
+  --bs-dropdown-link-hover-color: var(--lp-black);
+  --bs-dropdown-link-hover-bg: var(--lp-gold-light);
+  --bs-dropdown-link-active-color: var(--lp-black);
+  --bs-dropdown-link-active-bg: var(--lp-gold);
+  --bs-dropdown-divider-bg: var(--lp-border);
+}
+.modal-content{
+  --bs-modal-bg: var(--lp-graphite);
+  --bs-modal-color: var(--lp-ice);
+  --bs-modal-border-color: var(--lp-border);
+  --bs-modal-header-border-color: var(--lp-border);
+  --bs-modal-footer-border-color: var(--lp-border);
+}
+.tooltip{
+  --bs-tooltip-bg: var(--lp-black);
+  --bs-tooltip-color: var(--lp-ice);
+}
+.pagination{
+  --bs-pagination-color: var(--lp-gold-light);
+  --bs-pagination-bg: var(--lp-graphite);
+  --bs-pagination-border-color: var(--lp-border);
+  --bs-pagination-hover-color: var(--lp-black);
+  --bs-pagination-hover-bg: var(--lp-gold-light);
+  --bs-pagination-hover-border-color: var(--lp-gold-light);
+  --bs-pagination-active-color: var(--lp-black);
+  --bs-pagination-active-bg: var(--lp-gold);
+  --bs-pagination-active-border-color: var(--lp-gold);
+  --bs-pagination-disabled-color: var(--lp-gray);
+  --bs-pagination-disabled-bg: var(--lp-graphite);
+}
+
+/* =============================================================================
+   Scrollbar global (WebKit/Blink) — reforça a identidade até na rolagem
+   ============================================================================= */
+*::-webkit-scrollbar{ width: 10px; height: 10px; }
+*::-webkit-scrollbar-track{ background: var(--lp-black); }
+*::-webkit-scrollbar-thumb{ background: var(--lp-bronze); border-radius: 6px; }
+*::-webkit-scrollbar-thumb:hover{ background: var(--lp-gold); }

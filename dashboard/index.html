@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogPlanejados – Painel Logístico</title>
+<script>
+/* Evita o "flash" do tema errado: aplica o tema salvo antes do CSS pintar a página. */
+(function () {
+  try {
+    var t = localStorage.getItem('lp-theme');
+    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+<link href="css/theme.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<aside id="side">
+  <div class="brand">
+    <img src="assets/logo.png" alt="LogPlanejados">
+    <div class="tag">MÓVEIS PLANEJADOS SOB MEDIDA</div>
+  </div>
+
+  <div class="sec-t">Menu</div>
+  <nav class="menu" id="menu">
+    <a href="#" data-tab="sec-dash" class="active"><span class="ico">📊</span> Dashboard</a>
+    <a href="#" data-tab="sec-cat"><span class="ico">🏷️</span> Ticket por Categoria</a>
+    <a href="#" data-tab="sec-mapa"><span class="ico">🗺️</span> Mapa por Região</a>
+    <a href="#" data-tab="sec-avarias"><span class="ico">⚠️</span> Avarias</a>
+    <a href="#" data-tab="sec-rel"><span class="ico">📈</span> Relatórios</a>
+    <a href="#" data-tab="sec-ped"><span class="ico">📋</span> Pedidos</a>
+    <a href="#" data-tab="sec-par"><span class="ico">⚙️</span> Parâmetros da Frota</a>
+  </nav>
+
+  <div class="sec-t">📁 Planilha</div>
+  <label id="drop">
+    <i class="bi bi-file-earmark-excel fs-3"></i><br>
+    Arraste o .xlsx aqui ou clique<br>
+    <small id="fname">Usando dados de amostra</small>
+    <input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" hidden>
+  </label>
+  <div class="d-flex gap-2 f mt-2">
+    <button type="button" id="btn-upload" class="btn btn-dourado btn-sm flex-fill"><i class="bi bi-upload"></i> Carregar planilha</button>
+    <button type="button" id="btn-clear-data" class="btn btn-outline-light btn-sm flex-fill"><i class="bi bi-trash3"></i> Limpar dados</button>
+  </div>
+
+  <div class="sec-t">🔍 Filtros</div>
+  <label>Data inicial</label><input type="date" id="f-from" class="form-control form-control-sm f">
+  <label>Data final</label><input type="date" id="f-to" class="form-control form-control-sm f">
+  <label>Região</label><select id="f-regs" multiple class="form-select form-select-sm f"></select>
+  <label>Município</label><select id="f-muns" multiple class="form-select form-select-sm f"></select>
+  <label>Categoria</label><select id="f-cats" multiple class="form-select form-select-sm f"></select>
+  <label>Produto</label><select id="f-prods" multiple class="form-select form-select-sm f"></select>
+  <label>Preço unitário (R$) mín – máx</label>
+  <div class="d-flex gap-1 f"><input type="number" id="f-vmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="f-vmax" class="form-control form-control-sm" placeholder="máx"></div>
+  <label>Valor a receber (R$) mín – máx</label>
+  <div class="d-flex gap-1 f"><input type="number" id="f-rmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="f-rmax" class="form-control form-control-sm" placeholder="máx"></div>
+  <label>Distância (Km) mín – máx</label>
+  <div class="d-flex gap-1 f"><input type="number" id="f-kmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="f-kmax" class="form-control form-control-sm" placeholder="máx"></div>
+  <div class="form-check f mt-2">
+    <input class="form-check-input" type="checkbox" id="f-avarias">
+    <label class="form-check-label small" for="f-avarias">⚠️ Somente pedidos com avaria</label>
+  </div>
+  <div class="d-flex gap-2 f mt-3">
+    <button class="btn btn-dourado btn-sm flex-fill" id="btn-apply">Aplicar</button>
+    <button class="btn btn-outline-light btn-sm flex-fill" id="btn-clear">Limpar</button>
+  </div>
+  <div class="small mx-3 mt-2" style="opacity:.8">Ctrl/Cmd + clique para selecionar vários itens.</div>
+</aside>
+
+<main id="main">
+
+  <div class="topbar">
+    <h1 class="title">🚚 Controle Logístico</h1>
+    <div class="view-controls noprint">
+      <button id="btn-theme" class="btn-icon" type="button" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro"><i class="bi bi-sun"></i></button>
+      <button id="btn-fullscreen" class="btn-icon" type="button" title="Tela cheia" aria-label="Tela cheia"><i class="bi bi-arrows-fullscreen"></i></button>
+    </div>
+  </div>
+  <div class="sub">LogPlanejados – Móveis Planejados sob Medida · Origem: Rua Padre Celestino, 108 – Guarulhos/SP · <span id="status">carregando dados de amostra…</span></div>
+  <div id="alert"></div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="sec-dash" class="tab-pane active">
+    <div class="row g-3 mt-1" id="kpis"></div>
+    <div class="row g-3 mt-2">
+      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">🏘️</span> Bairros – Top 10 (pedidos)</div><div class="pb"><canvas id="ch-bairros" height="230"></canvas></div></div></div>
+      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">📅</span> Fluxo Mensal (pedidos)</div><div class="pb"><canvas id="ch-meses" height="230"></canvas></div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIA ===== -->
+  <section id="sec-cat" class="tab-pane">
+    <h3 class="sectitle">🏷️ Ticket médio por categoria de produto</h3>
+    <div class="row g-3" id="cats"></div>
+    <div class="row g-3 mt-1">
+      <div class="col-lg-7"><div class="panel"><div class="ph"><span class="ico">🌎</span> Resumo por região</div><div class="pb"><table class="t" id="t-reg"></table></div></div></div>
+      <div class="col-lg-5"><div class="panel"><div class="ph"><span class="ico">💰</span> Ticket médio por categoria</div><div class="pb"><canvas id="ch-cat" height="200"></canvas></div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== MAPA ===== -->
+  <section id="sec-mapa" class="tab-pane">
+    <h3 class="sectitle">🗺️ Mapa por região</h3>
+    <div class="legend mb-2" id="legenda-mapa"></div>
+    <div id="map"></div>
+    <div class="small mt-1 text-muted">Cada círculo é um bairro (tamanho = nº de pedidos, cor = região). Posição = ponto de referência do bairro; distância em linha reta a partir da origem (marcador dourado).</div>
+  </section>
+
+  <!-- ===== AVARIAS ===== -->
+  <section id="sec-avarias" class="tab-pane">
+    <h3 class="sectitle">⚠️ Avarias de transporte e manuseio</h3>
+    <div id="avarias-info"></div>
+    <div class="row g-3" id="kpis-avarias"></div>
+    <div class="row g-3 mt-2">
+      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">🧩</span> Avarias por tipo</div><div class="pb"><canvas id="ch-avaria-tipo" height="230"></canvas></div></div></div>
+      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">🌎</span> Avarias por região</div><div class="pb"><canvas id="ch-avaria-regiao" height="230"></canvas></div></div></div>
+    </div>
+    <div class="panel mt-3">
+      <div class="ph"><span class="ico">📋</span> Pedidos com avaria registrada</div>
+      <div class="pb tw"><table class="table table-sm table-hover" id="t-avarias"></table></div>
+    </div>
+  </section>
+
+  <!-- ===== RELATÓRIOS ===== -->
+  <section id="sec-rel" class="tab-pane">
+    <h3 class="sectitle">📈 Relatório personalizado</h3>
+    <div class="panel noprint mb-3"><div class="pb row g-2 align-items-end">
+      <div class="col-md-3"><label class="small fw-bold">Agrupar por</label>
+        <select id="r-dim" class="form-select form-select-sm">
+          <option value="regiao">Região</option><option value="municipio">Município</option><option value="bairro">Bairro</option>
+          <option value="categoria">Categoria</option><option value="produto">Produto</option><option value="mes">Mês</option>
+          <option value="tipoAvaria">Tipo de Avaria</option>
+        </select>
+      </div>
+      <div class="col-md-3"><label class="small fw-bold">Ordenar por</label>
+        <select id="r-ord" class="form-select form-select-sm">
+          <option value="faturamento">Faturamento</option><option value="pedidos">Pedidos</option><option value="ticket">Ticket médio</option>
+          <option value="km">Km médio</option><option value="avarias">Avarias</option><option value="chave">Nome</option>
+        </select>
+      </div>
+      <div class="col-md-6 d-flex gap-2 flex-wrap">
+        <button class="btn btn-dourado btn-sm" id="r-xlsx"><i class="bi bi-file-earmark-excel"></i> Exportar (.xlsx)</button>
+        <button class="btn btn-light btn-sm" id="r-csv"><i class="bi bi-filetype-csv"></i> CSV</button>
+        <button class="btn btn-light btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir</button>
+      </div>
+    </div></div>
+    <div class="tw"><table class="table table-sm table-striped" id="t-rel"></table></div>
+  </section>
+
+  <!-- ===== PEDIDOS ===== -->
+  <section id="sec-ped" class="tab-pane">
+    <h3 class="sectitle">📋 Pedidos filtrados <small class="fs-6 text-muted" id="ped-n"></small></h3>
+
+    <div class="panel noprint mb-3">
+      <div class="ph"><span class="ico">🔍</span> Filtros dos pedidos</div>
+      <div class="pb row g-2 align-items-end">
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">Data inicial</label>
+          <input type="date" id="pf-from" class="form-control form-control-sm">
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">Data final</label>
+          <input type="date" id="pf-to" class="form-control form-control-sm">
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">Material / Categoria</label>
+          <select id="pf-cats" multiple class="form-select form-select-sm" style="height:72px"></select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">Mercadoria</label>
+          <select id="pf-prods" multiple class="form-select form-select-sm" style="height:72px"></select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">⚠️ Avaria</label>
+          <select id="pf-avaria" class="form-select form-select-sm">
+            <option value="todos">Todos</option>
+            <option value="sim">Somente com avaria</option>
+            <option value="nao">Somente sem avaria</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">Preço unitário (R$)</label>
+          <div class="d-flex gap-1"><input type="number" id="pf-vmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="pf-vmax" class="form-control form-control-sm" placeholder="máx"></div>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="small fw-bold">Distância (Km)</label>
+          <div class="d-flex gap-1"><input type="number" id="pf-kmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="pf-kmax" class="form-control form-control-sm" placeholder="máx"></div>
+        </div>
+        <div class="col-md-10 d-flex gap-2 mt-1">
+          <button class="btn btn-dourado btn-sm" id="pf-apply">Aplicar filtros</button>
+          <button class="btn btn-outline-secondary btn-sm" id="pf-clear">Limpar</button>
+          <div class="small text-muted align-self-center">Ctrl/Cmd + clique para selecionar vários itens em Material e Mercadoria.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-2 noprint"><button class="btn btn-dourado btn-sm" id="p-xlsx"><i class="bi bi-download"></i> Exportar pedidos filtrados (.xlsx)</button></div>
+    <div class="tw"><table class="table table-sm table-hover" id="t-ped"></table></div>
+  </section>
+
+  <!-- ===== PARÂMETROS ===== -->
+  <section id="sec-par" class="tab-pane">
+    <h3 class="sectitle">⚙️ Parâmetros da frota (premissas editáveis)</h3>
+    <div class="panel"><div class="pb row g-2">
+      <div class="col-6 col-md-3"><label class="small">🚛 Veículos</label><input type="number" class="form-control form-control-sm fl" id="p-veic" value="2"></div>
+      <div class="col-6 col-md-3"><label class="small">📦 Capacidade (m³/veículo)</label><input type="number" class="form-control form-control-sm fl" id="p-cap" value="10"></div>
+      <div class="col-6 col-md-3"><label class="small">🔁 Viagens/dia</label><input type="number" class="form-control form-control-sm fl" id="p-via" value="1"></div>
+      <div class="col-6 col-md-3"><label class="small">📆 Dias de operação/mês</label><input type="number" class="form-control form-control-sm fl" id="p-dias" value="26"></div>
+      <div class="col-6 col-md-3"><label class="small">⏱️ Horas programadas/mês</label><input type="number" class="form-control form-control-sm fl" id="p-hor" value="208"></div>
+      <div class="col-6 col-md-3"><label class="small">✅ Paradas planejadas (h/mês)</label><input type="number" class="form-control form-control-sm fl" id="p-ppl" value="12"></div>
+      <div class="col-6 col-md-3"><label class="small">🛠️ Paradas não planejadas (h/mês)</label><input type="number" class="form-control form-control-sm fl" id="p-pnp" value="6"></div>
+      <div class="col-md-3"><label class="small">📅 Data de referência (entregas feitas)</label><input type="date" class="form-control form-control-sm fl" id="p-ref" value="2026-11-13"></div>
+    </div></div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

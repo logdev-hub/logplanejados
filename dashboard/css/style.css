@@ -1,0 +1,165 @@
+/* ===========================================================================
+   LogPlanejados — Painel de Controle Logístico
+   Estrutura/layout do painel. As CORES vêm todas de css/theme.css
+   (variáveis --lp-*) — nenhum hex solto deve ser reintroduzido aqui.
+
+   HISTÓRICO (backup para reverter se necessário): a paleta antiga, usada
+   antes da identidade visual oficial da marca, ficava neste :root. Trocada
+   pelo tema dourado/preto/grafite em css/theme.css.
+
+:root{
+  --azul:        #4F81BD;
+  --azul-escuro: #355E82;
+  --preto:       #1C1B19;
+  --preto-suave: #272522;
+  --dourado:     #D9A43B;
+  --dourado-claro:#F0C868;
+  --marrom:      #8B5A2E;
+  --creme:       #F6F1E7;
+  --branco:      #FFFFFF;
+  --texto:       #262220;
+  --sombra:      rgba(28,27,25,.18);
+}
+   =========================================================================== */
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--lp-bg);
+  font-family:'Inter','Segoe UI',Arial,Helvetica,sans-serif;
+  color:var(--lp-text);
+  transition:background .25s ease, color .25s ease;
+}
+h1,h2,h3,h4,.title,.sectitle,.ph,.kcard,.cat .v,.menu a,.sec-t{
+  font-family:'Poppins','Segoe UI',Arial,Helvetica,sans-serif;
+}
+
+/* ---------- Sidebar ---------- */
+#side{
+  position:fixed; top:0; left:0; bottom:0; width:280px;
+  background:linear-gradient(180deg,var(--lp-black) 0%,var(--lp-black-2) 100%);
+  color:var(--lp-text); overflow-y:auto; z-index:1030;
+  border-right:1px solid rgba(var(--lp-gold-rgb),.22);
+  box-shadow:4px 0 18px var(--lp-shadow);
+}
+#side::-webkit-scrollbar{width:8px}
+#side::-webkit-scrollbar-thumb{background:rgba(var(--lp-gold-rgb),.35);border-radius:4px}
+
+#side .brand{ text-align:center; padding:22px 18px 14px }
+#side .brand img{ width:160px; max-width:100%; filter:drop-shadow(0 4px 10px rgba(0,0,0,.5)) }
+#side .brand .tag{ font-size:.72rem; letter-spacing:1.2px; color:var(--lp-text-secondary); margin-top:6px; font-weight:600 }
+
+.sec-t{ font-weight:800; color:var(--lp-gold-light); margin:18px 18px 8px; font-size:.78rem; letter-spacing:1.4px; text-transform:uppercase }
+
+.menu{ padding:0 0 6px }
+.menu a{
+  display:flex; align-items:center; gap:10px;
+  background:rgba(var(--lp-ice-rgb),.045); color:var(--lp-text); text-decoration:none; font-weight:600; font-size:.86rem;
+  padding:10px 14px; margin:5px 16px; border-radius:10px;
+  border-left:4px solid var(--lp-gold);
+  transition:background .2s ease, transform .15s ease, color .2s ease;
+}
+.menu a .ico{ font-size:1.05rem; width:20px; text-align:center }
+.menu a:hover{ background:rgba(var(--lp-ice-rgb),.09); transform:translateX(2px) }
+.menu a.active{ background:var(--lp-gold); color:var(--lp-black); border-left-color:var(--lp-gold-light) }
+
+#side label{ font-size:.74rem; font-weight:700; margin:10px 18px 3px; display:block; color:var(--lp-text-secondary) }
+#side .f{ margin:0 18px; width:calc(100% - 36px) }
+#side select[multiple]{ height:92px; font-size:.78rem }
+
+#drop{
+  display:block; box-sizing:border-box; border:2px dashed var(--lp-gold-light); border-radius:12px; padding:14px; text-align:center;
+  font-size:.8rem; margin:0 18px; cursor:pointer; transition:background .2s; color:var(--lp-text-secondary); overflow:hidden;
+}
+#drop:hover{ background:rgba(var(--lp-ice-rgb),.06) }
+#drop.over{ background:rgba(var(--lp-ice-rgb),.14) }
+#drop #fname{ display:block; max-width:100%; overflow-wrap:anywhere; word-break:break-word; white-space:normal; }
+
+.btn-dourado{ background:var(--lp-gold); color:var(--lp-black); font-weight:700; border:0; transition:background .18s ease }
+.btn-dourado:hover{ background:var(--lp-gold-light); color:var(--lp-black) }
+.btn-dourado:active{ background:var(--lp-bronze); color:var(--lp-ice) }
+.btn-dourado:focus-visible{ outline:0; box-shadow:var(--lp-focus-ring) }
+.btn-dourado:disabled{ background:var(--lp-graphite); color:var(--lp-gray) }
+
+/* ---------- Main ---------- */
+#main{ margin-left:280px; padding:22px 28px 48px; min-height:100vh; background:var(--lp-bg); transition:background .25s ease }
+
+.topbar{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px }
+h1.title{ font-weight:900; font-size:2.1rem; margin:0; color:var(--lp-text); letter-spacing:.3px }
+.sub{ color:var(--lp-text-secondary); font-style:italic; font-size:.86rem }
+#status{ font-weight:700; font-style:normal; color:var(--lp-accent-text) }
+
+/* Controles de visualização (tema claro/escuro e tela cheia) */
+.view-controls{ display:flex; gap:8px; align-self:center }
+.btn-icon{
+  width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:10px; background:var(--lp-surface); border:1px solid var(--lp-border); color:var(--lp-accent-text);
+  font-size:1.05rem; cursor:pointer; transition:background .18s ease, color .18s ease, transform .15s ease;
+}
+.btn-icon:hover{ background:var(--lp-gold); color:var(--lp-black); transform:translateY(-1px) }
+.btn-icon:active{ background:var(--lp-bronze); color:var(--lp-ice) }
+.btn-icon:focus-visible{ outline:0; box-shadow:var(--lp-focus-ring) }
+
+/* KPI cards */
+.klabel{ font-weight:700; font-size:.76rem; text-align:center; margin-top:10px; color:var(--lp-text-secondary) }
+.kcard{
+  background:var(--lp-surface); border:1px solid var(--lp-border); border-left:6px solid var(--lp-gold);
+  border-radius:14px; color:var(--lp-accent-text); text-align:center; padding:14px 8px; font-weight:800; font-size:1.3rem;
+  min-height:70px; display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 2px 8px var(--lp-shadow); transition:transform .15s ease, box-shadow .15s ease, background .25s ease, color .25s ease;
+}
+.kcard:hover{ transform:translateY(-2px); box-shadow:0 6px 18px var(--lp-shadow) }
+.kcard i{ font-size:1.1rem; color:var(--lp-accent-text) }
+.kcard.alerta{ border-left-color:var(--lp-danger) }
+.kcard.alerta i{ color:var(--lp-danger-text) }
+
+/* Panels */
+.panel{ background:var(--lp-surface); border:1px solid var(--lp-border); border-radius:16px; overflow:hidden; box-shadow:0 2px 10px var(--lp-shadow); transition:background .25s ease, border-color .25s ease }
+.panel .ph{ background:var(--lp-surface-2); color:var(--lp-text); font-weight:700; padding:10px 16px; display:flex; align-items:center; gap:8px; font-size:.92rem }
+.panel .ph .ico{ color:var(--lp-gold-light) }
+.panel .pb{ padding:14px }
+
+.cat{ background:var(--lp-surface-2); color:var(--lp-text); border-radius:14px; padding:14px; border-bottom:4px solid var(--lp-gold) }
+.cat .v{ font-size:1.3rem; font-weight:800; color:var(--lp-gold-light) }
+
+table.t{ width:100%; font-size:.82rem }
+table.t th{ color:var(--lp-accent-text); border-bottom:2px solid var(--lp-gold); padding:5px 6px; text-align:left }
+table.t td{ padding:4px 6px; border-bottom:1px solid var(--lp-divider) }
+
+.tw{ background:var(--lp-surface); border-radius:10px; overflow:auto; max-height:460px; border:1px solid var(--lp-border) }
+.tw table{ font-size:.78rem; margin:0 }
+.tw th{ position:sticky; top:0; background:var(--lp-surface-2); color:var(--lp-gold-light); white-space:nowrap }
+
+/* badges de avaria */
+.badge-avaria-sim{ background:var(--lp-danger); color:var(--lp-ice); font-weight:700 }
+.badge-avaria-nao{ background:rgba(var(--lp-gray-rgb),.22); color:var(--lp-text-secondary); font-weight:600 }
+
+#map{ height:520px; border-radius:14px; border:3px solid var(--lp-bronze) }
+
+.sectitle{
+  font-weight:900; margin:4px 0 16px; border-bottom:4px solid var(--lp-gold);
+  display:inline-flex; align-items:center; gap:10px; padding-right:30px; color:var(--lp-text);
+}
+
+#legenda-mapa span{ display:inline-flex; align-items:center; margin-right:14px; font-size:.8rem; cursor:pointer; user-select:none; color:var(--lp-text-secondary) }
+#legenda-mapa i{ width:14px; height:14px; border-radius:50%; display:inline-block; margin-right:5px; border:1px solid rgba(var(--lp-ice-rgb),.35) }
+#legenda-mapa .off{ opacity:.35 }
+
+/* ---------- Abas com transição fade ---------- */
+.tab-pane{
+  display:none; opacity:0; transform:translateY(8px);
+  transition:opacity .32s ease, transform .32s ease;
+}
+.tab-pane.active{ display:block }
+.tab-pane.show{ opacity:1; transform:translateY(0) }
+
+@media(max-width:991px){
+  #side{ position:static; width:100% }
+  #main{ margin-left:0 }
+}
+@media print{
+  #side,.noprint{ display:none!important }
+  #main{ margin:0 }
+  .tab-pane{ display:block!important; opacity:1!important; transform:none!important }
+}
