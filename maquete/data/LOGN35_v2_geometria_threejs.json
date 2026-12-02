@@ -1,0 +1,2256 @@
+{
+  "projeto": "LOGN35 - Planta industrial compatibilizada conceitual 2.0",
+  "versao": "2.0",
+  "data": "2026-11-20",
+  "status": "CONCEITUAL_COM_RESTRICOES_NAO_EXECUTIVO",
+  "fonte_v1": "LOGN35_geometria_threejs.json",
+  "coordenadas": {
+    "origem": "canto frontal esquerdo do terreno",
+    "eixo_x": "largura direita",
+    "eixo_z": "profundidade rumo ao fundo",
+    "eixo_y": "altura",
+    "piso_y": 0
+  },
+  "terreno": {
+    "largura": 80,
+    "profundidade": 90,
+    "area": 7200
+  },
+  "edificacao": {
+    "x": 5,
+    "z": 20,
+    "largura": 70,
+    "profundidade": 60,
+    "area_bruta_m2": 4200,
+    "area_setorial_m2": 3432,
+    "area_corredores_exclusivos_m2": 768.0
+  },
+  "setores": [
+    {
+      "id": "ADM-01",
+      "macro": "B",
+      "nome": "Administração e showroom",
+      "x": 5,
+      "z": 20,
+      "largura": 18,
+      "profundidade": 17,
+      "area_m2": 306,
+      "cor": "#397fb5",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "REC-01",
+      "macro": "C",
+      "nome": "Recebimento e descarga coberta",
+      "x": 23,
+      "z": 20,
+      "largura": 16,
+      "profundidade": 17,
+      "area_m2": 272,
+      "cor": "#56a77d",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "APO-01",
+      "macro": "L",
+      "nome": "Apoio, vestiários e refeitório",
+      "x": 5,
+      "z": 37,
+      "largura": 18,
+      "profundidade": 9,
+      "area_m2": 162,
+      "cor": "#32836a",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "QUA-01",
+      "macro": "D",
+      "nome": "Inspeção e quarentena",
+      "x": 23,
+      "z": 37,
+      "largura": 16,
+      "profundidade": 9,
+      "area_m2": 144,
+      "cor": "#91bc8c",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "ARM-01",
+      "macro": "E",
+      "nome": "Chapas / ferragens - estoque 1",
+      "x": 5,
+      "z": 50,
+      "largura": 20,
+      "profundidade": 15,
+      "area_m2": 300,
+      "cor": "#e0b652",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "PIC-01",
+      "macro": "F",
+      "nome": "Picking e kitting",
+      "x": 25,
+      "z": 50,
+      "largura": 14,
+      "profundidade": 15,
+      "area_m2": 210,
+      "cor": "#d2ba76",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "ARM-02",
+      "macro": "E",
+      "nome": "Perfis, frágeis e embalagens",
+      "x": 5,
+      "z": 69,
+      "largura": 20,
+      "profundidade": 11,
+      "area_m2": 220,
+      "cor": "#e0b652",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "UTI-01",
+      "macro": "K",
+      "nome": "Manutenção e utilidades",
+      "x": 25,
+      "z": 69,
+      "largura": 14,
+      "profundidade": 11,
+      "area_m2": 154,
+      "cor": "#7e8b96",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "EXP-01",
+      "macro": "J",
+      "nome": "Expedição e staging",
+      "x": 43,
+      "z": 20,
+      "largura": 32,
+      "profundidade": 17,
+      "area_m2": 544,
+      "cor": "#50b6c9",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "PRA-01",
+      "macro": "I",
+      "nome": "Produtos acabados e kits",
+      "x": 43,
+      "z": 37,
+      "largura": 17,
+      "profundidade": 9,
+      "area_m2": 153,
+      "cor": "#70c8c4",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "EMB-01",
+      "macro": "I",
+      "nome": "Embalagem final e etiquetagem",
+      "x": 60,
+      "z": 37,
+      "largura": 15,
+      "profundidade": 9,
+      "area_m2": 135,
+      "cor": "#80b7ce",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "PRO-01",
+      "macro": "G",
+      "nome": "Corte, CNC, borda e furação",
+      "x": 43,
+      "z": 50,
+      "largura": 32,
+      "profundidade": 15,
+      "area_m2": 480,
+      "cor": "#e8944e",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "PRO-02",
+      "macro": "G",
+      "nome": "Montagem e acabamento seco",
+      "x": 43,
+      "z": 69,
+      "largura": 20,
+      "profundidade": 11,
+      "area_m2": 220,
+      "cor": "#e8944e",
+      "classificacao": "premissa_geom_v2"
+    },
+    {
+      "id": "QLD-01",
+      "macro": "H",
+      "nome": "Qualidade e retrabalho",
+      "x": 63,
+      "z": 69,
+      "largura": 12,
+      "profundidade": 11,
+      "area_m2": 132,
+      "cor": "#997dc5",
+      "classificacao": "premissa_geom_v2"
+    }
+  ],
+  "corredores": [
+    {
+      "id": "COR-LONG-01",
+      "x": 39,
+      "z": 20,
+      "largura": 4,
+      "profundidade": 60,
+      "nome": "Eixo logístico central - segregação pendente"
+    },
+    {
+      "id": "COR-TRANS-01",
+      "x": 5,
+      "z": 46,
+      "largura": 70,
+      "profundidade": 4,
+      "nome": "Corredor transversal de distribuição"
+    },
+    {
+      "id": "COR-TRANS-02",
+      "x": 5,
+      "z": 65,
+      "largura": 70,
+      "profundidade": 4,
+      "nome": "Corredor transversal produtivo"
+    }
+  ],
+  "objetos": [
+    {
+      "id": "ADM-SHO-01",
+      "nome": "Showroom: cozinha e guarda-roupas",
+      "setor": "ADM-01",
+      "tipo": "ambiente",
+      "x": 6,
+      "z": 21,
+      "largura": 9,
+      "profundidade": 7,
+      "altura": 2.7,
+      "rotacaoY": 0,
+      "position": {
+        "x": 10.5,
+        "y": 1.35,
+        "z": 24.5
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 2.7,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ADM-REC-01",
+      "nome": "Recepção/atendimento",
+      "setor": "ADM-01",
+      "tipo": "ambiente",
+      "x": 16,
+      "z": 21,
+      "largura": 6,
+      "profundidade": 5,
+      "altura": 2.7,
+      "rotacaoY": 0,
+      "position": {
+        "x": 19.0,
+        "y": 1.35,
+        "z": 23.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 2.7,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ADM-PRJ-01",
+      "nome": "Engenharia e projetos",
+      "setor": "ADM-01",
+      "tipo": "ambiente",
+      "x": 6,
+      "z": 29,
+      "largura": 8,
+      "profundidade": 6,
+      "altura": 2.7,
+      "rotacaoY": 0,
+      "position": {
+        "x": 10.0,
+        "y": 1.35,
+        "z": 32.0
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 2.7,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ADM-PCP-01",
+      "nome": "PCP / logística / compras",
+      "setor": "ADM-01",
+      "tipo": "ambiente",
+      "x": 15,
+      "z": 29,
+      "largura": 7,
+      "profundidade": 6,
+      "altura": 2.7,
+      "rotacaoY": 0,
+      "position": {
+        "x": 18.5,
+        "y": 1.35,
+        "z": 32.0
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 2.7,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "REC-DOC-01",
+      "nome": "Baia de recebimento interna",
+      "setor": "REC-01",
+      "tipo": "zona",
+      "x": 24,
+      "z": 21,
+      "largura": 6,
+      "profundidade": 5,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 27.0,
+        "y": 0.7,
+        "z": 23.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.4,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "REC-CNF-01",
+      "nome": "Conferência física e documentos",
+      "setor": "REC-01",
+      "tipo": "zona",
+      "x": 31,
+      "z": 21,
+      "largura": 7,
+      "profundidade": 5,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 34.5,
+        "y": 0.7,
+        "z": 23.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 1.4,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "REC-CH-01",
+      "nome": "Apoio de chapas recebidas",
+      "setor": "REC-01",
+      "tipo": "zona",
+      "x": 24,
+      "z": 28,
+      "largura": 7,
+      "profundidade": 7,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 27.5,
+        "y": 0.7,
+        "z": 31.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 1.4,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "REC-INS-01",
+      "nome": "Ponto de inspeção de entrada",
+      "setor": "REC-01",
+      "tipo": "zona",
+      "x": 32,
+      "z": 28,
+      "largura": 6,
+      "profundidade": 7,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 35.0,
+        "y": 0.7,
+        "z": 31.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.4,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "APO-VES-01",
+      "nome": "Vestiários e sanitários",
+      "setor": "APO-01",
+      "tipo": "ambiente",
+      "x": 6,
+      "z": 38,
+      "largura": 8,
+      "profundidade": 7,
+      "altura": 2.7,
+      "rotacaoY": 0,
+      "position": {
+        "x": 10.0,
+        "y": 1.35,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 2.7,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "APO-REF-01",
+      "nome": "Refeitório",
+      "setor": "APO-01",
+      "tipo": "ambiente",
+      "x": 15,
+      "z": 38,
+      "largura": 7,
+      "profundidade": 7,
+      "altura": 2.7,
+      "rotacaoY": 0,
+      "position": {
+        "x": 18.5,
+        "y": 1.35,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 2.7,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "QUA-APP-01",
+      "nome": "Área aguardando inspeção",
+      "setor": "QUA-01",
+      "tipo": "zona",
+      "x": 24,
+      "z": 38,
+      "largura": 7,
+      "profundidade": 7,
+      "altura": 1.2,
+      "rotacaoY": 0,
+      "position": {
+        "x": 27.5,
+        "y": 0.6,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 1.2,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "QUA-NC-01",
+      "nome": "Materiais não conformes",
+      "setor": "QUA-01",
+      "tipo": "zona",
+      "x": 32,
+      "z": 38,
+      "largura": 6,
+      "profundidade": 3,
+      "altura": 1.2,
+      "rotacaoY": 0,
+      "position": {
+        "x": 35.0,
+        "y": 0.6,
+        "z": 39.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.2,
+        "profundidade": 3
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "QUA-REV-01",
+      "nome": "Triagem e devolução",
+      "setor": "QUA-01",
+      "tipo": "zona",
+      "x": 32,
+      "z": 42,
+      "largura": 6,
+      "profundidade": 3,
+      "altura": 1.2,
+      "rotacaoY": 0,
+      "position": {
+        "x": 35.0,
+        "y": 0.6,
+        "z": 43.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.2,
+        "profundidade": 3
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-CH-01",
+      "nome": "Rack horizontal MDF/MDP 1",
+      "setor": "ARM-01",
+      "tipo": "armazenagem",
+      "x": 6,
+      "z": 51,
+      "largura": 4.5,
+      "profundidade": 8,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 8.25,
+        "y": 1.05,
+        "z": 55.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 2.1,
+        "profundidade": 8
+      },
+      "zona_operacional_referencial_m": 0.8,
+      "risco": "tombamento/carga",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-CH-02",
+      "nome": "Rack horizontal MDF/MDP 2",
+      "setor": "ARM-01",
+      "tipo": "armazenagem",
+      "x": 12,
+      "z": 51,
+      "largura": 4.5,
+      "profundidade": 8,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 14.25,
+        "y": 1.05,
+        "z": 55.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 2.1,
+        "profundidade": 8
+      },
+      "zona_operacional_referencial_m": 0.8,
+      "risco": "tombamento/carga",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-CH-03",
+      "nome": "Rack horizontal MDF/MDP 3",
+      "setor": "ARM-01",
+      "tipo": "armazenagem",
+      "x": 18,
+      "z": 51,
+      "largura": 4.5,
+      "profundidade": 8,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 20.25,
+        "y": 1.05,
+        "z": 55.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 2.1,
+        "profundidade": 8
+      },
+      "zona_operacional_referencial_m": 0.8,
+      "risco": "tombamento/carga",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-FE-01",
+      "nome": "Estantes ferragens 1",
+      "setor": "ARM-01",
+      "tipo": "armazenagem",
+      "x": 6,
+      "z": 60,
+      "largura": 4.5,
+      "profundidade": 3.5,
+      "altura": 2.3,
+      "rotacaoY": 0,
+      "position": {
+        "x": 8.25,
+        "y": 1.15,
+        "z": 61.75
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 2.3,
+        "profundidade": 3.5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "carga",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-FE-02",
+      "nome": "Estantes ferragens 2",
+      "setor": "ARM-01",
+      "tipo": "armazenagem",
+      "x": 12,
+      "z": 60,
+      "largura": 4.5,
+      "profundidade": 3.5,
+      "altura": 2.3,
+      "rotacaoY": 0,
+      "position": {
+        "x": 14.25,
+        "y": 1.15,
+        "z": 61.75
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 2.3,
+        "profundidade": 3.5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "carga",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-FE-03",
+      "nome": "Estantes ferragens 3",
+      "setor": "ARM-01",
+      "tipo": "armazenagem",
+      "x": 18,
+      "z": 60,
+      "largura": 4.5,
+      "profundidade": 3.5,
+      "altura": 2.3,
+      "rotacaoY": 0,
+      "position": {
+        "x": 20.25,
+        "y": 1.15,
+        "z": 61.75
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 2.3,
+        "profundidade": 3.5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "carga",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PIC-KIT-01",
+      "nome": "Bancada de kitting 1",
+      "setor": "PIC-01",
+      "tipo": "bancada",
+      "x": 26,
+      "z": 52,
+      "largura": 4.5,
+      "profundidade": 4,
+      "altura": 1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 28.25,
+        "y": 0.5,
+        "z": 54.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 1,
+        "profundidade": 4
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PIC-KIT-02",
+      "nome": "Bancada de kitting 2",
+      "setor": "PIC-01",
+      "tipo": "bancada",
+      "x": 32,
+      "z": 52,
+      "largura": 4.5,
+      "profundidade": 4,
+      "altura": 1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 34.25,
+        "y": 0.5,
+        "z": 54.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 1,
+        "profundidade": 4
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PIC-BUF-01",
+      "nome": "Pulmão abastecimento 1",
+      "setor": "PIC-01",
+      "tipo": "zona",
+      "x": 26,
+      "z": 59,
+      "largura": 4.5,
+      "profundidade": 4,
+      "altura": 1.6,
+      "rotacaoY": 0,
+      "position": {
+        "x": 28.25,
+        "y": 0.8,
+        "z": 61.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 1.6,
+        "profundidade": 4
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PIC-BUF-02",
+      "nome": "Pulmão abastecimento 2",
+      "setor": "PIC-01",
+      "tipo": "zona",
+      "x": 32,
+      "z": 59,
+      "largura": 4.5,
+      "profundidade": 4,
+      "altura": 1.6,
+      "rotacaoY": 0,
+      "position": {
+        "x": 34.25,
+        "y": 0.8,
+        "z": 61.0
+      },
+      "dimensoes": {
+        "largura": 4.5,
+        "altura": 1.6,
+        "profundidade": 4
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-LO-01",
+      "nome": "Cantilever: perfis longos",
+      "setor": "ARM-02",
+      "tipo": "armazenagem",
+      "x": 6,
+      "z": 70,
+      "largura": 9,
+      "profundidade": 3,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 10.5,
+        "y": 1.05,
+        "z": 71.5
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 2.1,
+        "profundidade": 3
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-FR-01",
+      "nome": "Vidros e espelhos: cavalete adequado",
+      "setor": "ARM-02",
+      "tipo": "armazenagem",
+      "x": 16,
+      "z": 70,
+      "largura": 7,
+      "profundidade": 3,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 19.5,
+        "y": 1.05,
+        "z": 71.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 2.1,
+        "profundidade": 3
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-EM-01",
+      "nome": "Embalagens: papelão e cantoneiras",
+      "setor": "ARM-02",
+      "tipo": "armazenagem",
+      "x": 6,
+      "z": 74,
+      "largura": 9,
+      "profundidade": 5,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 10.5,
+        "y": 1.05,
+        "z": 76.5
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 2.1,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "ARM-QUI-01",
+      "nome": "Insumos químicos segregados - condicional",
+      "setor": "ARM-02",
+      "tipo": "armazenagem",
+      "x": 16,
+      "z": 74,
+      "largura": 7,
+      "profundidade": 5,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 19.5,
+        "y": 1.05,
+        "z": 76.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 2.1,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": "segregação",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "UTI-MAN-01",
+      "nome": "Oficina e ferramentas",
+      "setor": "UTI-01",
+      "tipo": "utilidade",
+      "x": 26,
+      "z": 70,
+      "largura": 6,
+      "profundidade": 5,
+      "altura": 2.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 29.0,
+        "y": 1.25,
+        "z": 72.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 2.5,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "UTI-ELT-01",
+      "nome": "Sala elétrica",
+      "setor": "UTI-01",
+      "tipo": "utilidade",
+      "x": 33,
+      "z": 70,
+      "largura": 5,
+      "profundidade": 5,
+      "altura": 2.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 35.5,
+        "y": 1.25,
+        "z": 72.5
+      },
+      "dimensoes": {
+        "largura": 5,
+        "altura": 2.5,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "UTI-EXA-01",
+      "nome": "Área técnica de exaustão",
+      "setor": "UTI-01",
+      "tipo": "utilidade",
+      "x": 26,
+      "z": 76,
+      "largura": 6,
+      "profundidade": 3,
+      "altura": 2.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 29.0,
+        "y": 1.25,
+        "z": 77.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 2.5,
+        "profundidade": 3
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": "poeira / incêndio",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "UTI-RES-01",
+      "nome": "Resíduos segregados - estudo",
+      "setor": "UTI-01",
+      "tipo": "utilidade",
+      "x": 33,
+      "z": 76,
+      "largura": 5,
+      "profundidade": 3,
+      "altura": 2.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 35.5,
+        "y": 1.25,
+        "z": 77.5
+      },
+      "dimensoes": {
+        "largura": 5,
+        "altura": 2.5,
+        "profundidade": 3
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": "poeira / incêndio",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-DOC-01",
+      "nome": "Baia expedição 01",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 44,
+      "z": 21,
+      "largura": 7,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 47.5,
+        "y": 0.7,
+        "z": 24.0
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-DOC-02",
+      "nome": "Baia expedição 02",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 53,
+      "z": 21,
+      "largura": 7,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 56.5,
+        "y": 0.7,
+        "z": 24.0
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-DOC-03",
+      "nome": "Reserva de ampliação",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 62,
+      "z": 21,
+      "largura": 6,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 65.0,
+        "y": 0.7,
+        "z": 24.0
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-PLA-01",
+      "nome": "Roteirização e conferência documental",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 69,
+      "z": 21,
+      "largura": 5,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 71.5,
+        "y": 0.7,
+        "z": 24.0
+      },
+      "dimensoes": {
+        "largura": 5,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-STG-01",
+      "nome": "Staging veículo 01",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 44,
+      "z": 29,
+      "largura": 8,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 48.0,
+        "y": 0.7,
+        "z": 32.0
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-STG-02",
+      "nome": "Staging veículo 02",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 54,
+      "z": 29,
+      "largura": 8,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 58.0,
+        "y": 0.7,
+        "z": 32.0
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EXP-REV-01",
+      "nome": "Retornos e logística reversa",
+      "setor": "EXP-01",
+      "tipo": "zona",
+      "x": 64,
+      "z": 29,
+      "largura": 9,
+      "profundidade": 6,
+      "altura": 1.4,
+      "rotacaoY": 0,
+      "position": {
+        "x": 68.5,
+        "y": 0.7,
+        "z": 32.0
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 1.4,
+        "profundidade": 6
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PRA-KIT-01",
+      "nome": "Racks módulos embalados 01",
+      "setor": "PRA-01",
+      "tipo": "armazenagem",
+      "x": 44,
+      "z": 38,
+      "largura": 7,
+      "profundidade": 7,
+      "altura": 2.3,
+      "rotacaoY": 0,
+      "position": {
+        "x": 47.5,
+        "y": 1.15,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 2.3,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PRA-KIT-02",
+      "nome": "Racks módulos embalados 02",
+      "setor": "PRA-01",
+      "tipo": "armazenagem",
+      "x": 52,
+      "z": 38,
+      "largura": 7,
+      "profundidade": 7,
+      "altura": 2.3,
+      "rotacaoY": 0,
+      "position": {
+        "x": 55.5,
+        "y": 1.15,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 7,
+        "altura": 2.3,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EMB-MES-01",
+      "nome": "Mesa embalagem 01",
+      "setor": "EMB-01",
+      "tipo": "bancada",
+      "x": 61,
+      "z": 38,
+      "largura": 6,
+      "profundidade": 7,
+      "altura": 1.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 64.0,
+        "y": 0.55,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.1,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "EMB-MES-02",
+      "nome": "Mesa embalagem 02",
+      "setor": "EMB-01",
+      "tipo": "bancada",
+      "x": 68,
+      "z": 38,
+      "largura": 6,
+      "profundidade": 7,
+      "altura": 1.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 71.0,
+        "y": 0.55,
+        "z": 41.5
+      },
+      "dimensoes": {
+        "largura": 6,
+        "altura": 1.1,
+        "profundidade": 7
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "COR-01",
+      "nome": "Seccionadora e apoio",
+      "setor": "PRO-01",
+      "tipo": "máquina",
+      "x": 44,
+      "z": 51,
+      "largura": 8,
+      "profundidade": 5,
+      "altura": 2.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 48.0,
+        "y": 1.25,
+        "z": 53.5
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 2.5,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "máquina / pó",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "CNC-01",
+      "nome": "Router CNC e apoio",
+      "setor": "PRO-01",
+      "tipo": "máquina",
+      "x": 54,
+      "z": 51,
+      "largura": 8,
+      "profundidade": 5,
+      "altura": 2.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 58.0,
+        "y": 1.25,
+        "z": 53.5
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 2.5,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "máquina / pó",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "BOR-01",
+      "nome": "Coladeira de borda",
+      "setor": "PRO-01",
+      "tipo": "máquina",
+      "x": 64,
+      "z": 51,
+      "largura": 9,
+      "profundidade": 5,
+      "altura": 2.2,
+      "rotacaoY": 0,
+      "position": {
+        "x": 68.5,
+        "y": 1.1,
+        "z": 53.5
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 2.2,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "máquina / pó",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "FUR-01",
+      "nome": "Furação / gabaritos",
+      "setor": "PRO-01",
+      "tipo": "máquina",
+      "x": 44,
+      "z": 58,
+      "largura": 8,
+      "profundidade": 5,
+      "altura": 2.0,
+      "rotacaoY": 0,
+      "position": {
+        "x": 48.0,
+        "y": 1.0,
+        "z": 60.5
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 2.0,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "máquina / pó",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "LIX-01",
+      "nome": "Lixamento com captura de pó",
+      "setor": "PRO-01",
+      "tipo": "máquina",
+      "x": 54,
+      "z": 58,
+      "largura": 8,
+      "profundidade": 5,
+      "altura": 2.1,
+      "rotacaoY": 0,
+      "position": {
+        "x": 58.0,
+        "y": 1.05,
+        "z": 60.5
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 2.1,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": "máquina / pó",
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "PRO-BUF-01",
+      "nome": "Pulmão peças usinadas",
+      "setor": "PRO-01",
+      "tipo": "zona",
+      "x": 64,
+      "z": 58,
+      "largura": 9,
+      "profundidade": 5,
+      "altura": 1.6,
+      "rotacaoY": 0,
+      "position": {
+        "x": 68.5,
+        "y": 0.8,
+        "z": 60.5
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 1.6,
+        "profundidade": 5
+      },
+      "zona_operacional_referencial_m": 0.6,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "MON-01",
+      "nome": "Montagem e pré-montagem",
+      "setor": "PRO-02",
+      "tipo": "célula",
+      "x": 44,
+      "z": 70,
+      "largura": 9,
+      "profundidade": 8,
+      "altura": 1.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 48.5,
+        "y": 0.75,
+        "z": 74.0
+      },
+      "dimensoes": {
+        "largura": 9,
+        "altura": 1.5,
+        "profundidade": 8
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "MON-02",
+      "nome": "Projetos especiais e retrabalho",
+      "setor": "PRO-02",
+      "tipo": "célula",
+      "x": 54,
+      "z": 70,
+      "largura": 8,
+      "profundidade": 8,
+      "altura": 1.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 58.0,
+        "y": 0.75,
+        "z": 74.0
+      },
+      "dimensoes": {
+        "largura": 8,
+        "altura": 1.5,
+        "profundidade": 8
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "QLD-INS-01",
+      "nome": "Controle dimensional e funcional",
+      "setor": "QLD-01",
+      "tipo": "zona",
+      "x": 64,
+      "z": 70,
+      "largura": 10,
+      "profundidade": 4,
+      "altura": 1.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 69.0,
+        "y": 0.75,
+        "z": 72.0
+      },
+      "dimensoes": {
+        "largura": 10,
+        "altura": 1.5,
+        "profundidade": 4
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    },
+    {
+      "id": "QLD-NC-01",
+      "nome": "Quarentena final / retrabalho",
+      "setor": "QLD-01",
+      "tipo": "zona",
+      "x": 64,
+      "z": 75,
+      "largura": 10,
+      "profundidade": 4,
+      "altura": 1.5,
+      "rotacaoY": 0,
+      "position": {
+        "x": 69.0,
+        "y": 0.75,
+        "z": 77.0
+      },
+      "dimensoes": {
+        "largura": 10,
+        "altura": 1.5,
+        "profundidade": 4
+      },
+      "zona_operacional_referencial_m": 0,
+      "risco": null,
+      "status": "PREMISSA_NAO_VALIDADA",
+      "observacao": "Implantação de estudo; confirmar ficha dimensional e zona de manutenção"
+    }
+  ],
+  "elementos_externos": [
+    {
+      "id": "PORT-IN-01",
+      "nome": "Portão entrada (esquemático)",
+      "x": 23,
+      "z": 0,
+      "largura": 7,
+      "profundidade": 0.35,
+      "tipo": "portao"
+    },
+    {
+      "id": "PORT-OUT-01",
+      "nome": "Portão saída (esquemático)",
+      "x": 64,
+      "z": 0,
+      "largura": 7,
+      "profundidade": 0.35,
+      "tipo": "portao"
+    },
+    {
+      "id": "PORT-PED-01",
+      "nome": "Entrada pedestres (esquemática)",
+      "x": 6,
+      "z": 0,
+      "largura": 2,
+      "profundidade": 0.35,
+      "tipo": "portao"
+    },
+    {
+      "id": "PAT-REC-01",
+      "nome": "Faixa de acesso recebimento",
+      "x": 23,
+      "z": 2,
+      "largura": 16,
+      "profundidade": 18,
+      "tipo": "patio"
+    },
+    {
+      "id": "PAT-EXP-01",
+      "nome": "Faixa de acesso expedição",
+      "x": 43,
+      "z": 2,
+      "largura": 32,
+      "profundidade": 18,
+      "tipo": "patio"
+    }
+  ],
+  "fluxos": [
+    {
+      "id": "F01",
+      "nome": "Materiais - recebimento/inspeção/estoque",
+      "vertices_xz": [
+        [
+          30,
+          10
+        ],
+        [
+          30,
+          20
+        ],
+        [
+          30,
+          36
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          30,
+          48
+        ],
+        [
+          41,
+          48
+        ],
+        [
+          41,
+          59
+        ],
+        [
+          24,
+          59
+        ]
+      ],
+      "cor": "#1b8c50",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    },
+    {
+      "id": "F02",
+      "nome": "Abastecimento para produção",
+      "vertices_xz": [
+        [
+          24,
+          59
+        ],
+        [
+          33,
+          59
+        ],
+        [
+          41,
+          59
+        ],
+        [
+          41,
+          67
+        ],
+        [
+          59,
+          67
+        ],
+        [
+          59,
+          64
+        ]
+      ],
+      "cor": "#b9942c",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    },
+    {
+      "id": "F03",
+      "nome": "Processamento/usinagem/montagem/qualidade",
+      "vertices_xz": [
+        [
+          59,
+          59
+        ],
+        [
+          59,
+          67
+        ],
+        [
+          53,
+          67
+        ],
+        [
+          53,
+          74
+        ],
+        [
+          65,
+          74
+        ]
+      ],
+      "cor": "#ed8734",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    },
+    {
+      "id": "F04",
+      "nome": "Qualidade/embalagem/expedição",
+      "vertices_xz": [
+        [
+          69,
+          74
+        ],
+        [
+          69,
+          67
+        ],
+        [
+          41,
+          67
+        ],
+        [
+          41,
+          48
+        ],
+        [
+          66,
+          48
+        ],
+        [
+          66,
+          42
+        ],
+        [
+          66,
+          37
+        ],
+        [
+          60,
+          33
+        ],
+        [
+          60,
+          20
+        ],
+        [
+          66,
+          10
+        ]
+      ],
+      "cor": "#158fb9",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    },
+    {
+      "id": "F05",
+      "nome": "Pessoas (pontos de travessia controlada)",
+      "vertices_xz": [
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          13,
+          41
+        ],
+        [
+          20,
+          48
+        ],
+        [
+          41,
+          48
+        ]
+      ],
+      "cor": "#576779",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    },
+    {
+      "id": "F06",
+      "nome": "Resíduos - coleta central",
+      "vertices_xz": [
+        [
+          59,
+          58
+        ],
+        [
+          59,
+          67
+        ],
+        [
+          41,
+          67
+        ],
+        [
+          37,
+          67
+        ],
+        [
+          37,
+          77
+        ]
+      ],
+      "cor": "#885533",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    },
+    {
+      "id": "F07",
+      "nome": "Reversa - devoluções e retrabalho",
+      "vertices_xz": [
+        [
+          66,
+          10
+        ],
+        [
+          68,
+          31
+        ],
+        [
+          41,
+          31
+        ],
+        [
+          41,
+          48
+        ],
+        [
+          41,
+          67
+        ],
+        [
+          58,
+          67
+        ],
+        [
+          58,
+          74
+        ]
+      ],
+      "cor": "#884caf",
+      "status": "TRACADO_ILUSTRATIVO_DEPENDE_DE_VALIDACAO_DE_PORTAS_E_SEGREGACAO"
+    }
+  ],
+  "relacionamentos": [
+    {
+      "origem": "REC-01",
+      "destino": "QUA-01",
+      "grau": "A",
+      "justificativa": "Conferência e segregação após descarga"
+    },
+    {
+      "origem": "QUA-01",
+      "destino": "ARM-01",
+      "grau": "A",
+      "justificativa": "Liberação para armazenamento de chapas/ferragens"
+    },
+    {
+      "origem": "ARM-01",
+      "destino": "PIC-01",
+      "grau": "A",
+      "justificativa": "Separação de insumos"
+    },
+    {
+      "origem": "PIC-01",
+      "destino": "PRO-01",
+      "grau": "A",
+      "justificativa": "Abastecimento das máquinas"
+    },
+    {
+      "origem": "PRO-01",
+      "destino": "PRO-02",
+      "grau": "A",
+      "justificativa": "Continuidade entre corte e montagem"
+    },
+    {
+      "origem": "PRO-02",
+      "destino": "QLD-01",
+      "grau": "A",
+      "justificativa": "Inspeção após pré-montagem"
+    },
+    {
+      "origem": "QLD-01",
+      "destino": "EMB-01",
+      "grau": "A",
+      "justificativa": "Embalagem condicionada à liberação"
+    },
+    {
+      "origem": "EMB-01",
+      "destino": "PRA-01",
+      "grau": "A",
+      "justificativa": "Consolidação dos kits"
+    },
+    {
+      "origem": "PRA-01",
+      "destino": "EXP-01",
+      "grau": "A",
+      "justificativa": "Preparação e carregamento"
+    },
+    {
+      "origem": "REC-01",
+      "destino": "EXP-01",
+      "grau": "X",
+      "justificativa": "Evitar mistura de recebimento e expedição"
+    },
+    {
+      "origem": "ADM-01",
+      "destino": "PRO-01",
+      "grau": "X",
+      "justificativa": "Segregar visitantes e máquinas"
+    },
+    {
+      "origem": "APO-01",
+      "destino": "UTI-01",
+      "grau": "X",
+      "justificativa": "Segregar refeitório de atividades com pó e ruído"
+    }
+  ],
+  "catalogo": [
+    {
+      "produto": "Cama Box Casal c/ Cabeceira",
+      "categoria": "Dormitório",
+      "valor_tabela": 2500,
+      "peso_unitario_planilha": 16,
+      "cubagem_transporte_m3": 0.354,
+      "montagem_rs": 200,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Guarda-roupa 6 Portas",
+      "categoria": "Dormitório",
+      "valor_tabela": 2200,
+      "peso_unitario_planilha": 22,
+      "cubagem_transporte_m3": 0.633,
+      "montagem_rs": 210,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Painel Ripado Decorativo",
+      "categoria": "Sala e Painéis",
+      "valor_tabela": 1000,
+      "peso_unitario_planilha": 17,
+      "cubagem_transporte_m3": 0.115,
+      "montagem_rs": 180,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Armário Aéreo 3 Portas",
+      "categoria": "Cozinha",
+      "valor_tabela": 780,
+      "peso_unitario_planilha": 13,
+      "cubagem_transporte_m3": 0.266,
+      "montagem_rs": 130,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Painel + Rack Combo",
+      "categoria": "Sala e Painéis",
+      "valor_tabela": 1800,
+      "peso_unitario_planilha": 21,
+      "cubagem_transporte_m3": 0.167,
+      "montagem_rs": 300,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Torre Quente 2 Portas",
+      "categoria": "Cozinha",
+      "valor_tabela": 1500,
+      "peso_unitario_planilha": 12,
+      "cubagem_transporte_m3": 0.141,
+      "montagem_rs": 160,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Rack/Painel TV 180cm",
+      "categoria": "Sala e Painéis",
+      "valor_tabela": 2000,
+      "peso_unitario_planilha": 27,
+      "cubagem_transporte_m3": 0.126,
+      "montagem_rs": 130,
+      "origem": "Planilha original"
+    },
+    {
+      "produto": "Cama Box Solteiro c/ Baú",
+      "categoria": "Dormitório",
+      "valor_tabela": 1400,
+      "peso_unitario_planilha": 14,
+      "cubagem_transporte_m3": 0.22,
+      "montagem_rs": 150,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Cômoda 6 Gavetas",
+      "categoria": "Dormitório",
+      "valor_tabela": 1250,
+      "peso_unitario_planilha": 24,
+      "cubagem_transporte_m3": 0.21,
+      "montagem_rs": 140,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Criado-Mudo Suspenso",
+      "categoria": "Dormitório",
+      "valor_tabela": 420,
+      "peso_unitario_planilha": 6,
+      "cubagem_transporte_m3": 0.045,
+      "montagem_rs": 80,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Guarda-roupa 4 Portas",
+      "categoria": "Dormitório",
+      "valor_tabela": 1650,
+      "peso_unitario_planilha": 18,
+      "cubagem_transporte_m3": 0.47,
+      "montagem_rs": 180,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Estante Livreiro",
+      "categoria": "Sala e Painéis",
+      "valor_tabela": 980,
+      "peso_unitario_planilha": 15,
+      "cubagem_transporte_m3": 0.18,
+      "montagem_rs": 120,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Aparador Buffet",
+      "categoria": "Sala e Painéis",
+      "valor_tabela": 1350,
+      "peso_unitario_planilha": 20,
+      "cubagem_transporte_m3": 0.26,
+      "montagem_rs": 130,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Mesa de Centro",
+      "categoria": "Sala e Painéis",
+      "valor_tabela": 560,
+      "peso_unitario_planilha": 9,
+      "cubagem_transporte_m3": 0.09,
+      "montagem_rs": 60,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Balcão de Cozinha 120cm",
+      "categoria": "Cozinha",
+      "valor_tabela": 890,
+      "peso_unitario_planilha": 16,
+      "cubagem_transporte_m3": 0.23,
+      "montagem_rs": 150,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Paneleiro 2 Portas",
+      "categoria": "Cozinha",
+      "valor_tabela": 1100,
+      "peso_unitario_planilha": 19,
+      "cubagem_transporte_m3": 0.25,
+      "montagem_rs": 160,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Armário Aéreo 2 Portas",
+      "categoria": "Cozinha",
+      "valor_tabela": 560,
+      "peso_unitario_planilha": 9,
+      "cubagem_transporte_m3": 0.17,
+      "montagem_rs": 110,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Escrivaninha Home Office",
+      "categoria": "Escritório",
+      "valor_tabela": 720,
+      "peso_unitario_planilha": 14,
+      "cubagem_transporte_m3": 0.16,
+      "montagem_rs": 100,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Estante Escritório",
+      "categoria": "Escritório",
+      "valor_tabela": 850,
+      "peso_unitario_planilha": 16,
+      "cubagem_transporte_m3": 0.2,
+      "montagem_rs": 110,
+      "origem": "Novo (expansão)"
+    },
+    {
+      "produto": "Armário Multiuso Lavanderia",
+      "categoria": "Área de Serviço",
+      "valor_tabela": 640,
+      "peso_unitario_planilha": 11,
+      "cubagem_transporte_m3": 0.19,
+      "montagem_rs": 100,
+      "origem": "Novo (expansão)"
+    }
+  ],
+  "frota": {
+    "veiculos": 2,
+    "cubagem_unitaria_m3": 10,
+    "cubagem_total_m3_por_viagem_conjunta": 20,
+    "viagens_por_veiculo_dia_premissa": 1,
+    "dias_mes_premissa": 26
+  },
+  "alteracoes_versao": {
+    "mantidos": [
+      "ADM-01",
+      "APO-01",
+      "ARM-01",
+      "EMB-01",
+      "EXP-01",
+      "PIC-01",
+      "PRA-01",
+      "PRO-01",
+      "PRO-02",
+      "QLD-01",
+      "QUA-01",
+      "REC-01",
+      "UTI-01"
+    ],
+    "adicionados": [
+      "ARM-02"
+    ],
+    "removidos": [],
+    "equipamentos_v1": 40,
+    "equipamentos_v2": 52,
+    "sobreposicoes_entre_equipamentos_v1": [],
+    "sobreposicoes_entre_equipamentos_v2": []
+  },
+  "pendencias": [
+    {
+      "id": "P01",
+      "criticidade": "CRÍTICA",
+      "descricao": "A geometria dos corredores de 4 m é uma premissa, não resultado de dimensionamento por equipamento/carga",
+      "acao": "Obter fabricante, largura ocupada, envelope de giro, velocidade e estudo de risco"
+    },
+    {
+      "id": "P02",
+      "criticidade": "CRÍTICA",
+      "descricao": "Pátio frontal de 20 m e docas no alinhamento z=20 sem teste de manobra",
+      "acao": "Simular veículos reais de 10 m³ e caminhões de fornecedores com swept-path"
+    },
+    {
+      "id": "P03",
+      "criticidade": "CRÍTICA",
+      "descricao": "Conexões entre setores e portas não foram projetadas em detalhe; rotas incluem trechos em zonas funcionais",
+      "acao": "Projetar portas, vãos, limites de circulação e barreiras físicas"
+    },
+    {
+      "id": "P04",
+      "criticidade": "CRÍTICA",
+      "descricao": "Rotas de fuga, lotação, distâncias de caminhada e saídas não calculadas",
+      "acao": "Projeto de incêndio com especialista e corpo de bombeiros/SP"
+    },
+    {
+      "id": "P05",
+      "criticidade": "CRÍTICA",
+      "descricao": "Distâncias de segurança e proteções de máquinas não dimensionadas com dados do fabricante",
+      "acao": "Analisar máquina por máquina conforme NR-12 e documentação técnica"
+    },
+    {
+      "id": "P06",
+      "criticidade": "ALTA",
+      "descricao": "Capacidade fabril e estoque não deriváveis do catálogo de transporte",
+      "acao": "Coletar BOM, demanda, estoque de segurança, tempos de processo e calendário"
+    },
+    {
+      "id": "P07",
+      "criticidade": "ALTA",
+      "descricao": "Coleta de pó e resíduos esquemáticos, sem estudo de explosividade/ventilação",
+      "acao": "Projeto de exaustão/coleta e classificação de risco apropriada"
+    },
+    {
+      "id": "P08",
+      "criticidade": "ALTA",
+      "descricao": "Pintura, químicos e instalações especiais condicionais",
+      "acao": "Definir terceirização e inventário químico/FDS"
+    },
+    {
+      "id": "P09",
+      "criticidade": "ALTA",
+      "descricao": "Vãos, pilares, cotas de piso e acessibilidade não definidos",
+      "acao": "Compatibilizar projeto arquitetônico e estrutural, acessibilidade e drenagem"
+    },
+    {
+      "id": "P10",
+      "criticidade": "ALTA",
+      "descricao": "Zoneamento e viabilidade do lote em Guarulhos não verificados",
+      "acao": "Consultar município e obter imóvel real georreferenciado"
+    },
+    {
+      "id": "P11",
+      "criticidade": "MÉDIA",
+      "descricao": "Pessoas e movimentação logística compartilham pontos potenciais de cruzamento",
+      "acao": "Separação física + passagens com controle/visibilidade"
+    },
+    {
+      "id": "P12",
+      "criticidade": "MÉDIA",
+      "descricao": "Racks e porta-cantilever sem capacidade estrutural comprovada",
+      "acao": "Obter carga e especificação de fabricante e método de movimentação"
+    },
+    {
+      "id": "P13",
+      "criticidade": "MÉDIA",
+      "descricao": "Retornos de qualidade/produção representam conexões conceituais",
+      "acao": "Definir ordem operacional e portas a partir de simulação de movimentação"
+    }
+  ],
+  "criterios_de_aceitacao": {
+    "setores_dentro_da_edificacao": true,
+    "sobreposicao_geometrica_setores": false,
+    "sobreposicao_equipamentos_desconsiderando_envelopes": false,
+    "corredores_continuos_na_geometria": true,
+    "portas_e_saidas_engenheiradas": false,
+    "manobras_de_veiculos_validadas": false,
+    "rotas_de_fuga_validadas": false,
+    "envelopes_de_seguranca_validados": false
+  },
+  "avisos": [
+    "Áreas brutas e posições dos equipamentos referencialmente desenhadas em escala métrica",
+    "Não fazer obra ou declarar conformidade legal a partir deste estudo",
+    "Larguras de 4 m são hipóteses geométricas, não padrões universais",
+    "Posições de produtos acabados e máquinas não representam capacidades comprovadas",
+    "Camadas de segurança e pontos técnicos são estudos de interface"
+  ]
+}

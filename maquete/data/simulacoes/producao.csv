@@ -1,0 +1,13 @@
+timestamp,entity_id,entity_type,status,x,z,heading,route_id,load,note
+0,PRO-EMP-01,empilhadeira,aguardando,41,67,90,F03,Peças em processo,Abastecimento da célula
+12,PRO-EMP-01,empilhadeira,movimentando,53,67,90,F03,Peças em processo,Entrada na produção
+27,PRO-EMP-01,empilhadeira,movimentando,53,74,0,F03,Peças em processo,Entrega na montagem
+42,PRO-EMP-01,empilhadeira,concluido,65,74,90,F03,Peças em processo,Saída da célula
+0,PRO-EMP-02,empilhadeira,aguardando,59,67,180,F03,Produto acabado,Coleta na qualidade
+15,PRO-EMP-02,empilhadeira,movimentando,53,67,270,F03,Produto acabado,Transferência para embalagem
+31,PRO-EMP-02,empilhadeira,concluido,65,74,90,F03,Produto acabado,Produto liberado
+0,PRO-OP-01,operador,operando,53,74,0,,Produção,Preparação de montagem
+16,PRO-OP-01,operador,operando,59,67,90,,Produção,Inspeção de qualidade
+34,PRO-OP-01,operador,concluido,65,74,90,,Produção,Liberação para expedição
+0,PRO-OP-02,operador,operando,41,67,0,,Produção,Abastecimento de posto
+22,PRO-OP-02,operador,concluido,53,67,90,,Produção,Posto atendido

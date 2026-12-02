@@ -1,0 +1,12 @@
+timestamp,entity_id,entity_type,status,x,z,heading,route_id,load,note
+0,INT-EMP-01,empilhadeira,aguardando,24,59,90,F02,Kit de ferragens,Ordem de abastecimento
+12,INT-EMP-01,empilhadeira,movimentando,41,59,90,F02,Kit de ferragens,Corredor central
+28,INT-EMP-01,empilhadeira,movimentando,41,67,0,F02,Kit de ferragens,Conversão no corredor produtivo
+46,INT-EMP-01,empilhadeira,concluido,59,67,0,F02,Kit de ferragens,Entrega na produção
+0,INT-EMP-02,empilhadeira,aguardando,59,64,180,F03,Componentes,Retirada na produção
+16,INT-EMP-02,empilhadeira,movimentando,59,67,0,F03,Componentes,Retorno pelo corredor
+32,INT-EMP-02,empilhadeira,movimentando,53,67,270,F03,Componentes,Abastecimento da montagem
+49,INT-EMP-02,empilhadeira,concluido,53,74,0,F03,Componentes,Entrega concluída
+0,INT-OP-01,operador,operando,41,42,0,,Rota interna,Travessia segura
+18,INT-OP-01,operador,aguardando,41,59,0,,Rota interna,Aguardando empilhadeira
+35,INT-OP-01,operador,concluido,37,67,270,,Rota interna,Chegada ao posto

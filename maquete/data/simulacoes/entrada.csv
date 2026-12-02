@@ -1,0 +1,12 @@
+timestamp,entity_id,entity_type,status,x,z,heading,route_id,load,note
+0,ENT-CAM-01,veiculo,aguardando,66,3,0,,Materiais recebidos,Portão de entrada
+10,ENT-CAM-01,veiculo,movimentando,66,10,0,F04,Materiais recebidos,Acesso ao pátio
+24,ENT-CAM-01,veiculo,movimentando,60,20,270,F04,Materiais recebidos,Alinhamento da doca
+40,ENT-CAM-01,veiculo,concluido,30,20,270,F01,Materiais recebidos,Descarga autorizada
+0,ENT-EMP-01,empilhadeira,aguardando,30,20,180,F01,Chapas e ferragens,Liberação para descarga
+14,ENT-EMP-01,empilhadeira,movimentando,30,36,180,F01,Chapas e ferragens,Conferência de recebimento
+29,ENT-EMP-01,empilhadeira,movimentando,30,48,180,F01,Chapas e ferragens,Abastecimento do estoque
+45,ENT-EMP-01,empilhadeira,concluido,24,59,270,F01,Chapas e ferragens,Entrada no estoque
+0,ENT-OP-01,operador,operando,7,5,0,,Documentos,Controle de acesso
+18,ENT-OP-01,operador,operando,13,27,90,,Documentos,Inspeção física
+36,ENT-OP-01,operador,concluido,20,48,90,,Documentos,Recebimento liberado
