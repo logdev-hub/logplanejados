@@ -1,0 +1,12 @@
+timestamp,entity_id,entity_type,status,x,z,heading,route_id,load,note
+0,DEV-CAM-01,veiculo,aguardando,70,2,270,,Devolução,Entrada de retorno
+12,DEV-CAM-01,veiculo,movimentando,66,10,180,F04,Devolução,Manobra de entrada
+28,DEV-CAM-01,veiculo,movimentando,60,20,270,F04,Devolução,Chegada à triagem
+45,DEV-CAM-01,veiculo,concluido,30,36,270,F01,Devolução,Material recebido para análise
+0,DEV-EMP-01,empilhadeira,aguardando,30,36,0,F01,Material devolvido,Triagem de devolução
+15,DEV-EMP-01,empilhadeira,movimentando,30,48,180,F01,Material devolvido,Movimentação para qualidade
+31,DEV-EMP-01,empilhadeira,movimentando,41,48,90,F01,Material devolvido,Separação de retrabalho
+49,DEV-EMP-01,empilhadeira,concluido,41,59,0,F01,Material devolvido,Destino definido
+0,DEV-OP-01,operador,operando,20,48,90,,Troca e devolução,Registro da ocorrência
+17,DEV-OP-01,operador,aguardando,30,36,0,,Troca e devolução,Aguardando inspeção
+34,DEV-OP-01,operador,concluido,41,48,90,,Troca e devolução,Fluxo encerrado

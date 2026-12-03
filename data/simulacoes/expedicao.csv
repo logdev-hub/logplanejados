@@ -1,0 +1,12 @@
+timestamp,entity_id,entity_type,status,x,z,heading,route_id,load,note
+0,EXP-CAM-01,veiculo,aguardando,60,33,180,F04,Produto acabado,Aguardando doca
+12,EXP-CAM-01,veiculo,movimentando,60,20,180,F04,Produto acabado,Alinhamento no corredor
+28,EXP-CAM-01,veiculo,movimentando,66,20,90,F04,Produto acabado,Manobra de conversão
+43,EXP-CAM-01,veiculo,movimentando,66,10,0,F04,Produto acabado,Aproximação do portão
+57,EXP-CAM-01,veiculo,concluido,70,2,90,F04,Produto acabado,Saída autorizada
+0,EXP-EMP-01,empilhadeira,aguardando,65,74,180, F04,Carga paletizada,Coleta na expedição
+14,EXP-EMP-01,empilhadeira,movimentando,69,67,0,F04,Carga paletizada,Transferência para doca
+29,EXP-EMP-01,empilhadeira,concluido,66,48,180,F04,Carga paletizada,Carga posicionada
+0,EXP-OP-01,operador,operando,69,74,180,,Expedição,Conferência da carga
+18,EXP-OP-01,operador,aguardando,69,67,180,,Expedição,Aguardando veículo
+36,EXP-OP-01,operador,concluido,66,48,0,,Expedição,Romaneio concluído

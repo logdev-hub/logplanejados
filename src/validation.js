@@ -1,0 +1,7 @@
+export function validateV2(d){const errors=[],warnings=[];const ids=new Set();const unique=(entry,group)=>{if(!entry?.id)errors.push(`${group}: registro sem ID`);else if(ids.has(entry.id))errors.push(`ID duplicado: ${entry.id}`);else ids.add(entry.id)};
+for(const s of d.setores||[]){unique(s,'setor');if(s.x<d.edificacao.x||s.z<d.edificacao.z||s.x+s.largura>d.edificacao.x+d.edificacao.largura||s.z+s.profundidade>d.edificacao.z+d.edificacao.profundidade)errors.push(`Setor fora da edificação: ${s.id}`)}
+for(const c of d.corredores||[])unique(c,'corredor');
+const sectorIds=new Set(d.setores.map(s=>s.id));for(const o of d.objetos||[]){unique(o,'objeto');if(!sectorIds.has(o.setor))errors.push(`Setor desconhecido do objeto ${o.id}`);if(o.largura<=0||o.profundidade<=0)errors.push(`Dimensões inválidas: ${o.id}`);const s=d.setores.find(s=>s.id===o.setor);if(s&&(o.x<s.x||o.z<s.z||o.x+o.largura>s.x+s.largura||o.z+o.profundidade>s.z+s.profundidade))warnings.push(`Objeto fora dos limites do setor: ${o.id}`)}
+for(const e of d.elementos_externos||[])unique(e,'elemento externo');for(const f of d.fluxos||[]){unique(f,'fluxo');if(!Array.isArray(f.vertices_xz)||f.vertices_xz.length<2)errors.push(`Fluxo sem vértices: ${f.id}`)}
+if(d.versao!=='2.0')warnings.push('Arquivo de origem não indica versão 2.0');
+return {errors,warnings,counts:{setores:d.setores.length,objetos:d.objetos.length,corredores:d.corredores.length,fluxos:d.fluxos.length}};}

@@ -1,0 +1,182 @@
+[
+  {
+    "produto": "Cama Box Casal c/ Cabeceira",
+    "categoria": "Dormitório",
+    "valor_tabela": 2500,
+    "peso_unitario_planilha": 16,
+    "cubagem_transporte_m3": 0.354,
+    "montagem_rs": 200,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Guarda-roupa 6 Portas",
+    "categoria": "Dormitório",
+    "valor_tabela": 2200,
+    "peso_unitario_planilha": 22,
+    "cubagem_transporte_m3": 0.633,
+    "montagem_rs": 210,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Painel Ripado Decorativo",
+    "categoria": "Sala e Painéis",
+    "valor_tabela": 1000,
+    "peso_unitario_planilha": 17,
+    "cubagem_transporte_m3": 0.115,
+    "montagem_rs": 180,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Armário Aéreo 3 Portas",
+    "categoria": "Cozinha",
+    "valor_tabela": 780,
+    "peso_unitario_planilha": 13,
+    "cubagem_transporte_m3": 0.266,
+    "montagem_rs": 130,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Painel + Rack Combo",
+    "categoria": "Sala e Painéis",
+    "valor_tabela": 1800,
+    "peso_unitario_planilha": 21,
+    "cubagem_transporte_m3": 0.167,
+    "montagem_rs": 300,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Torre Quente 2 Portas",
+    "categoria": "Cozinha",
+    "valor_tabela": 1500,
+    "peso_unitario_planilha": 12,
+    "cubagem_transporte_m3": 0.141,
+    "montagem_rs": 160,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Rack/Painel TV 180cm",
+    "categoria": "Sala e Painéis",
+    "valor_tabela": 2000,
+    "peso_unitario_planilha": 27,
+    "cubagem_transporte_m3": 0.126,
+    "montagem_rs": 130,
+    "origem": "Planilha original"
+  },
+  {
+    "produto": "Cama Box Solteiro c/ Baú",
+    "categoria": "Dormitório",
+    "valor_tabela": 1400,
+    "peso_unitario_planilha": 14,
+    "cubagem_transporte_m3": 0.22,
+    "montagem_rs": 150,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Cômoda 6 Gavetas",
+    "categoria": "Dormitório",
+    "valor_tabela": 1250,
+    "peso_unitario_planilha": 24,
+    "cubagem_transporte_m3": 0.21,
+    "montagem_rs": 140,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Criado-Mudo Suspenso",
+    "categoria": "Dormitório",
+    "valor_tabela": 420,
+    "peso_unitario_planilha": 6,
+    "cubagem_transporte_m3": 0.045,
+    "montagem_rs": 80,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Guarda-roupa 4 Portas",
+    "categoria": "Dormitório",
+    "valor_tabela": 1650,
+    "peso_unitario_planilha": 18,
+    "cubagem_transporte_m3": 0.47,
+    "montagem_rs": 180,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Estante Livreiro",
+    "categoria": "Sala e Painéis",
+    "valor_tabela": 980,
+    "peso_unitario_planilha": 15,
+    "cubagem_transporte_m3": 0.18,
+    "montagem_rs": 120,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Aparador Buffet",
+    "categoria": "Sala e Painéis",
+    "valor_tabela": 1350,
+    "peso_unitario_planilha": 20,
+    "cubagem_transporte_m3": 0.26,
+    "montagem_rs": 130,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Mesa de Centro",
+    "categoria": "Sala e Painéis",
+    "valor_tabela": 560,
+    "peso_unitario_planilha": 9,
+    "cubagem_transporte_m3": 0.09,
+    "montagem_rs": 60,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Balcão de Cozinha 120cm",
+    "categoria": "Cozinha",
+    "valor_tabela": 890,
+    "peso_unitario_planilha": 16,
+    "cubagem_transporte_m3": 0.23,
+    "montagem_rs": 150,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Paneleiro 2 Portas",
+    "categoria": "Cozinha",
+    "valor_tabela": 1100,
+    "peso_unitario_planilha": 19,
+    "cubagem_transporte_m3": 0.25,
+    "montagem_rs": 160,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Armário Aéreo 2 Portas",
+    "categoria": "Cozinha",
+    "valor_tabela": 560,
+    "peso_unitario_planilha": 9,
+    "cubagem_transporte_m3": 0.17,
+    "montagem_rs": 110,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Escrivaninha Home Office",
+    "categoria": "Escritório",
+    "valor_tabela": 720,
+    "peso_unitario_planilha": 14,
+    "cubagem_transporte_m3": 0.16,
+    "montagem_rs": 100,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Estante Escritório",
+    "categoria": "Escritório",
+    "valor_tabela": 850,
+    "peso_unitario_planilha": 16,
+    "cubagem_transporte_m3": 0.2,
+    "montagem_rs": 110,
+    "origem": "Novo (expansão)"
+  },
+  {
+    "produto": "Armário Multiuso Lavanderia",
+    "categoria": "Área de Serviço",
+    "valor_tabela": 640,
+    "peso_unitario_planilha": 11,
+    "cubagem_transporte_m3": 0.19,
+    "montagem_rs": 100,
+    "origem": "Novo (expansão)"
+  }
+]

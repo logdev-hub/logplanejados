@@ -1,0 +1,38 @@
+timestamp,entity_id,entity_type,status,x,z,heading,route_id,load,note
+0,EMP-01,empilhadeira,movimentando,30,10,180,F01,Chapas recebidas,Recebimento
+12,EMP-01,empilhadeira,movimentando,30,20,180,F01,Chapas recebidas,Entrada na inspeção
+28,EMP-01,empilhadeira,aguardando,30,36,180,F01,Chapas recebidas,Conferência documental
+42,EMP-01,empilhadeira,movimentando,30,48,90,F01,Chapas recebidas,Abastecimento do estoque
+54,EMP-01,empilhadeira,movimentando,41,48,0,F01,Chapas recebidas,Transferência para estoque
+68,EMP-01,empilhadeira,concluido,24,59,270,F01,Chapas recebidas,Entrega concluída
+0,EMP-02,empilhadeira,aguardando,24,59,90,F02,Kit de ferragens,Aguardando ordem
+10,EMP-02,empilhadeira,movimentando,41,59,90,F02,Kit de ferragens,Abastecimento da produção
+23,EMP-02,empilhadeira,movimentando,41,67,0,F02,Kit de ferragens,Corredor produtivo
+38,EMP-02,empilhadeira,aguardando,59,67,0,F03,Kit de ferragens,Parada de segurança
+52,EMP-02,empilhadeira,movimentando,59,64,180,F03,Kit de ferragens,Retorno para montagem
+70,EMP-02,empilhadeira,concluido,53,74,270,F03,Kit de ferragens,Entrega na montagem
+0,CAM-01,veiculo,aguardando,60,33,180,F04,Pedido expedido,Aguardando liberação da doca
+14,CAM-01,veiculo,movimentando,60,20,180,F04,Pedido expedido,Alinhamento no corredor de expedição
+30,CAM-01,veiculo,movimentando,66,20,90,F04,Pedido expedido,Manobra de conversão
+46,CAM-01,veiculo,movimentando,66,10,0,F04,Pedido expedido,Aproximação do portão
+58,CAM-01,veiculo,movimentando,66,3,0,,Pedido expedido,Saída pelo pátio
+70,CAM-01,veiculo,concluido,70,2,90,,Pedido expedido,Saída autorizada
+0,OP-01,operador,operando,8,24,90,,Inspeção,Posto de recebimento
+18,OP-01,operador,operando,13,41,0,,Inspeção,Travessia controlada
+36,OP-01,operador,manutencao,20,48,90,,Inspeção,Verificação de qualidade
+58,OP-01,operador,concluido,41,48,90,,Inspeção,Rota encerrada
+0,OP-02,operador,operando,41,42,0,,Auditoria,Corredor central
+16,OP-02,operador,operando,41,59,0,,Auditoria,Travessia controlada
+32,OP-02,operador,aguardando,41,67,90,,Auditoria,Aguardando passagem segura
+52,OP-02,operador,concluido,37,67,270,,Auditoria,Posto concluído
+0,OP-03,operador,operando,59,58,180,,Qualidade,Entrada da produção
+14,OP-03,operador,operando,59,67,0,,Qualidade,Corredor produtivo
+29,OP-03,operador,operando,53,67,270,,Qualidade,Inspeção final
+45,OP-03,operador,concluido,53,74,0,,Qualidade,Posto concluído
+0,OP-04,operador,operando,69,74,180,,Expedição,Preparação de carga
+18,OP-04,operador,aguardando,69,67,180,,Expedição,Área de segurança
+36,OP-04,operador,concluido,66,48,0,,Expedição,Conferência concluída
+0,OP-05,operador,operando,7,5,0,,Pessoas,Entrada de pedestres
+15,OP-05,operador,operando,7,19,0,,Pessoas,Travessia controlada
+31,OP-05,operador,operando,13,41,90,,Pessoas,Corredor transversal
+49,OP-05,operador,concluido,20,48,90,,Pessoas,Chegada ao posto
