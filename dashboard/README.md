@@ -5,41 +5,44 @@ Painel web (100% client-side, sem backend) para acompanhar as entregas da **LogP
 ## 📁 Estrutura do projeto
 
 ```
-dashboard-logplanejados/
-├── index.html        → estrutura da página e das abas
+dashboard/
+├── index.html          → estrutura: menu lateral, páginas, abas e painel de filtros
 ├── css/
-│   └── style.css      → paleta de cores da marca, layout e animações
+│   ├── theme.css       → cores da marca (modo escuro e claro)
+│   └── style.css       → layout e componentes
 ├── js/
 │   ├── core.js         → leitura/normalização dos dados e cálculo dos indicadores (sem DOM)
-│   ├── data.js         → catálogo de bairros/produtos + base de pedidos de amostra (com avarias)
-│   └── app.js          → interface: abas, filtros, gráficos, mapa e exportações
-├── assets/
-│   └── logo.png        → logotipo da marca (fundo transparente)
-└── README.md
+│   ├── data.js         → catálogo de bairros/produtos + base de pedidos de amostra
+│   └── app.js          → interface: navegação, filtros, gráficos, mapa e exportações
+└── assets/
+    ├── logo.png        → logotipo oficial (fundo transparente, gerado de ../logo.jpeg)
+    ├── logo-icone.png  → símbolo da casa, usado com o menu recolhido
+    └── favicon.png
 ```
-
-O HTML, o CSS e o JavaScript ficam em arquivos separados (nada de estilo ou script embutido no HTML), o que facilita manutenção e deixa o `index.html` só com a estrutura da página.
 
 ## ▶️ Como usar
 
-1. Abra `index.html` em qualquer navegador moderno (duplo clique já funciona, pois o projeto não depende de servidor).
-2. O painel já carrega automaticamente uma **base de dados de amostra** (620 pedidos simulados, com local, distância, valores, pesos, cubagem e **avarias** registradas) — assim dá para explorar o painel sem precisar importar nada.
-3. Para usar os dados reais, arraste sua planilha `.xlsx` na caixa **"Planilha"** da barra lateral (ou clique nela). O arquivo precisa ter uma aba com colunas `DATA` e `MERCADORIA`; as demais colunas reconhecidas automaticamente são: `LOCAL`, `REGIÃO`, `MUNICÍPIO`, `CATEGORIA`, `QTD`, `VALOR DO PEDIDO`, `VALOR A RECEBER`, `PEDÁGIO/GASTOS`, `MONTAGEM`, `DISTÂNCIA (KM)`, `CLIENTE`, `CONTATO`, `AVARIA` (Sim/Não), `TIPO DE AVARIA` e `CUSTO DA AVARIA`.
-4. Use os **filtros** (data, região, município, categoria, produto, faixas de valor/distância e "somente pedidos com avaria") e clique em **Aplicar**.
+1. Abra `index.html` em um navegador moderno (duplo clique funciona). É preciso internet para carregar fontes, ícones, bibliotecas e o mapa.
+2. O painel abre com a **base de amostra** (620 pedidos simulados, com avarias).
+3. Para usar dados reais, vá em **Dados** ou arraste a planilha para qualquer ponto da janela. A aba precisa ter as colunas `DATA` e `MERCADORIA`; as demais reconhecidas aparecem na própria página.
+4. O botão **Filtros** abre o painel lateral. Os filtros ativos viram etiquetas que podem ser removidas uma a uma.
 
-## 🗂️ As abas
+## 🧭 Navegação
 
-A navegação não é mais por rolagem: cada item do menu é uma **aba independente**, trocada com uma transição suave (fade). Clicar em um link esconde a aba atual (fade-out) e revela a próxima (fade-in) — veja a lógica em `js/app.js`, função `goToTab()`.
+O **menu lateral é retrátil** (botão no rodapé do menu ou `Ctrl+B`) e a escolha fica salva. No celular, ele abre pelo botão ☰.
 
-| Aba | Conteúdo |
-|---|---|
-| 📊 Dashboard | KPIs gerais (disponibilidade, utilização, eficiência, faturamento, ticket médio) e gráficos de bairros/meses |
-| 🏷️ Ticket por Categoria | Ticket médio e faturamento por categoria de produto, resumo por região |
-| 🗺️ Mapa por Região | Mapa (Leaflet/OpenStreetMap) com um círculo por bairro — tamanho = nº de pedidos, cor = região |
-| ⚠️ Avarias | KPIs de avarias (taxa, custo total, custo médio), gráficos por tipo/região e tabela detalhada dos pedidos avariados |
-| 📈 Relatórios | Tabela dinâmica agrupável por região/município/bairro/categoria/produto/mês/tipo de avaria, exportável em `.xlsx`/`.csv` |
-| 📋 Pedidos | Lista dos pedidos filtrados (com selo de avaria), exportável em `.xlsx` |
-| ⚙️ Parâmetros da Frota | Premissas editáveis (veículos, capacidade, viagens/dia, paradas) usadas no cálculo de disponibilidade/utilização |
+| Página | Abas | Conteúdo |
+|---|---|---|
+| Visão geral | Resumo · Operação · Financeiro | Indicadores, evolução mensal, destaques, medidores da frota e custos |
+| Vendas | Categorias · Regiões · Produtos | Ticket médio e faturamento |
+| Mapa | Pedidos · Faturamento · Taxa de avarias | Círculos por bairro, regiões ligáveis e ranking clicável |
+| Avarias | Resumo · Análise · Ocorrências | Tipos, regiões, taxa mensal, custos e lista |
+| Pedidos | — | Busca, filtros próprios, ordenação, paginação e exportação `.xlsx` |
+| Relatórios | 7 agrupamentos | Gráfico + tabela, exportação `.xlsx`/`.csv` e impressão |
+| Frota | Premissas · Capacidade | Premissas editáveis e cubagem × capacidade |
+| Dados | — | Importar, limpar ou voltar à amostra |
+
+Cada gráfico tem um botão para ver os mesmos números em **tabela**. Há modo escuro/claro e tela cheia no topo.
 
 ## ⚠️ Avarias (base de dados mais realista)
 
@@ -52,27 +55,12 @@ Cada pedido da base pode carregar uma ocorrência de avaria, com **tipo** e **cu
 - Montagem – Peça trincada/lascada
 - Ferragem – Dobradiça/corrediça danificada
 
-Isso alimenta a aba **Avarias** e também pode ser cruzado nos **Relatórios** (agrupando por "Tipo de Avaria") e no mapa (quantas avarias por região).
+Isso alimenta a página **Avarias** e também pode ser cruzado nos **Relatórios** (agrupando por "Tipo de Avaria") e no mapa (quantas avarias por região).
 
-## 🎨 Paleta de cores (extraída da logo)
+## 🎨 Identidade visual
 
-| Cor | Uso |
-|---|---|
-| 🟦 Azul-aço `#4F81BD` / `#355E82` | Barra lateral, bordas dos cartões de KPI |
-| ⬛ Preto-carvão `#1C1B19` | Cabeçalhos dos painéis, texto de destaque |
-| 🟨 Dourado `#D9A43B` / `#F0C868` | Destaques, botões principais, título "Planejados" |
-| 🟫 Marrom-madeira `#8B5A2E` | Detalhe nos gráficos de avarias (remete ao interior do baú da logo) |
-| 🤍 Creme `#F6F1E7` | Fundo geral do painel |
-
-As fontes usadas são do Google Fonts: **Poppins** (títulos, menu, KPIs) e **Inter** (textos e tabelas).
+Dourado (`#CE9649` / `#EAD384`), preto (`#0F0F0E`) e prata, extraídos do logotipo. Todas as cores ficam em `css/theme.css`. Fontes: **Poppins** e **Inter**.
 
 ## 🔧 Tecnologias
 
-- HTML5 + CSS3 (sem framework de build; `Bootstrap 5` para grid/formulários)
-- JavaScript puro (ES6), sem transpiladores
-- [Chart.js](https://www.chartjs.org/) para os gráficos
-- [Leaflet](https://leafletjs.com/) + OpenStreetMap para o mapa
-- [SheetJS (xlsx)](https://sheetjs.com/) para ler/exportar planilhas Excel
-- [Bootstrap Icons](https://icons.getbootstrap.com/) + emojis para os ícones do menu e títulos
-
-Tudo roda no navegador — não há servidor, banco de dados ou build step.
+HTML, CSS e JavaScript puros, sem etapa de build, com [Chart.js](https://www.chartjs.org/), [Leaflet](https://leafletjs.com/) + OpenStreetMap, [SheetJS](https://sheetjs.com/) e [Bootstrap Icons](https://icons.getbootstrap.com/). Tudo roda no navegador, sem servidor.

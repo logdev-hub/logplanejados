@@ -4,19 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LogPlanejados – Painel Logístico</title>
+<link rel="icon" href="assets/favicon.png">
 <script>
-/* Evita o "flash" do tema errado: aplica o tema salvo antes do CSS pintar a página. */
-(function () {
-  try {
-    var t = localStorage.getItem('lp-theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  } catch (e) {}
-})();
+/* Aplica o tema e o menu salvos antes de pintar a página (evita "piscar"). */
+try {
+  if (localStorage.getItem('lp-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+} catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <link href="css/theme.css" rel="stylesheet">
@@ -26,206 +23,322 @@
 
 <aside id="side">
   <div class="brand">
-    <img src="assets/logo.png" alt="LogPlanejados">
-    <div class="tag">MÓVEIS PLANEJADOS SOB MEDIDA</div>
+    <img class="full" src="assets/logo.png" alt="LogPlanejados – Móveis Planejados · Logística Inteligente">
+    <img class="mini" src="assets/logo-icone.png" alt="LogPlanejados">
   </div>
-
-  <div class="sec-t">Menu</div>
-  <nav class="menu" id="menu">
-    <a href="#" data-tab="sec-dash" class="active"><span class="ico">📊</span> Dashboard</a>
-    <a href="#" data-tab="sec-cat"><span class="ico">🏷️</span> Ticket por Categoria</a>
-    <a href="#" data-tab="sec-mapa"><span class="ico">🗺️</span> Mapa por Região</a>
-    <a href="#" data-tab="sec-avarias"><span class="ico">⚠️</span> Avarias</a>
-    <a href="#" data-tab="sec-rel"><span class="ico">📈</span> Relatórios</a>
-    <a href="#" data-tab="sec-ped"><span class="ico">📋</span> Pedidos</a>
-    <a href="#" data-tab="sec-par"><span class="ico">⚙️</span> Parâmetros da Frota</a>
+  <nav class="nav" id="nav" aria-label="Menu principal">
+    <h4>Análise</h4>
+    <a href="#visao"><i class="bi bi-speedometer2"></i><span>Visão geral</span></a>
+    <a href="#vendas"><i class="bi bi-tags"></i><span>Vendas</span></a>
+    <a href="#mapa"><i class="bi bi-geo-alt"></i><span>Mapa</span></a>
+    <a href="#avarias"><i class="bi bi-exclamation-triangle"></i><span>Avarias</span><em id="nav-avarias" hidden></em></a>
+    <h4>Operação</h4>
+    <a href="#pedidos"><i class="bi bi-box-seam"></i><span>Pedidos</span></a>
+    <a href="#relatorios"><i class="bi bi-file-earmark-bar-graph"></i><span>Relatórios</span></a>
+    <a href="#frota"><i class="bi bi-truck"></i><span>Frota</span></a>
+    <h4>Sistema</h4>
+    <a href="#dados"><i class="bi bi-database-up"></i><span>Dados</span></a>
   </nav>
-
-  <div class="sec-t">📁 Planilha</div>
-  <label id="drop">
-    <i class="bi bi-file-earmark-excel fs-3"></i><br>
-    Arraste o .xlsx aqui ou clique<br>
-    <small id="fname">Usando dados de amostra</small>
-    <input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" hidden>
-  </label>
-  <div class="d-flex gap-2 f mt-2">
-    <button type="button" id="btn-upload" class="btn btn-dourado btn-sm flex-fill"><i class="bi bi-upload"></i> Carregar planilha</button>
-    <button type="button" id="btn-clear-data" class="btn btn-outline-light btn-sm flex-fill"><i class="bi bi-trash3"></i> Limpar dados</button>
+  <div class="side-foot">
+    <button type="button" class="collapse-btn" id="collapse" title="Recolher ou expandir o menu (Ctrl+B)" aria-expanded="true"><i class="bi bi-chevron-double-left"></i><span>Recolher menu</span></button>
   </div>
-
-  <div class="sec-t">🔍 Filtros</div>
-  <label>Data inicial</label><input type="date" id="f-from" class="form-control form-control-sm f">
-  <label>Data final</label><input type="date" id="f-to" class="form-control form-control-sm f">
-  <label>Região</label><select id="f-regs" multiple class="form-select form-select-sm f"></select>
-  <label>Município</label><select id="f-muns" multiple class="form-select form-select-sm f"></select>
-  <label>Categoria</label><select id="f-cats" multiple class="form-select form-select-sm f"></select>
-  <label>Produto</label><select id="f-prods" multiple class="form-select form-select-sm f"></select>
-  <label>Preço unitário (R$) mín – máx</label>
-  <div class="d-flex gap-1 f"><input type="number" id="f-vmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="f-vmax" class="form-control form-control-sm" placeholder="máx"></div>
-  <label>Valor a receber (R$) mín – máx</label>
-  <div class="d-flex gap-1 f"><input type="number" id="f-rmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="f-rmax" class="form-control form-control-sm" placeholder="máx"></div>
-  <label>Distância (Km) mín – máx</label>
-  <div class="d-flex gap-1 f"><input type="number" id="f-kmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="f-kmax" class="form-control form-control-sm" placeholder="máx"></div>
-  <div class="form-check f mt-2">
-    <input class="form-check-input" type="checkbox" id="f-avarias">
-    <label class="form-check-label small" for="f-avarias">⚠️ Somente pedidos com avaria</label>
-  </div>
-  <div class="d-flex gap-2 f mt-3">
-    <button class="btn btn-dourado btn-sm flex-fill" id="btn-apply">Aplicar</button>
-    <button class="btn btn-outline-light btn-sm flex-fill" id="btn-clear">Limpar</button>
-  </div>
-  <div class="small mx-3 mt-2" style="opacity:.8">Ctrl/Cmd + clique para selecionar vários itens.</div>
 </aside>
 
-<main id="main">
-
-  <div class="topbar">
-    <h1 class="title">🚚 Controle Logístico</h1>
-    <div class="view-controls noprint">
-      <button id="btn-theme" class="btn-icon" type="button" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro"><i class="bi bi-sun"></i></button>
-      <button id="btn-fullscreen" class="btn-icon" type="button" title="Tela cheia" aria-label="Tela cheia"><i class="bi bi-arrows-fullscreen"></i></button>
+<div id="wrap">
+  <header class="topbar">
+    <button type="button" class="btn icon" id="menu-btn" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+    <div class="titles">
+      <h1 id="page-title">Visão geral</h1>
+      <p><span id="page-desc"></span> · <b id="status">carregando…</b></p>
     </div>
+    <div class="actions">
+      <button type="button" class="btn gold" id="btn-filters"><i class="bi bi-sliders"></i><span class="label">Filtros</span><span class="badge-n" id="filter-n" hidden></span></button>
+      <button type="button" class="btn icon" id="btn-theme" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro"><i class="bi bi-sun"></i></button>
+      <button type="button" class="btn icon" id="btn-full" title="Tela cheia" aria-label="Tela cheia"><i class="bi bi-arrows-fullscreen"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="chips noprint" id="chips"></div>
+    <div id="alert"></div>
+
+    <!-- ═════════ VISÃO GERAL ═════════ -->
+    <section class="page" id="p-visao" data-title="Visão geral" data-desc="Indicadores da operação de entregas">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-pane="resumo"><i class="bi bi-grid"></i>Resumo</button>
+        <button role="tab" data-pane="operacao"><i class="bi bi-gear-wide-connected"></i>Operação</button>
+        <button role="tab" data-pane="financeiro"><i class="bi bi-cash-coin"></i>Financeiro</button>
+      </div>
+
+      <div class="pane" data-pane="resumo">
+        <div class="hero">
+          <img src="assets/logo-icone.png" alt="">
+          <div>
+            <h2><span>Log</span>Planejados · Painel de Controle Logístico</h2>
+            <p>Seu projeto, do planejamento à entrega · Origem: Rua Padre Celestino, 108 – Guarulhos/SP</p>
+          </div>
+          <div class="period"><b id="period">—</b><small id="period-n"></small></div>
+        </div>
+        <div class="kpis" id="kpi-resumo"></div>
+        <div class="grid">
+          <div class="card c8">
+            <div class="card-h"><h3>Evolução mensal<small id="evo-sub"></small></h3>
+              <div class="seg" id="evo-metric"><button data-v="faturamento">Faturamento</button><button data-v="pedidos">Pedidos</button><button data-v="ticket">Ticket médio</button></div>
+            </div>
+            <div class="card-b"><div class="chart"><canvas id="ch-evo"></canvas></div></div>
+          </div>
+          <div class="card c4">
+            <div class="card-h"><h3>Destaques<small>calculados sobre o filtro atual</small></h3></div>
+            <div class="card-b"><ul class="insights" id="insights"></ul></div>
+          </div>
+          <div class="card c6">
+            <div class="card-h"><h3>Bairros – Top 10<small>por número de pedidos</small></h3></div>
+            <div class="card-b"><div class="chart tall"><canvas id="ch-bairros"></canvas></div></div>
+          </div>
+          <div class="card c6">
+            <div class="card-h"><h3>Produtos – Top 10<small>por faturamento</small></h3></div>
+            <div class="card-b"><div class="chart tall"><canvas id="ch-topprod"></canvas></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="operacao">
+        <div class="grid" id="gauges"></div>
+        <div class="kpis" id="kpi-oper"></div>
+        <div class="grid">
+          <div class="card c6">
+            <div class="card-h"><h3>Utilização da frota por mês<small>cubagem transportada ÷ capacidade</small></h3></div>
+            <div class="card-b"><div class="chart"><canvas id="ch-util"></canvas></div></div>
+          </div>
+          <div class="card c6">
+            <div class="card-h"><h3>Distância percorrida por mês<small>soma das distâncias dos pedidos (km)</small></h3></div>
+            <div class="card-b"><div class="chart"><canvas id="ch-km"></canvas></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="financeiro">
+        <div class="kpis" id="kpi-fin"></div>
+        <div class="grid">
+          <div class="card c7">
+            <div class="card-h"><h3>Faturamento mensal<small>valor a receber</small></h3></div>
+            <div class="card-b"><div class="chart tall"><canvas id="ch-fat"></canvas></div></div>
+          </div>
+          <div class="card c5">
+            <div class="card-h"><h3>Resumo por mês</h3></div>
+            <div class="card-b tw"><table id="t-meses"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ VENDAS ═════════ -->
+    <section class="page" id="p-vendas" data-title="Vendas" data-desc="Ticket médio e faturamento">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-pane="categorias"><i class="bi bi-tags"></i>Categorias</button>
+        <button role="tab" data-pane="regioes"><i class="bi bi-globe-americas"></i>Regiões</button>
+        <button role="tab" data-pane="produtos"><i class="bi bi-box"></i>Produtos</button>
+      </div>
+      <div class="pane" data-pane="categorias">
+        <div class="cats" id="cats"></div>
+        <div class="grid">
+          <div class="card c6"><div class="card-h"><h3>Ticket médio por categoria</h3></div><div class="card-b"><div class="chart tall"><canvas id="ch-cat"></canvas></div></div></div>
+          <div class="card c6"><div class="card-h"><h3>Faturamento por categoria</h3></div><div class="card-b"><div class="chart tall"><canvas id="ch-catfat"></canvas></div></div></div>
+        </div>
+      </div>
+      <div class="pane" data-pane="regioes">
+        <div class="grid">
+          <div class="card c12"><div class="card-h"><h3>Faturamento por região</h3></div><div class="card-b"><div class="chart"><canvas id="ch-reg"></canvas></div></div></div>
+          <div class="card c12"><div class="card-h"><h3>Resumo por região</h3></div><div class="card-b tw"><table id="t-reg"></table></div></div>
+        </div>
+      </div>
+      <div class="pane" data-pane="produtos">
+        <div class="grid">
+          <div class="card c5"><div class="card-h"><h3>Mais vendidos<small>quantidade de itens</small></h3></div><div class="card-b"><div class="chart tall"><canvas id="ch-prodqtd"></canvas></div></div></div>
+          <div class="card c7"><div class="card-h"><h3>Todos os produtos</h3></div><div class="card-b tw"><table id="t-prod"></table></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ MAPA ═════════ -->
+    <section class="page" id="p-mapa" data-title="Mapa por região" data-desc="Cada círculo é um bairro; o tamanho indica o número de pedidos">
+      <div class="toolbar" style="margin-bottom:12px">
+        <div class="seg" id="map-metric"><button data-v="pedidos">Pedidos</button><button data-v="faturamento">Faturamento</button><button data-v="taxaAvaria">Taxa de avarias</button></div>
+        <button type="button" class="btn sm grow" id="map-fit"><i class="bi bi-bounding-box"></i> Enquadrar tudo</button>
+      </div>
+      <div class="legend" id="legend-map" aria-label="Regiões visíveis no mapa"></div>
+      <div class="map-layout">
+        <div>
+          <div id="map"></div>
+          <div class="map-key" id="map-key"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Ranking de bairros<small>clique para localizar</small></h3></div>
+          <div class="card-b"><ol class="rank" id="rank"></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ AVARIAS ═════════ -->
+    <section class="page" id="p-avarias" data-title="Avarias" data-desc="Ocorrências de transporte, manuseio, embalagem e montagem">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-pane="resumo"><i class="bi bi-grid"></i>Resumo</button>
+        <button role="tab" data-pane="analise"><i class="bi bi-bar-chart-line"></i>Análise</button>
+        <button role="tab" data-pane="ocorrencias"><i class="bi bi-list-ul"></i>Ocorrências</button>
+      </div>
+      <div id="avarias-info"></div>
+      <div class="pane" data-pane="resumo">
+        <div class="kpis" id="kpi-avarias"></div>
+        <div class="grid">
+          <div class="card c6"><div class="card-h"><h3>Ocorrências por tipo</h3></div><div class="card-b"><div class="chart"><canvas id="ch-av-tipo"></canvas></div></div></div>
+          <div class="card c6"><div class="card-h"><h3>Ocorrências por região</h3></div><div class="card-b"><div class="chart"><canvas id="ch-av-reg"></canvas></div></div></div>
+        </div>
+      </div>
+      <div class="pane" data-pane="analise">
+        <div class="grid">
+          <div class="card c12"><div class="card-h"><h3>Taxa de avarias por mês<small>pedidos avariados ÷ pedidos do mês (%)</small></h3></div><div class="card-b"><div class="chart"><canvas id="ch-av-mes"></canvas></div></div></div>
+          <div class="card c6"><div class="card-h"><h3>Custo por tipo de avaria</h3></div><div class="card-b"><div class="chart"><canvas id="ch-av-custo"></canvas></div></div></div>
+          <div class="card c6"><div class="card-h"><h3>Produtos com mais avarias</h3></div><div class="card-b"><div class="chart"><canvas id="ch-av-prod"></canvas></div></div></div>
+        </div>
+      </div>
+      <div class="pane" data-pane="ocorrencias">
+        <div class="card"><div class="card-h"><h3>Pedidos com avaria registrada<small>clique no título da coluna para ordenar</small></h3></div>
+          <div class="card-b tw"><table id="t-avarias"></table></div><div class="pager" id="pg-avarias"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ PEDIDOS ═════════ -->
+    <section class="page" id="p-pedidos" data-title="Pedidos" data-desc="Lista detalhada, com busca, ordenação e exportação">
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-b">
+          <div class="toolbar">
+            <input type="search" class="search" id="p-search" placeholder="Buscar por nº, cliente, bairro ou produto…" aria-label="Buscar pedidos">
+            <button type="button" class="btn" id="pf-toggle" aria-expanded="false"><i class="bi bi-funnel"></i> Filtros dos pedidos</button>
+            <button type="button" class="btn gold grow" id="p-xlsx"><i class="bi bi-download"></i> Exportar (.xlsx)</button>
+          </div>
+          <div id="pf-box" hidden style="margin-top:14px">
+            <div class="form-grid">
+              <label class="field"><span>Data inicial</span><input type="date" id="pf-from"></label>
+              <label class="field"><span>Data final</span><input type="date" id="pf-to"></label>
+              <div class="field"><span>Material / categoria</span><div id="pf-cats"></div></div>
+              <div class="field"><span>Mercadoria</span><div id="pf-prods"></div></div>
+              <label class="field"><span>Avaria</span><select id="pf-avaria"><option value="todos">Todos</option><option value="sim">Somente com avaria</option><option value="nao">Somente sem avaria</option></select></label>
+              <div class="field"><span>Preço unitário (R$)</span><div class="range"><input type="number" id="pf-vmin" placeholder="mín"><input type="number" id="pf-vmax" placeholder="máx"></div></div>
+              <div class="field"><span>Distância (km)</span><div class="range"><input type="number" id="pf-kmin" placeholder="mín"><input type="number" id="pf-kmax" placeholder="máx"></div></div>
+            </div>
+            <div class="toolbar" style="margin-top:12px"><button type="button" class="btn gold sm" id="pf-apply">Aplicar</button><button type="button" class="btn sm" id="pf-clear">Limpar</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Pedidos filtrados<small id="ped-n"></small></h3></div>
+        <div class="card-b tw"><table id="t-ped"></table></div>
+        <div class="pager" id="pg-ped"></div>
+      </div>
+    </section>
+
+    <!-- ═════════ RELATÓRIOS ═════════ -->
+    <section class="page" id="p-relatorios" data-title="Relatórios" data-desc="Agrupe, compare e exporte">
+      <div class="card noprint" style="margin-bottom:14px"><div class="card-b">
+        <div class="toolbar">
+          <div class="seg" id="r-dim">
+            <button data-v="regiao">Região</button><button data-v="municipio">Município</button><button data-v="bairro">Bairro</button><button data-v="categoria">Categoria</button><button data-v="produto">Produto</button><button data-v="mes">Mês</button><button data-v="tipoAvaria">Tipo de avaria</button>
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top:12px">
+          <label class="toolbar">Ordenar por
+            <select id="r-ord" style="width:170px"><option value="faturamento">Faturamento</option><option value="pedidos">Pedidos</option><option value="ticket">Ticket médio</option><option value="km">Km médio</option><option value="avarias">Avarias</option><option value="chave">Nome</option></select>
+          </label>
+          <button type="button" class="btn gold grow" id="r-xlsx"><i class="bi bi-file-earmark-excel"></i> .xlsx</button>
+          <button type="button" class="btn" id="r-csv"><i class="bi bi-filetype-csv"></i> CSV</button>
+          <button type="button" class="btn" id="r-print"><i class="bi bi-printer"></i> Imprimir</button>
+        </div>
+      </div></div>
+      <div class="grid">
+        <div class="card c12 noprint"><div class="card-h"><h3 id="r-chart-t">Comparativo</h3></div><div class="card-b"><div class="chart tall"><canvas id="ch-rel"></canvas></div></div></div>
+        <div class="card c12"><div class="card-h"><h3 id="r-table-t">Tabela</h3></div><div class="card-b tw"><table id="t-rel"></table></div></div>
+      </div>
+    </section>
+
+    <!-- ═════════ FROTA ═════════ -->
+    <section class="page" id="p-frota" data-title="Frota" data-desc="Premissas editáveis e capacidade de transporte">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-pane="premissas"><i class="bi bi-pencil-square"></i>Premissas</button>
+        <button role="tab" data-pane="capacidade"><i class="bi bi-boxes"></i>Capacidade</button>
+      </div>
+      <div class="pane" data-pane="premissas">
+        <div class="grid">
+          <div class="card c12"><div class="card-h"><h3>Parâmetros da frota<small>os indicadores são recalculados ao alterar um valor</small></h3><button type="button" class="btn sm" id="fl-reset"><i class="bi bi-arrow-counterclockwise"></i> Restaurar</button></div>
+            <div class="card-b"><div class="form-grid">
+              <label class="field"><span>Veículos</span><input type="number" min="0" class="fl" id="p-veic" value="2"></label>
+              <label class="field"><span>Capacidade (m³ por veículo)</span><input type="number" min="0" class="fl" id="p-cap" value="10"></label>
+              <label class="field"><span>Viagens por dia</span><input type="number" min="0" class="fl" id="p-via" value="1"></label>
+              <label class="field"><span>Dias de operação por mês</span><input type="number" min="0" class="fl" id="p-dias" value="26"></label>
+              <label class="field"><span>Horas programadas por mês</span><input type="number" min="1" class="fl" id="p-hor" value="208"></label>
+              <label class="field"><span>Paradas planejadas (h/mês)</span><input type="number" min="0" class="fl" id="p-ppl" value="12"></label>
+              <label class="field"><span>Paradas não planejadas (h/mês)</span><input type="number" min="0" class="fl" id="p-pnp" value="6"></label>
+              <label class="field"><span>Data de referência (entregas feitas)</span><input type="date" class="fl" id="p-ref" value="2026-11-13"></label>
+            </div></div>
+          </div>
+        </div>
+        <div class="grid" id="gauges-frota"></div>
+      </div>
+      <div class="pane" data-pane="capacidade">
+        <div class="kpis" id="kpi-cap"></div>
+        <div class="grid">
+          <div class="card c12"><div class="card-h"><h3>Cubagem transportada × capacidade<small>m³ por mês</small></h3></div><div class="card-b"><div class="chart tall"><canvas id="ch-cap"></canvas></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ DADOS ═════════ -->
+    <section class="page" id="p-dados" data-title="Dados" data-desc="Planilha em uso, importação e limpeza">
+      <div class="grid">
+        <div class="card c7"><div class="card-h"><h3>Carregar planilha</h3></div><div class="card-b">
+          <label id="drop">
+            <i class="bi bi-file-earmark-spreadsheet"></i>
+            <b>Arraste o arquivo aqui ou clique para escolher</b>
+            <small>Formatos aceitos: .xlsx, .xlsm, .xls e .csv. O arquivo é lido apenas neste navegador.</small>
+            <input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" hidden>
+          </label>
+          <div class="toolbar" style="margin-top:14px">
+            <button type="button" class="btn gold" id="btn-upload"><i class="bi bi-upload"></i> Carregar planilha</button>
+            <button type="button" class="btn" id="btn-sample"><i class="bi bi-arrow-clockwise"></i> Usar dados de amostra</button>
+            <button type="button" class="btn grow" id="btn-clear-data"><i class="bi bi-trash3"></i> Limpar dados</button>
+          </div>
+        </div></div>
+        <div class="card c5"><div class="card-h"><h3>Em uso agora</h3></div><div class="card-b"><dl class="facts" id="facts"></dl></div></div>
+        <div class="card c12"><div class="card-h"><h3>Colunas reconhecidas<small>as destacadas são obrigatórias</small></h3></div><div class="card-b"><div class="cols">
+          <code class="req">DATA</code><code class="req">MERCADORIA</code><code>LOCAL</code><code>REGIÃO</code><code>MUNICÍPIO</code><code>CATEGORIA</code><code>QTD</code><code>VALOR DO PEDIDO</code><code>VALOR A RECEBER</code><code>PEDÁGIO/GASTOS</code><code>MONTAGEM</code><code>DISTÂNCIA (KM)</code><code>CLIENTE</code><code>CONTATO</code><code>AVARIA</code><code>TIPO DE AVARIA</code><code>CUSTO DA AVARIA</code>
+        </div></div></div>
+      </div>
+    </section>
+
+    <footer class="page-foot">LogPlanejados · Projeto acadêmico LOG N35 · empresa fictícia, dados e valores didáticos</footer>
+  </main>
+</div>
+
+<aside id="drawer" aria-label="Filtros" aria-hidden="true">
+  <header><h2>Filtros</h2><button type="button" class="btn icon" id="drawer-close" aria-label="Fechar filtros"><i class="bi bi-x-lg"></i></button></header>
+  <div class="body">
+    <div class="range">
+      <label class="field"><span>Data inicial</span><input type="date" id="f-from"></label>
+      <label class="field"><span>Data final</span><input type="date" id="f-to"></label>
+    </div>
+    <div class="field"><span>Região</span><div id="f-regs"></div></div>
+    <div class="field"><span>Município</span><div id="f-muns"></div></div>
+    <div class="field"><span>Categoria</span><div id="f-cats"></div></div>
+    <div class="field"><span>Produto</span><div id="f-prods"></div></div>
+    <div class="field"><span>Preço unitário (R$)</span><div class="range"><input type="number" id="f-vmin" placeholder="mín"><input type="number" id="f-vmax" placeholder="máx"></div></div>
+    <div class="field"><span>Valor a receber (R$)</span><div class="range"><input type="number" id="f-rmin" placeholder="mín"><input type="number" id="f-rmax" placeholder="máx"></div></div>
+    <div class="field"><span>Distância (km)</span><div class="range"><input type="number" id="f-kmin" placeholder="mín"><input type="number" id="f-kmax" placeholder="máx"></div></div>
+    <label class="check"><input type="checkbox" id="f-avarias"> Somente pedidos com avaria</label>
   </div>
-  <div class="sub">LogPlanejados – Móveis Planejados sob Medida · Origem: Rua Padre Celestino, 108 – Guarulhos/SP · <span id="status">carregando dados de amostra…</span></div>
-  <div id="alert"></div>
+  <footer><button type="button" class="btn" id="btn-clear">Limpar</button><button type="button" class="btn gold" id="btn-apply">Aplicar</button></footer>
+</aside>
+<div id="scrim"></div>
 
-  <!-- ===== DASHBOARD ===== -->
-  <section id="sec-dash" class="tab-pane active">
-    <div class="row g-3 mt-1" id="kpis"></div>
-    <div class="row g-3 mt-2">
-      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">🏘️</span> Bairros – Top 10 (pedidos)</div><div class="pb"><canvas id="ch-bairros" height="230"></canvas></div></div></div>
-      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">📅</span> Fluxo Mensal (pedidos)</div><div class="pb"><canvas id="ch-meses" height="230"></canvas></div></div></div>
-    </div>
-  </section>
-
-  <!-- ===== CATEGORIA ===== -->
-  <section id="sec-cat" class="tab-pane">
-    <h3 class="sectitle">🏷️ Ticket médio por categoria de produto</h3>
-    <div class="row g-3" id="cats"></div>
-    <div class="row g-3 mt-1">
-      <div class="col-lg-7"><div class="panel"><div class="ph"><span class="ico">🌎</span> Resumo por região</div><div class="pb"><table class="t" id="t-reg"></table></div></div></div>
-      <div class="col-lg-5"><div class="panel"><div class="ph"><span class="ico">💰</span> Ticket médio por categoria</div><div class="pb"><canvas id="ch-cat" height="200"></canvas></div></div></div>
-    </div>
-  </section>
-
-  <!-- ===== MAPA ===== -->
-  <section id="sec-mapa" class="tab-pane">
-    <h3 class="sectitle">🗺️ Mapa por região</h3>
-    <div class="legend mb-2" id="legenda-mapa"></div>
-    <div id="map"></div>
-    <div class="small mt-1 text-muted">Cada círculo é um bairro (tamanho = nº de pedidos, cor = região). Posição = ponto de referência do bairro; distância em linha reta a partir da origem (marcador dourado).</div>
-  </section>
-
-  <!-- ===== AVARIAS ===== -->
-  <section id="sec-avarias" class="tab-pane">
-    <h3 class="sectitle">⚠️ Avarias de transporte e manuseio</h3>
-    <div id="avarias-info"></div>
-    <div class="row g-3" id="kpis-avarias"></div>
-    <div class="row g-3 mt-2">
-      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">🧩</span> Avarias por tipo</div><div class="pb"><canvas id="ch-avaria-tipo" height="230"></canvas></div></div></div>
-      <div class="col-lg-6"><div class="panel"><div class="ph"><span class="ico">🌎</span> Avarias por região</div><div class="pb"><canvas id="ch-avaria-regiao" height="230"></canvas></div></div></div>
-    </div>
-    <div class="panel mt-3">
-      <div class="ph"><span class="ico">📋</span> Pedidos com avaria registrada</div>
-      <div class="pb tw"><table class="table table-sm table-hover" id="t-avarias"></table></div>
-    </div>
-  </section>
-
-  <!-- ===== RELATÓRIOS ===== -->
-  <section id="sec-rel" class="tab-pane">
-    <h3 class="sectitle">📈 Relatório personalizado</h3>
-    <div class="panel noprint mb-3"><div class="pb row g-2 align-items-end">
-      <div class="col-md-3"><label class="small fw-bold">Agrupar por</label>
-        <select id="r-dim" class="form-select form-select-sm">
-          <option value="regiao">Região</option><option value="municipio">Município</option><option value="bairro">Bairro</option>
-          <option value="categoria">Categoria</option><option value="produto">Produto</option><option value="mes">Mês</option>
-          <option value="tipoAvaria">Tipo de Avaria</option>
-        </select>
-      </div>
-      <div class="col-md-3"><label class="small fw-bold">Ordenar por</label>
-        <select id="r-ord" class="form-select form-select-sm">
-          <option value="faturamento">Faturamento</option><option value="pedidos">Pedidos</option><option value="ticket">Ticket médio</option>
-          <option value="km">Km médio</option><option value="avarias">Avarias</option><option value="chave">Nome</option>
-        </select>
-      </div>
-      <div class="col-md-6 d-flex gap-2 flex-wrap">
-        <button class="btn btn-dourado btn-sm" id="r-xlsx"><i class="bi bi-file-earmark-excel"></i> Exportar (.xlsx)</button>
-        <button class="btn btn-light btn-sm" id="r-csv"><i class="bi bi-filetype-csv"></i> CSV</button>
-        <button class="btn btn-light btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir</button>
-      </div>
-    </div></div>
-    <div class="tw"><table class="table table-sm table-striped" id="t-rel"></table></div>
-  </section>
-
-  <!-- ===== PEDIDOS ===== -->
-  <section id="sec-ped" class="tab-pane">
-    <h3 class="sectitle">📋 Pedidos filtrados <small class="fs-6 text-muted" id="ped-n"></small></h3>
-
-    <div class="panel noprint mb-3">
-      <div class="ph"><span class="ico">🔍</span> Filtros dos pedidos</div>
-      <div class="pb row g-2 align-items-end">
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">Data inicial</label>
-          <input type="date" id="pf-from" class="form-control form-control-sm">
-        </div>
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">Data final</label>
-          <input type="date" id="pf-to" class="form-control form-control-sm">
-        </div>
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">Material / Categoria</label>
-          <select id="pf-cats" multiple class="form-select form-select-sm" style="height:72px"></select>
-        </div>
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">Mercadoria</label>
-          <select id="pf-prods" multiple class="form-select form-select-sm" style="height:72px"></select>
-        </div>
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">⚠️ Avaria</label>
-          <select id="pf-avaria" class="form-select form-select-sm">
-            <option value="todos">Todos</option>
-            <option value="sim">Somente com avaria</option>
-            <option value="nao">Somente sem avaria</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">Preço unitário (R$)</label>
-          <div class="d-flex gap-1"><input type="number" id="pf-vmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="pf-vmax" class="form-control form-control-sm" placeholder="máx"></div>
-        </div>
-        <div class="col-6 col-md-2">
-          <label class="small fw-bold">Distância (Km)</label>
-          <div class="d-flex gap-1"><input type="number" id="pf-kmin" class="form-control form-control-sm" placeholder="mín"><input type="number" id="pf-kmax" class="form-control form-control-sm" placeholder="máx"></div>
-        </div>
-        <div class="col-md-10 d-flex gap-2 mt-1">
-          <button class="btn btn-dourado btn-sm" id="pf-apply">Aplicar filtros</button>
-          <button class="btn btn-outline-secondary btn-sm" id="pf-clear">Limpar</button>
-          <div class="small text-muted align-self-center">Ctrl/Cmd + clique para selecionar vários itens em Material e Mercadoria.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="mb-2 noprint"><button class="btn btn-dourado btn-sm" id="p-xlsx"><i class="bi bi-download"></i> Exportar pedidos filtrados (.xlsx)</button></div>
-    <div class="tw"><table class="table table-sm table-hover" id="t-ped"></table></div>
-  </section>
-
-  <!-- ===== PARÂMETROS ===== -->
-  <section id="sec-par" class="tab-pane">
-    <h3 class="sectitle">⚙️ Parâmetros da frota (premissas editáveis)</h3>
-    <div class="panel"><div class="pb row g-2">
-      <div class="col-6 col-md-3"><label class="small">🚛 Veículos</label><input type="number" class="form-control form-control-sm fl" id="p-veic" value="2"></div>
-      <div class="col-6 col-md-3"><label class="small">📦 Capacidade (m³/veículo)</label><input type="number" class="form-control form-control-sm fl" id="p-cap" value="10"></div>
-      <div class="col-6 col-md-3"><label class="small">🔁 Viagens/dia</label><input type="number" class="form-control form-control-sm fl" id="p-via" value="1"></div>
-      <div class="col-6 col-md-3"><label class="small">📆 Dias de operação/mês</label><input type="number" class="form-control form-control-sm fl" id="p-dias" value="26"></div>
-      <div class="col-6 col-md-3"><label class="small">⏱️ Horas programadas/mês</label><input type="number" class="form-control form-control-sm fl" id="p-hor" value="208"></div>
-      <div class="col-6 col-md-3"><label class="small">✅ Paradas planejadas (h/mês)</label><input type="number" class="form-control form-control-sm fl" id="p-ppl" value="12"></div>
-      <div class="col-6 col-md-3"><label class="small">🛠️ Paradas não planejadas (h/mês)</label><input type="number" class="form-control form-control-sm fl" id="p-pnp" value="6"></div>
-      <div class="col-md-3"><label class="small">📅 Data de referência (entregas feitas)</label><input type="date" class="form-control form-control-sm fl" id="p-ref" value="2026-11-13"></div>
-    </div></div>
-  </section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
