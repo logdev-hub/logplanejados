@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <title>LOGPLANEJADOS | Rota Reversa: o jogo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23c88b55%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23101513%27%3ELP%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="emblem" aria-hidden="true">LP</span><span class="brand-text"><strong>LOG<span>PLANEJADOS</span></strong><small>ROTA REVERSA · O JOGO</small></span></div>
+      <nav class="stepper" aria-label="Fases"><span class="step-pill"><b>1</b>Coleta</span><span class="step-pill"><b>2</b>Carga e rota</span><span class="step-pill"><b>3</b>Laudo e destino</span></nav>
+      <div class="stats"><span id="pad">⌨ teclado</span><span><small>TEMPO</small><b id="clock">0:00</b></span><span><small>PONTOS</small><b id="score">—</b></span></div>
+    </header>
+    <main class="workspace">
+      <section class="stage" id="stage">
+        <canvas id="gl"></canvas>
+        <div class="loading" id="loading"><div class="spin"></div><p>Carregando o cenário 3D…</p></div>
+        <div class="drive" id="drive">
+          <div class="gauge"><b id="speed-v">0</b><small>km/h · limite 50</small></div>
+          <div class="route"><span>Doca em <b id="dist">660 m</b></span><div><i id="route-bar"></i></div></div>
+          <div class="blink" id="blink">▲</div>
+          <div class="warn" id="warn"></div>
+        </div>
+        <div class="lens" id="lens"><div class="kicker">Bancada de triagem</div><h3 class="serif" id="lens-t"></h3><canvas id="lens-c" width="380" height="220"></canvas><p id="lens-r"></p><div id="lens-s"></div></div>
+        <div class="prompt" id="prompt" aria-live="polite"></div>
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+        <div class="flash" id="flash"></div>
+        <div class="fade" id="fade"></div>
+        <div class="sound-hint" id="sound-hint">🔈 Clique ou aperte uma tecla uma vez para ligar o som</div>
+      </section>
+      <aside class="panel">
+        <div id="obj"></div>
+        <ul class="check" id="check"></ul>
+        <div class="belt" id="belt"></div>
+      </aside>
+    </main>
+    <footer class="dock" id="legend"></footer>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <div class="overlay" id="pause"><div class="card-g"><div class="kicker">Jogo pausado</div><h2 class="serif">Pausa</h2><div class="opts" id="pause-opts"></div></div></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

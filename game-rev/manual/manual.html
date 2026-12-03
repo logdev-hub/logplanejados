@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rota Reversa · Manual do jogo</title><link rel="icon" href="data:,">
+<style>
+@page{size:A4;margin:14mm 14mm 16mm}
+*{box-sizing:border-box}body{margin:0;font:10.5pt/1.42 'Segoe UI',system-ui,sans-serif;color:#1a231e}
+h1,h2,h3{font-family:Georgia,serif;margin:0}
+h1{font-size:24pt}h2{font-size:15pt;border-bottom:2px solid #c88b55;padding-bottom:3px;margin:14px 0 8px}h3{font-size:11.5pt;margin:10px 0 3px}
+p{margin:5px 0}ul,ol{margin:4px 0;padding-left:18px}li{margin:2px 0}
+.cover{background:#101513;color:#f2eee7;border-radius:12px;padding:16px 20px}
+.cover small{color:#efc493;letter-spacing:.16em;font-size:8.5pt;font-weight:700}
+img{width:100%;border-radius:8px;border:1px solid #34423a;display:block;margin:8px 0}
+img.mid{width:82%;margin-left:auto;margin-right:auto}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:9.6pt}
+th{background:#25312a;color:#f2eee7;text-align:left}th,td{padding:4px 7px;border:1px solid #cfd6cb;vertical-align:top}
+tr,img,.box{break-inside:avoid}h2,h3{break-after:avoid}
+.box{background:#f6efe4;border-left:4px solid #c88b55;padding:7px 11px;margin:8px 0;border-radius:4px}
+.page{break-before:page}kbd{border:1px solid #8a948c;border-radius:4px;padding:0 5px;font:600 9pt 'Segoe UI'}
+.tight{font-size:9.6pt}.tight table{font-size:8.8pt;margin:4px 0}.tight th,.tight td{padding:2px 6px}.tight h2{margin:0 0 6px}.tight h2~h2{margin-top:9px}.tight p{margin:3px 0}
+</style></head><body>
+<div class="cover"><small>LOGPLANEJADOS · LOG N35 · LOGÍSTICA REVERSA</small><h1>Rota Reversa: o jogo</h1><p>Manual rápido da banca: abrir, jogar e conduzir.</p></div>
+<p>O jogador devolve duas estantes com defeito (pedido PED-48377, 4 volumes, 76 kg), da casa do cliente até a destinação. São três fases, com meta de 8 minutos.</p>
+<img class="mid" src="img/abertura.png" alt="Tela de abertura">
+<h2>1. Abrir o jogo</h2>
+<ol><li>Conecte o controle USB ao notebook.</li><li>Na pasta <b>game-rev</b>, dê duplo clique em <b>jogar.bat</b> (precisa do Python). Não abra o <b>index.html</b> direto.</li><li>O navegador abre em <b>http://localhost:8010</b>. Deixe a janela preta aberta.</li><li><b>Clique ou aperte uma tecla uma vez</b> para ligar o som. Só o controle não libera o áudio.</li><li>Aperte um botão do controle e escolha <b>Calibrar controle</b> na primeira vez.</li><li>Use <kbd>F11</kbd> para tela cheia.</li></ol>
+<p>O jogo funciona sem internet. Sem ela, apenas as fontes mudam.</p>
+
+<h2 class="page">2. Comandos</h2>
+<table><tr><th>Controle</th><th>Teclado</th><th>Coleta</th><th>Rota</th><th>Laudo</th></tr>
+<tr><td><b>Direcional</b></td><td>Setas ou W A S D</td><td>Andar</td><td>Mudar de faixa</td><td>Mover a lupa</td></tr>
+<tr><td><b>B</b></td><td><kbd>Espaço</kbd></td><td>Pegar, aplicar</td><td>Acelerar (ou ↑)</td><td>Marcar achado</td></tr>
+<tr><td><b>Y</b></td><td><kbd>F</kbd></td><td>Fotografar</td><td>Frear e ré (ou ↓)</td><td>Fotografar</td></tr>
+<tr><td><b>A</b></td><td><kbd>Backspace</kbd></td><td>Voltar</td><td>Pisca-alerta</td><td>Voltar</td></tr>
+<tr><td><b>X</b></td><td><kbd>E</kbd></td><td>Prancheta</td><td>Distância</td><td>Emitir laudo</td></tr>
+<tr><td><b>L</b> / <b>R</b></td><td><kbd>Q</kbd> / <kbd>R</kbd></td><td>Trocar ferramenta</td><td>Retrovisores</td><td>Trocar instrumento</td></tr>
+<tr><td><b>SELECT</b></td><td><kbd>H</kbd></td><td>Dica</td><td>Trocar câmera</td><td>Dica</td></tr>
+<tr><td><b>START</b></td><td><kbd>Enter</kbd> ou <kbd>P</kbd></td><td colspan="3">Pausa. Segurando START + SELECT por 1,5 s, volta à abertura.</td></tr></table>
+<p>Nos menus, o direcional escolhe e <b>B</b> confirma. A tecla <kbd>M</kbd> liga e desliga a música.</p>
+
+<h2>3. Fase 1 · Coleta no cliente (meta 3 min)</h2>
+<ol><li>Aperte <b>X</b> e escolha o RMA certo na prancheta.</li><li>Fotografe as duas estantes (<b>Y</b>) antes de mexer nelas.</li><li>Vista o EPI na caixa amarela.</li><li>Esvazie cada estante e desmonte com a parafusadeira: prateleiras primeiro.</li><li>Chame o ajudante para as peças longas.</li><li>Embale os 4 volumes: cantoneira, manta, stretch e etiqueta RMA.</li><li>Colha a assinatura do cliente.</li></ol>
+<img class="mid" src="img/coleta.png" alt="Volumes embalados na fase 1">
+
+<h2 class="page">4. Fase 2 · Carga e rota (meta 2 min)</h2>
+<ol><li>Escolha o veículo e coloque as peças longas no assoalho.</li><li>Prenda as 2 cintas, coloque o lacre e parta.</li><li>Dirija: limite de 50 km/h, lombadas a 25 km/h e parada no sinal vermelho.</li><li>Desvie da obra pela esquerda e atenção ao carro que sai da vaga.</li><li>Pare na faixa verde, à direita, e aperte <b>A</b>.</li><li>Na doca, confira antes de descarregar e decida para onde vão os volumes.</li></ol>
+<div class="box"><b>Freio:</b> comece cedo. Segurar o freio por muito tempo em velocidade alta conta como freada brusca.</div>
+<img class="mid" src="img/rota.png" alt="Direção até o centro de logística reversa">
+
+<h2>5. Fase 3 · Laudo e destinação (meta 3 min)</h2>
+<ol><li>Passe pelos 7 pontos da bancada com o instrumento certo.</li><li>Compare cada leitura com o limite. Marque (<b>B</b>) e fotografe (<b>Y</b>) só o que for defeito.</li><li>Aperte <b>X</b>, ouça o voto da plateia e escolha causa, destino e documentos.</li></ol>
+<img class="mid" src="img/laudo.png" alt="Bancada de triagem">
+
+<h2 class="page">6. Pontuação</h2>
+<p>A partida vale 1.000 pontos. Não há "game over": cada erro desconta e aparece explicado no relatório.</p>
+<table><tr><th>Critério</th><th>Pontos</th><th>O que conta</th></tr><tr><td>Decisão técnica</td><td>300</td><td>Achados, causa e destino</td></tr><tr><td>Segurança</td><td>200</td><td>EPI, ajudante, direção</td></tr><tr><td>Rastreabilidade</td><td>200</td><td>RMA, fotos, etiquetas, lacre, ocorrência, documentos</td></tr><tr><td>Custo</td><td>150</td><td>Veículo, arrumação, avarias</td></tr><tr><td>Prazo e sustentabilidade</td><td>150</td><td>Tempo e uso do descarte</td></tr></table>
+<p>Medalhas: ouro a partir de 850, prata a partir de 700, bronze a partir de 500.</p>
+<img class="mid" src="img/relatorio.png" alt="Relatório final">
+
+<h2>7. Roteiro da banca</h2>
+<table><tr><th>Momento</th><th>Equipe faz</th></tr><tr><td>Abertura</td><td>Convida o visitante e entrega o controle</td></tr><tr><td>Coleta</td><td>Mostra cantoneira, manta, stretch e etiqueta reais</td></tr><tr><td>Rota</td><td>Entrega um volume físico a um "motorista"</td></tr><tr><td>Laudo</td><td>Conduz o voto da plateia com os gestos da tela</td></tr><tr><td>Relatório</td><td>Entrega o manual ESG/ODS impresso e o folheto</td></tr></table>
+<p>Com fila, use o <b>Modo curto</b>: coleta e laudo, sem a fase 2.</p>
+
+<div class="page tight"><h2>8. Gabarito (só para a equipe)</h2>
+<p><b>Fase 1:</b> RMA-2026-0457 · EPI: luvas, calçado de segurança e óculos. <b>Fase 2:</b> van de carga; na doca, conferir o lacre e fotografar; levar à quarentena. Registrar ocorrência só se faltar etiqueta ou houver avaria.</p>
+<table><tr><th>Ponto da bancada</th><th>Instrumento</th><th>É defeito quando</th></tr>
+<tr><td>Planeza do painel</td><td>Régua de aço</td><td>Flecha acima de 3 mm/m</td></tr><tr><td>Canto e arestas</td><td>Lupa</td><td>Lâmina arrancada</td></tr><tr><td>Furação</td><td>Esquadro</td><td>Desvio acima de 1 mm</td></tr><tr><td>Fita de borda</td><td>Lupa</td><td>Fita solta</td></tr><tr><td>Embalagem de chegada</td><td>Lupa</td><td>Caixa perfurada ou amassada</td></tr><tr><td>Núcleo do MDF</td><td>Higrômetro</td><td>Umidade acima de 12%</td></tr><tr><td>Marcas de montagem</td><td>Esquadro</td><td>Parafuso espanado ou furo extra</td></tr></table>
+<p>O defeito é sorteado a cada partida:</p>
+<table><tr><th>Achados</th><th>Causa</th><th>Destino indicado</th><th>Aceitos com desconto</th></tr>
+<tr><td>Empeno e lascamento</td><td>Fabricação</td><td>Troca</td><td>Crédito, fornecedor</td></tr><tr><td>Furação e fita</td><td>Fabricação</td><td>Reparo</td><td>Troca, crédito</td></tr><tr><td>Embalagem avariada</td><td>Transporte</td><td>Troca</td><td>Crédito, reparo</td></tr><tr><td>Umidade, ou montagem</td><td>Improcedente</td><td>Devolução ao cliente</td><td>Reparo, descarte</td></tr><tr><td>Nenhum</td><td>Sem defeito</td><td>Devolução ao cliente</td><td>Crédito</td></tr></table>
+<p>Se a carga avariar na rota, surge também o dano de embalagem. Ele só muda a causa quando não havia outro defeito.</p>
+<table><tr><th>Destino</th><th>Documentos</th></tr><tr><td>Troca</td><td>Laudo, NF da reposição, RNC</td></tr><tr><td>Reparo</td><td>Laudo, ordem de reparo</td></tr><tr><td>Crédito</td><td>Laudo, comprovante de estorno</td></tr><tr><td>Devolução ao cliente</td><td>Laudo, termo de reenvio</td></tr><tr><td>Fornecedor</td><td>Laudo, RNC, NF de devolução ao fornecedor</td></tr><tr><td>Descarte</td><td>Laudo, MTR, CDF</td></tr></table>
+
+<h2>9. Se algo der errado</h2>
+<table><tr><th>Problema</th><th>O que fazer</th></tr><tr><td>Controle não responde</td><td>Aperte um botão dele; depois use "Calibrar controle". O teclado continua ativo.</td></tr><tr><td>Sem som</td><td>Clique na tela uma vez. Confira a saída de áudio do notebook.</td></tr><tr><td>Sem narração</td><td>Depende de uma voz em português instalada no Windows.</td></tr><tr><td>Jogo lento</td><td>Na abertura, mude "Qualidade 3D" para leve.</td></tr><tr><td>Visitante travou</td><td>SELECT mostra a dica. START + SELECT por 1,5 s reinicia.</td></tr></table>
+<p>Para ensaiar um defeito específico, acrescente ao endereço <b>?caso=</b> estrutural, acabamento, transporte, umidade, montagem ou conforme.</p>
+<p><small>Custos, prazos e limites são premissas didáticas; não substituem norma, contrato ou procedimento real.</small></p></div>
+</body></html>
